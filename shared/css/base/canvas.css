@@ -1,0 +1,199 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
+  font-family: var(--font-sans);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Fixed 1280x720 Clean Minimal Canvas (No outer frames, no crop marks, no edge rails) */
+.slide {
+  width: var(--slide-width);
+  height: var(--slide-height);
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+/* Present Mode: Single Centered Scaled Canvas */
+body[data-mode='present'] {
+  height: 100vh;
+  overflow: hidden;
+  background-color: var(--color-stage-present);
+}
+
+body[data-mode='present'] .deck-viewport {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 52px;
+  overflow: hidden;
+}
+
+body[data-mode='present']:fullscreen .deck-viewport,
+body[data-mode='present'].is-fullscreen .deck-viewport {
+  padding-bottom: 0;
+}
+
+body[data-mode='present'] .deck-stage {
+  width: var(--slide-width);
+  height: var(--slide-height);
+  position: relative;
+  transform: scale(var(--deck-scale));
+  transform-origin: center center;
+}
+
+body[data-mode='present'] .slide {
+  display: none;
+}
+
+body[data-mode='present'] .slide.is-active {
+  display: flex;
+}
+
+/* Doc Mode: Vertical Stacked Full-Document Viewer */
+body[data-mode='doc'] {
+  height: auto;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background-color: var(--color-stage-doc);
+}
+
+body[data-mode='doc'] .deck-viewport {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 36px 24px 96px;
+}
+
+body[data-mode='doc'] .deck-stage {
+  width: var(--slide-width);
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  transform: scale(var(--doc-scale));
+  transform-origin: top center;
+}
+
+body[data-mode='doc'] .slide {
+  display: flex;
+  box-shadow: 0 4px 20px rgba(28, 25, 23, 0.08);
+}
+
+/* Quiet Floating Bottom Control Bar */
+.deck-controls {
+  position: fixed;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  z-index: 1000;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background-color: #1c1b1a;
+  border: 1px solid #353330;
+  color: #f7f5f0;
+  font-size: 12.5px;
+  line-height: 1;
+  user-select: none;
+}
+
+.deck-controls__btn {
+  appearance: none;
+  border: 1px solid transparent;
+  background-color: #2b2926;
+  color: #f7f5f0;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 6px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.deck-controls__btn:hover:not(:disabled) {
+  background-color: #3d3a36;
+}
+
+.deck-controls__btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.deck-controls__btn--active {
+  background-color: var(--color-accent);
+  color: #ffffff;
+}
+
+.deck-controls__btn--active:hover:not(:disabled) {
+  background-color: var(--color-accent-dark);
+}
+
+.deck-controls__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 8px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  color: #e5e0d8;
+}
+
+.deck-controls__step {
+  font-size: 11px;
+  font-weight: 600;
+  color: #f7f5f0;
+  background-color: #363430;
+  padding: 3px 8px;
+  border-radius: 999px;
+}
+
+.deck-controls__divider {
+  width: 1px;
+  height: 14px;
+  background-color: #3a3834;
+}
+
+/* Loading / Error State */
+.deck-message {
+  width: 100%;
+  height: 100%;
+  min-height: 360px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: #f7f5f0;
+  background-color: #1c1b1a;
+  padding: 32px;
+  text-align: center;
+}

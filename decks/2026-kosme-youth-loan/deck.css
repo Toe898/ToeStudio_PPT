@@ -1,0 +1,1143 @@
+/* Quiet Editorial Minimal — Deck Styles (24 Slides, 100% PDF-Safe, Zero Harsh Outlines) */
+
+/* Restrained Section & Status Badges */
+.badge--section {
+  background-color: var(--color-surface-subtle);
+  color: var(--color-slate-600);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.badge--draft {
+  background-color: var(--color-gold-soft);
+  color: var(--color-gold-dark);
+  border: 1px solid var(--color-gold-border);
+}
+
+.badge--highlight {
+  background-color: var(--color-accent-soft);
+  color: var(--color-accent-dark);
+  border: 1px solid var(--color-accent-border);
+}
+
+/* Generous Editorial Layout Rhythm */
+.slide .slide-inner {
+  padding: 44px 66px 32px;
+}
+
+.slide .slide-header {
+  gap: 6px;
+  padding-bottom: 14px;
+}
+
+.slide .slide-title {
+  font-size: 29px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.22;
+}
+
+.slide .slide-body {
+  padding: 16px 0;
+  gap: 16px;
+}
+
+/* =========================================================
+   Calm Editorial Cover & Chapter Dividers (Apple Keynote / Monograph Tone)
+   ========================================================= */
+.calm-accent-line {
+  width: 40px;
+  height: 2px;
+  background-color: var(--color-accent);
+  border-radius: 1px;
+}
+
+.calm-accent-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--color-accent);
+}
+
+.cover-split {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1.12fr 0.88fr;
+  gap: 44px;
+  align-items: center;
+}
+
+.cover-kicker-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #c8c3ba;
+  letter-spacing: 0.02em;
+}
+
+.cover-tag-sub {
+  font-size: 12px;
+  font-weight: 500;
+  color: #8c867d;
+  letter-spacing: 0.02em;
+}
+
+.cover-visual-slot {
+  width: 100%;
+  height: 356px;
+  border: 1px dashed #3d3a36;
+  border-radius: var(--radius-lg);
+  background-color: #242220;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 28px;
+  text-align: center;
+}
+
+.cover-visual-slot__tag {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: #b5afa6;
+  background-color: #1c1b1a;
+  border: 1px solid #353330;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.cover-visual-slot__title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: #f7f5f0;
+}
+
+.cover-visual-slot__desc {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: #8c867d;
+}
+
+/* Chapter Divider (Monograph / Keynote Calm Dark Stage) */
+.slide--divider {
+  background-color: var(--color-stage-dark);
+  color: #f7f5f0;
+}
+
+.slide--divider .slide-inner {
+  padding: 58px 80px 48px;
+  justify-content: space-between;
+}
+
+.divider-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.divider-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.divider-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: #635f59;
+}
+
+.divider-step__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #423f3b;
+}
+
+.divider-step.is-done {
+  color: #9e988f;
+}
+
+.divider-step.is-done .divider-step__dot {
+  background-color: #9e988f;
+}
+
+.divider-step.is-current {
+  color: #ffffff;
+}
+
+.divider-step.is-current .divider-step__dot {
+  width: 8px;
+  height: 8px;
+  background-color: var(--color-accent);
+}
+
+.divider-step__line {
+  width: 22px;
+  height: 1px;
+  background-color: #353330;
+}
+
+.divider-step__line.is-done {
+  background-color: #6e6962;
+}
+
+.divider-main {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  max-width: 780px;
+}
+
+.divider-chapter-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #b5afa6;
+}
+
+.divider-title {
+  margin: 0;
+  font-size: 50px;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+}
+
+.divider-subtitle {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.56;
+  color: #b5afa6;
+}
+
+.divider-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 22px;
+  border-top: 1px solid #302e2b;
+}
+
+.divider-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.divider-chips__label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: #7d7870;
+  margin-right: 4px;
+}
+
+.divider-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #d6d1c8;
+  background-color: #262422;
+  border: 1px solid #353330;
+}
+
+.divider-page-num {
+  font-size: 12px;
+  font-weight: 600;
+  color: #8c867d;
+}
+
+/* =========================================================
+   Quiet 4-Member Team Grid (Slide 05)
+   ========================================================= */
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.member-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+  padding: 18px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.member-card--lead {
+  position: relative;
+  overflow: hidden;
+}
+
+.member-card--lead::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 3px;
+  background-color: var(--color-accent);
+}
+
+.member-card__index {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--color-slate-400);
+}
+
+.member-card__index-num {
+  color: var(--color-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.member-card__head {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.member-card__name {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--color-ink);
+  letter-spacing: -0.02em;
+}
+
+.member-card__role {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--color-slate-500);
+}
+
+.member-card .bullet-list {
+  gap: 7px;
+}
+
+.member-card .bullet-list li {
+  font-size: 12.5px;
+  line-height: 1.5;
+  padding-left: 12px;
+}
+
+.member-card .bullet-list li::before {
+  top: 8px;
+  width: 4px;
+  height: 4px;
+}
+
+/* =========================================================
+   Quiet Large-Number KPI Cards (Slide 14)
+   ========================================================= */
+.kpi-editorial {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.kpi-editorial--sand {
+  background-color: var(--color-surface-subtle);
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.kpi-editorial--sand .badge--neutral {
+  background-color: var(--color-surface);
+  border-color: var(--color-border-subtle);
+}
+
+.kpi-editorial__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.kpi-editorial__label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-slate-500);
+}
+
+.kpi-editorial__num {
+  font-size: 42px;
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-ink);
+}
+
+.kpi-editorial__num--accent {
+  color: var(--color-accent);
+}
+
+.kpi-editorial__desc {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.52;
+  color: var(--color-slate-600);
+}
+
+.kpi-editorial__desc strong {
+  color: var(--color-ink);
+  font-weight: 600;
+}
+
+/* =========================================================
+   Visual Placeholder Slots, TOC, Tables, Career, Diagrams
+   ========================================================= */
+.visual-slot {
+  border: 1px dashed #cfc9be;
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface-subtle);
+  padding: 18px 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-align: center;
+  min-height: 116px;
+}
+
+.visual-slot--tall {
+  min-height: 220px;
+  height: 100%;
+}
+
+.visual-slot--hero {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 350px;
+}
+
+.visual-slot--compact {
+  min-height: 92px;
+  padding: 13px 18px;
+}
+
+.visual-slot__badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--color-slate-500);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border-subtle);
+}
+
+.visual-slot__title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.visual-slot__desc {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--color-slate-500);
+}
+
+/* TOC 4-Section Quiet Grid */
+.toc-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.toc-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+  padding: 22px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.toc-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.toc-card__num {
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-accent);
+}
+
+.toc-card__range {
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-slate-500);
+  background-color: var(--color-surface-subtle);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.toc-card__title {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+.toc-card__items {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--color-slate-500);
+}
+
+/* Key-Value Fact Table */
+.kv-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+  font-size: 13px;
+}
+
+.kv-table th {
+  width: 28%;
+  background-color: var(--color-surface-subtle);
+  color: var(--color-ink);
+  font-weight: 600;
+  text-align: left;
+  padding: 9px 14px;
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.kv-table td {
+  padding: 9px 14px;
+  color: var(--color-slate-600);
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.kv-table tr:last-child th,
+.kv-table tr:last-child td {
+  border-bottom: none;
+}
+
+/* Career Timeline (Slide 04) */
+.career-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.career-item {
+  display: grid;
+  grid-template-columns: 148px 16px 1fr;
+  align-items: center;
+  gap: 14px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-soft);
+  padding: 11px 18px;
+}
+
+.career-item--current {
+  border-color: var(--color-accent-border);
+  border-left: 3px solid var(--color-accent);
+  background-color: var(--color-accent-soft);
+}
+
+.career-item__period {
+  font-size: 12.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-slate-500);
+}
+
+.career-item--current .career-item__period {
+  color: var(--color-accent-dark);
+}
+
+.career-item__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--color-border);
+  justify-self: center;
+}
+
+.career-item--current .career-item__dot {
+  background-color: var(--color-accent);
+}
+
+.career-item__body {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.career-item__org {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+.career-item__role {
+  font-size: 13px;
+  color: var(--color-slate-500);
+}
+
+/* Award Highlight Bar (Quiet Charcoal) */
+.award-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  background-color: var(--color-stage-dark);
+  color: #f7f5f0;
+  border-radius: var(--radius-md);
+  padding: 13px 22px;
+}
+
+.award-banner__left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.award-banner__title {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.award-banner__sub {
+  font-size: 12.5px;
+  color: #b5afa6;
+}
+
+/* Diagram Frame */
+.diagram-frame {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.diagram-frame svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Compact KPI Card */
+.kpi-compact {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-soft);
+  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.kpi-compact__label {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--color-slate-500);
+}
+
+.kpi-compact__value {
+  font-size: 21px;
+  font-weight: 800;
+  color: var(--color-ink);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.kpi-compact__note {
+  font-size: 12px;
+  color: var(--color-slate-500);
+}
+
+/* 5-Column Grid */
+.grid-5 {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.mini-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-soft);
+  padding: 13px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mini-card__title {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+.mini-card__sub {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--color-accent);
+}
+
+.mini-card__desc {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--color-slate-500);
+}
+
+/* Progress Bar (Slide 13 — Quiet & Clear 90%) */
+.progress-panel {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+  padding: 16px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.progress-panel__top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.progress-panel__label {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+.progress-panel__pct {
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-accent);
+}
+
+.progress-track {
+  width: 100%;
+  height: 10px;
+  background-color: var(--color-surface-subtle);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background-color: var(--color-accent);
+  border-radius: 999px;
+}
+
+/* 5-Stage Horizontal Timeline (Slide 19) */
+.timeline--5 {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.timeline--5::before {
+  left: 16px;
+  right: calc(20% - 14px);
+}
+
+.timeline--5 .timeline__card {
+  padding: 12px 13px;
+}
+
+.timeline--5 .timeline__title {
+  font-size: 14px;
+}
+
+.timeline--5 .timeline__desc {
+  font-size: 12px;
+}
+
+/* Dual Column Layout Helpers */
+.split-60-40 {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 20px;
+  align-items: stretch;
+}
+
+.split-55-45 {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 20px;
+  align-items: stretch;
+}
+
+.split-45-55 {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 20px;
+  align-items: stretch;
+}
+
+/* Pill Row */
+.pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+/* Closing Slide (Calm Monograph Dark Stage) */
+.slide--closing {
+  background-color: var(--color-stage-dark);
+  color: #f7f5f0;
+}
+
+.slide--closing .slide-inner {
+  padding: 58px 76px 48px;
+  justify-content: space-between;
+}
+
+.closing-center {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  max-width: 900px;
+}
+
+.closing-vision {
+  margin: 0;
+  font-size: 38px;
+  font-weight: 800;
+  line-height: 1.28;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+}
+
+.closing-sub {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.56;
+  color: #b5afa6;
+}
+
+.closing-contact {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  padding-top: 22px;
+  border-top: 1px solid #302e2b;
+}
+
+/* Gameplay 16:9 Video + Print Poster Frame (Slide 08 — Video Takes Center Stage!) */
+.gameplay-media-frame {
+  position: relative;
+  margin: 0 auto;
+  width: 100%;
+  max-width: 540px;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border-subtle);
+  box-shadow: 0 4px 16px rgba(28, 25, 23, 0.08);
+  background-color: #1c1b1a;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.gameplay-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.gameplay-print-poster {
+  display: none;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.gameplay-media-label {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 2;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: #f7f5f0;
+  background-color: rgba(28, 27, 26, 0.78);
+  pointer-events: none;
+}
+
+@media print {
+  .gameplay-video {
+    display: none !important;
+  }
+
+  .gameplay-print-poster {
+    display: block !important;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+/* Source Note & Quiet Editorial BM Blocks (Slide 16) */
+.source-note {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--color-slate-400);
+}
+
+.bm-hero-box {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+  padding: 18px 20px 18px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.bm-hero-box::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background-color: var(--color-accent);
+}
+
+.bm-hero-box__eyebrow {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--color-slate-500);
+}
+
+.bm-hero-box__price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.bm-hero-box__price {
+  font-size: 42px;
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-accent);
+}
+
+.bm-hero-box__net {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+.bm-hero-box__sub {
+  font-size: 12px;
+  color: var(--color-slate-500);
+}
+
+.bm-goal-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-soft);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.bm-goal-card--sand {
+  background-color: var(--color-surface-subtle);
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.bm-goal-card__eyebrow {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--color-slate-500);
+}
+
+.bm-goal-card__big {
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-ink);
+}
+
+.bm-goal-card__big--accent {
+  color: var(--color-accent);
+}
+
+.bm-goal-card__sub {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--color-slate-600);
+}
+
+.bm-goal-card__note {
+  font-size: 11.5px;
+  color: var(--color-slate-400);
+}
+
+.bm-stage-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.bm-stage-item {
+  display: grid;
+  grid-template-columns: 94px 1fr;
+  gap: 12px;
+  align-items: start;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+}
+
+.bm-stage-item__tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  background-color: var(--color-surface-subtle);
+  color: var(--color-slate-600);
+  white-space: nowrap;
+}
+
+.bm-stage-item__tag--accent {
+  background-color: var(--color-accent-soft);
+  color: var(--color-accent-dark);
+}
+
+.bm-stage-item__text {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--color-slate-600);
+}
+
+.bm-stage-item__text strong {
+  color: var(--color-ink);
+  font-weight: 600;
+}
+
+.risk-bar {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  padding: 10px 16px;
+}
+
+.risk-bar__col {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 12.5px;
+  line-height: 1.48;
+  color: var(--color-slate-600);
+}
+
+.risk-bar__col--right {
+  padding-left: 14px;
+  border-left: 1px solid var(--color-border-subtle);
+}

@@ -1,0 +1,309 @@
+/* Quiet Editorial Minimal Components (Borderless tonal separation, 1px #E5E0D8 hairlines, soft floating elevation) */
+
+/* Understated Badges */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+
+.badge--accent {
+  background-color: var(--color-accent-soft);
+  color: var(--color-accent-dark);
+  border: 1px solid var(--color-accent-border);
+}
+
+.badge--navy {
+  background-color: var(--color-surface-subtle);
+  color: var(--color-ink);
+  border: 1px solid var(--color-border-subtle);
+}
+
+.badge--neutral {
+  background-color: var(--color-surface-subtle);
+  color: var(--color-slate-600);
+  border: 1px solid var(--color-border-subtle);
+}
+
+.card--subtle .badge--neutral {
+  background-color: var(--color-surface);
+  border-color: var(--color-border-subtle);
+}
+
+.badge--gold {
+  background-color: var(--color-surface-subtle);
+  color: var(--color-slate-600);
+  border: 1px solid var(--color-border-subtle);
+}
+
+/* Softly Floating Paper Cards */
+.card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.card--accent {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border-subtle);
+  box-shadow: var(--shadow-soft);
+}
+
+.card--accent::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background-color: var(--color-accent);
+}
+
+.card--subtle {
+  background-color: var(--color-surface-subtle);
+  border: 1px solid transparent;
+  box-shadow: none;
+}
+
+.card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.card__title {
+  margin: 0;
+  font-size: 16.5px;
+  font-weight: 700;
+  color: var(--color-ink);
+  letter-spacing: -0.015em;
+}
+
+.card__text {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-base);
+  color: var(--color-slate-600);
+}
+
+/* Calm Bullet Lists */
+.bullet-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.bullet-list li {
+  position: relative;
+  padding-left: 14px;
+  font-size: var(--font-size-sm);
+  line-height: 1.55;
+  color: var(--color-slate-600);
+}
+
+.bullet-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 9px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: var(--color-accent);
+}
+
+.bullet-list strong {
+  color: var(--color-ink);
+  font-weight: 600;
+}
+
+/* Quiet Editorial KPI Boxes (Large Typographic Numbers on Calm Surfaces) */
+.kpi-box {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.kpi-box__label {
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  color: var(--color-slate-500);
+}
+
+.kpi-box__value {
+  font-size: var(--font-size-2xl);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-ink);
+}
+
+.kpi-box__note {
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--color-slate-500);
+}
+
+/* Clean Editorial Data Table */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+  font-size: 13.5px;
+}
+
+.data-table thead th {
+  background-color: var(--color-surface-subtle);
+  color: var(--color-ink);
+  font-weight: 700;
+  text-align: left;
+  padding: 11px 16px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.data-table tbody td {
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--color-border-subtle);
+  color: var(--color-slate-600);
+  vertical-align: middle;
+}
+
+.data-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.data-table .num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+/* Horizontal Timeline */
+.timeline {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  top: 15px;
+  left: 20px;
+  right: 20px;
+  height: 1.5px;
+  background-color: var(--color-border);
+  z-index: 0;
+}
+
+.timeline__item {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.timeline__marker {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background-color: var(--color-surface);
+  color: var(--color-accent);
+  font-size: 11.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid var(--color-accent);
+}
+
+.timeline__card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-soft);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.timeline__period {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--color-accent);
+  letter-spacing: 0.02em;
+}
+
+.timeline__title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+.timeline__desc {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--color-slate-500);
+}
+
+/* Soft Warm Sand Callout Strip */
+.callout {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--color-surface-subtle);
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 12px 18px 12px 20px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--color-slate-600);
+}
+
+.callout::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background-color: var(--color-accent);
+}
+
+.callout strong {
+  color: var(--color-ink);
+  font-weight: 700;
+}
