@@ -73,7 +73,9 @@
   }
 
   [data-step],
-  [data-reveal] {
+  [data-reveal],
+  .sticker-badge,
+  .badge--section {
     opacity: 1 !important;
     transform: none !important;
     visibility: visible !important;

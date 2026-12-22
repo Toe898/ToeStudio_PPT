@@ -1,6 +1,6 @@
-/* Quiet Editorial Minimal Components (Borderless tonal separation, 1px #E5E0D8 hairlines, soft floating elevation) */
+/* THE TOE STUDIO — Quiet Vintage Editorial + Restrained Die-Cut Sticker Components */
 
-/* Understated Badges */
+/* Understated Inline Badges */
 .badge {
   display: inline-flex;
   align-items: center;
@@ -20,9 +20,9 @@
 }
 
 .badge--navy {
-  background-color: var(--color-surface-subtle);
-  color: var(--color-ink);
-  border: 1px solid var(--color-border-subtle);
+  background-color: var(--color-sage-soft);
+  color: var(--color-sage-dark);
+  border: 1px solid var(--color-sage-border);
 }
 
 .badge--neutral {
@@ -37,12 +37,71 @@
 }
 
 .badge--gold {
-  background-color: var(--color-surface-subtle);
-  color: var(--color-slate-600);
-  border: 1px solid var(--color-border-subtle);
+  background-color: var(--color-gold-soft);
+  color: var(--color-gold-dark);
+  border: 1px solid var(--color-gold-border);
 }
 
-/* Softly Floating Paper Cards */
+/* =========================================================
+   Restrained Die-Cut Sticker Motif (Only for stamps, pills & key highlights)
+   100% PDF-safe: solid rim border + simple offset shadow, zero blur/filter
+   ========================================================= */
+.sticker-badge {
+  --sticker-rot: -1deg;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background-color: var(--color-ink);
+  color: var(--color-surface);
+  border: 3px solid var(--color-surface);
+  box-shadow: var(--shadow-sticker);
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+  transform: rotate(var(--sticker-rot));
+  white-space: nowrap;
+}
+
+.sticker-badge--kraft {
+  background-color: var(--color-ink);
+  color: var(--color-surface);
+  border-color: var(--color-kraft-rim);
+}
+
+.sticker-badge--rust {
+  background-color: var(--color-accent);
+  color: var(--color-surface);
+  border-color: var(--color-surface);
+}
+
+.sticker-badge--sage {
+  background-color: var(--color-sage);
+  color: var(--color-surface);
+  border-color: var(--color-surface);
+}
+
+.sticker-badge--cream {
+  background-color: var(--color-surface);
+  color: var(--color-ink);
+  border-color: var(--color-kraft-rim);
+}
+
+.sticker-badge--tilt-r {
+  --sticker-rot: 1deg;
+}
+
+.sticker-badge--tilt-l {
+  --sticker-rot: -1.1deg;
+}
+
+.sticker-badge--flat {
+  --sticker-rot: 0deg;
+}
+
+/* Softly Floating Paper Cards (Calm, Straight, Zero Harsh Outlines) */
 .card {
   background-color: var(--color-surface);
   border: 1px solid var(--color-border-subtle);
@@ -70,6 +129,24 @@
   bottom: 0;
   width: 3px;
   background-color: var(--color-accent);
+}
+
+.card--sage {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border-subtle);
+  box-shadow: var(--shadow-soft);
+}
+
+.card--sage::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background-color: var(--color-sage);
 }
 
 .card--subtle {
@@ -134,7 +211,7 @@
   font-weight: 600;
 }
 
-/* Quiet Editorial KPI Boxes (Large Typographic Numbers on Calm Surfaces) */
+/* Quiet Editorial KPI Boxes */
 .kpi-box {
   background-color: var(--color-surface);
   border: 1px solid var(--color-border-subtle);
@@ -238,13 +315,20 @@
   height: 30px;
   border-radius: 50%;
   background-color: var(--color-surface);
-  color: var(--color-accent);
+  color: var(--color-sage-dark);
   font-size: 11.5px;
   font-weight: 700;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border: 1.5px solid var(--color-accent);
+  border: 2px solid var(--color-sage);
+}
+
+.timeline__item:first-child .timeline__marker {
+  background-color: var(--color-accent);
+  border-color: var(--color-surface);
+  color: var(--color-surface);
+  box-shadow: var(--shadow-sticker);
 }
 
 .timeline__card {
@@ -300,7 +384,7 @@
   top: 0;
   bottom: 0;
   width: 3px;
-  background-color: var(--color-accent);
+  background-color: var(--color-sage);
 }
 
 .callout strong {

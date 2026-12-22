@@ -1,0 +1,362 @@
+/* ==========================================================================
+   THE TOE STUDIO — Physical Manila Archive Folder Sheet + Stationery Props
+   1) 18 Body Slides: Crumpled Sage Green Desk (#546B5E) + 2-Layer Straight
+      Paper Sheet (Kraft Back #DFCBB0 + Warm Ivory Front #F7F3EB) + Seamless
+      Top-Left Manila Folder Index Tab + Fixed Top-Right Monochrome Logo
+   2) Masking Tape Strips (.visual-slot::before & .has-corner-tape::before)
+   3) Linear Paperclip SVG (.has-paperclip::after)
+   4) Circular Archive Stamp SVG (section-01~04, 20-closing, 03-company)
+   100% Pure CSS & Vector SVG Data URIs (strictly PDF print-safe)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. 18 Body Slides — Sage Green Desk + 2-Layer Manila Archive Folder Sheet
+   -------------------------------------------------------------------------- */
+.slide:not(.slide--cover):not(.slide--divider):not(.slide--closing) {
+  background-color: var(--color-sage);
+  padding: 28px 22px 18px 20px;
+}
+
+/* Crumpled sage green desk texture on outer desk */
+.slide:not(.slide--cover):not(.slide--divider):not(.slide--closing)::before {
+  opacity: 0.22;
+}
+
+/* Back Sheet: Warm Kraft (#DFCBB0) peeking softly 7px right & bottom (no black outline) */
+.slide:not(.slide--cover):not(.slide--divider):not(.slide--closing)::after {
+  content: '';
+  position: absolute;
+  top: 35px;
+  left: 27px;
+  right: 15px;
+  bottom: 11px;
+  z-index: 1;
+  background-color: #dfcbb0;
+  border-radius: 7px;
+  box-shadow: 0 6px 20px rgba(25, 32, 27, 0.18);
+  pointer-events: none;
+}
+
+/* Front Sheet: Clean Warm Archival Ivory Paper (#F7F3EB) */
+.slide:not(.slide--cover):not(.slide--divider):not(.slide--closing) .slide-inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  padding: 24px 48px 18px;
+  background-color: #f7f3eb;
+  border: 1px solid rgba(43, 33, 24, 0.08);
+  border-radius: 0 7px 7px 7px;
+  box-shadow: 0 4px 16px rgba(25, 32, 27, 0.14);
+}
+
+/* Subtle crumpled paper multiply inside the front ivory sheet */
+.slide:not(.slide--cover):not(.slide--divider):not(.slide--closing) .slide-inner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background-image: url('../../assets/paper-texture.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  mix-blend-mode: multiply;
+  opacity: 0.13;
+}
+
+.slide:not(.slide--cover):not(.slide--divider):not(.slide--closing) .slide-inner > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Balanced Header / Body / Footer Rhythm inside Archive Sheet (Zero 1280x720 Overflow) */
+.slide:not(.slide--cover):not(.slide--divider):not(.slide--closing) .slide-header {
+  position: relative;
+  gap: 5px;
+  padding-bottom: 11px;
+  border-bottom: 1px solid rgba(43, 33, 24, 0.10);
+}
+
+.slide:not(.slide--cover):not(.slide--divider):not(.slide--closing) .slide-title {
+  font-size: 27px;
+  line-height: 1.2;
+}
+
+.slide:not(.slide--cover):not(.slide--divider):not(.slide--closing) .slide-body {
+  padding: 12px 0;
+  gap: 14px;
+}
+
+.slide:not(.slide--cover):not(.slide--divider):not(.slide--closing) .slide-footer {
+  padding-top: 8px;
+  border-top: 1px solid rgba(43, 33, 24, 0.10);
+  color: var(--color-slate-400);
+}
+
+/* Seamless Protruding Top-Left 4-Chapter Manila Folder Index Tabs */
+.slide:not(.slide--cover):not(.slide--divider):not(.slide--closing) .slide-inner > .folder-tabs {
+  position: absolute;
+  top: -24px;
+  left: -1px;
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 5px;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.folder-tab {
+  position: relative;
+  height: 21px;
+  padding: 0 13px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background-color: #ddd3c0;
+  color: #5d5147;
+  opacity: 0.88;
+  border: 1px solid rgba(43, 33, 24, 0.12);
+  border-bottom: 1px solid rgba(43, 33, 24, 0.10);
+  border-radius: 6px 8px 0 0;
+  white-space: nowrap;
+  z-index: 1;
+}
+
+.folder-tab.is-active {
+  height: 25px;
+  padding: 0 16px 0 13px;
+  background-color: #f7f3eb;
+  color: var(--color-ink);
+  opacity: 1;
+  border: 1px solid rgba(43, 33, 24, 0.08);
+  border-bottom: none;
+  border-radius: 7px 9px 0 0;
+  z-index: 4;
+}
+
+.folder-tab__dot {
+  width: 5.5px;
+  height: 5.5px;
+  border-radius: 50%;
+  background-color: var(--color-accent);
+  flex-shrink: 0;
+}
+
+.folder-tab__label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.folder-tab.is-active .folder-tab__label {
+  font-weight: 800;
+  color: var(--color-ink);
+}
+
+/* Fixed Top-Right Funky Full-Color Brand Logo Sticker on 18 Body Slides */
+.slide.has-header-logo:not(.slide--cover):not(.slide--divider):not(.slide--closing) .slide-header {
+  padding-right: 112px;
+}
+
+.slide.has-header-logo:not(.slide--cover):not(.slide--divider):not(.slide--closing) .slide-inner > .header-logo-sticker {
+  position: absolute;
+  top: -12px;
+  right: 16px;
+  width: 108px;
+  height: auto;
+  object-fit: contain;
+  transform: rotate(5.5deg);
+  z-index: 5;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* --------------------------------------------------------------------------
+   1B. Tactile Pinned Photo Sticker Frames (04-ceo & 05-team Portraits)
+   -------------------------------------------------------------------------- */
+.photo-sticker {
+  --photo-rot: -1.6deg;
+  position: relative;
+  padding: 5px;
+  background-color: #fffdf9;
+  border: 1px solid rgba(43, 33, 24, 0.13);
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(43, 33, 24, 0.13);
+  transform: rotate(var(--photo-rot));
+  flex-shrink: 0;
+}
+
+.photo-sticker--ceo {
+  --photo-rot: -1.8deg;
+  width: 138px;
+  height: 138px;
+}
+
+.photo-sticker--team {
+  width: 104px;
+  height: 108px;
+}
+
+.photo-sticker--tilt-1 {
+  --photo-rot: -1.6deg;
+}
+
+.photo-sticker--tilt-2 {
+  --photo-rot: 1.3deg;
+}
+
+.photo-sticker--tilt-3 {
+  --photo-rot: -1.1deg;
+}
+
+.photo-sticker__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 3px;
+}
+
+.photo-sticker::before {
+  content: '';
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  width: 42px;
+  height: 12px;
+  transform: translateX(-50%) rotate(-3deg);
+  z-index: 3;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 68 18'%3E%3Cpath d='M3 1 L65 1.5 L63.5 5.2 L66.8 8.8 L64.1 12.6 L66.2 16.5 L2.2 16.8 L4.4 13.1 L1.5 9.2 L4.1 5.4 Z' fill='rgba(186,69,38,0.84)'/%3E%3C/svg%3E");
+}
+
+.photo-sticker--kraft-tape::before {
+  transform: translateX(-50%) rotate(2.5deg);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 68 18'%3E%3Cpath d='M2.8 1.2 L65.2 1 L63.4 5.5 L66.5 9.1 L63.9 13.2 L65.8 16.8 L2.5 16.4 L4.6 12.5 L1.6 8.7 L4.2 4.9 Z' fill='rgba(215,174,120,0.88)'/%3E%3C/svg%3E");
+}
+
+/* --------------------------------------------------------------------------
+   2. Terracotta Masking Tape Strips (Visual Slots + Selected Corner Frames)
+      Omitted on 08-gameplay MP4 video frames to keep 100% video focus
+   -------------------------------------------------------------------------- */
+.visual-slot {
+  position: relative;
+  overflow: visible;
+}
+
+.visual-slot::before {
+  content: '';
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  width: 68px;
+  height: 17px;
+  transform: translateX(-50%) rotate(-2.4deg);
+  z-index: 3;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 68 18'%3E%3Cpath d='M3 1 L65 1.5 L63.5 5.2 L66.8 8.8 L64.1 12.6 L66.2 16.5 L2.2 16.8 L4.4 13.1 L1.5 9.2 L4.1 5.4 Z' fill='rgba(186,69,38,0.84)'/%3E%3Cpath d='M6 4 H61' stroke='rgba(255,253,249,0.22)' stroke-width='1'/%3E%3Cpath d='M8 13.5 H59' stroke='rgba(43,33,24,0.10)' stroke-width='1'/%3E%3C/svg%3E");
+}
+
+.visual-slot--compact::before {
+  left: 112px;
+  transform: translateX(-50%) rotate(1.9deg);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 68 18'%3E%3Cpath d='M2.8 1.2 L65.2 1 L63.4 5.5 L66.5 9.1 L63.9 13.2 L65.8 16.8 L2.5 16.4 L4.6 12.5 L1.6 8.7 L4.2 4.9 Z' fill='rgba(215,174,120,0.86)'/%3E%3Cpath d='M6 4.5 H61' stroke='rgba(255,253,249,0.28)' stroke-width='1'/%3E%3Cpath d='M8 13.5 H59' stroke='rgba(43,33,24,0.12)' stroke-width='1'/%3E%3C/svg%3E");
+}
+
+/* Diagonal Terracotta Corner Tape on Key Diagram Frames (10-story-twist, 15-positioning) */
+.has-corner-tape {
+  position: relative;
+  overflow: visible;
+}
+
+.has-corner-tape::before {
+  content: '';
+  position: absolute;
+  top: -7px;
+  right: 22px;
+  width: 56px;
+  height: 15px;
+  transform: rotate(14deg);
+  z-index: 4;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 68 18'%3E%3Cpath d='M3 1 L65 1.5 L63.5 5.2 L66.8 8.8 L64.1 12.6 L66.2 16.5 L2.2 16.8 L4.4 13.1 L1.5 9.2 L4.1 5.4 Z' fill='rgba(186,69,38,0.82)'/%3E%3Cpath d='M6 4 H61' stroke='rgba(255,253,249,0.22)' stroke-width='1'/%3E%3C/svg%3E");
+}
+
+/* --------------------------------------------------------------------------
+   3. Sleek Linear Paperclip SVG (.has-paperclip on 04, 05, 16 focal cards)
+   -------------------------------------------------------------------------- */
+.has-paperclip {
+  position: relative;
+  overflow: visible !important;
+}
+
+.has-paperclip::after {
+  content: '';
+  position: absolute;
+  top: -17px;
+  right: 10px;
+  width: 16px;
+  height: 34px;
+  z-index: 4;
+  pointer-events: none;
+  transform: rotate(7deg);
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 50' fill='none'%3E%3Cpath d='M16.5 13 V36 C16.5 41.2 12.7 45 8.5 45 C4.3 45 1.8 41.4 1.8 36.2 V11.5 C1.8 5.6 5.9 2 11.1 2 C16.3 2 20.5 5.8 20.5 11.6 V33.5 C20.5 37.2 18.2 39.8 15 39.8 C11.8 39.8 9.6 37.3 9.6 33.6 V14.5' stroke='%235d5147' stroke-width='2.1' stroke-linecap='round'/%3E%3Cpath d='M15.8 13 V35.8 C15.8 40.5 12.4 44.1 8.5 44.1 C4.7 44.1 2.5 40.9 2.5 36.1 V11.5 C2.5 6.2 6.2 2.8 11.1 2.8 C15.8 2.8 19.7 6.3 19.7 11.6 V33.5' stroke='rgba(255,253,249,0.45)' stroke-width='0.8' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+/* --------------------------------------------------------------------------
+   4. Circular Archive Stamp SVG (4 Chapter Dividers + Closing + 03-Company)
+   -------------------------------------------------------------------------- */
+.slide--divider::after,
+.slide--closing::after {
+  content: '';
+  position: absolute;
+  right: 76px;
+  bottom: 112px;
+  width: 94px;
+  height: 94px;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0.44;
+  transform: rotate(-8deg);
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120' fill='none'%3E%3Ccircle cx='60' cy='60' r='55' stroke='%23e5c79b' stroke-width='1.8' stroke-dasharray='4 2.5'/%3E%3Ccircle cx='60' cy='60' r='47' stroke='%23e5c79b' stroke-width='1.1'/%3E%3Ccircle cx='60' cy='60' r='31' stroke='%23e5c79b' stroke-width='0.9' stroke-opacity='0.75'/%3E%3Cpath d='M22 60 H32 M88 60 H98' stroke='%23ba4526' stroke-width='1.8' stroke-linecap='round'/%3E%3Ctext x='60' y='24' text-anchor='middle' font-family='sans-serif' font-size='7.4' font-weight='700' letter-spacing='1.3' fill='%23e5c79b'%3ETHE TOE STUDIO%3C/text%3E%3Ctext x='60' y='57' text-anchor='middle' font-family='sans-serif' font-size='10.5' font-weight='800' letter-spacing='1.4' fill='%23fffdf9'%3EARCHIVE%3C/text%3E%3Ctext x='60' y='71' text-anchor='middle' font-family='sans-serif' font-size='9' font-weight='700' letter-spacing='1.6' fill='%23e5c79b'%3E2026%3C/text%3E%3Ctext x='60' y='101' text-anchor='middle' font-family='sans-serif' font-size='7.2' font-weight='700' letter-spacing='1.4' fill='%23e5c79b'%3EORIGINAL IP%3C/text%3E%3C/svg%3E");
+}
+
+/* Rust Circular Archive Stamp on 03-company ivory dossier sheet */
+.slide.has-archive-stamp .slide-inner::after {
+  content: '';
+  position: absolute;
+  right: 52px;
+  bottom: 54px;
+  width: 78px;
+  height: 78px;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0.24;
+  transform: rotate(-10deg);
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120' fill='none'%3E%3Ccircle cx='60' cy='60' r='55' stroke='%23ba4526' stroke-width='2' stroke-dasharray='4 2.5'/%3E%3Ccircle cx='60' cy='60' r='47' stroke='%23ba4526' stroke-width='1.2'/%3E%3Ccircle cx='60' cy='60' r='31' stroke='%23ba4526' stroke-width='0.9'/%3E%3Cpath d='M22 60 H32 M88 60 H98' stroke='%232b2118' stroke-width='1.6' stroke-linecap='round'/%3E%3Ctext x='60' y='24' text-anchor='middle' font-family='sans-serif' font-size='7.4' font-weight='700' letter-spacing='1.3' fill='%23ba4526'%3ETHE TOE STUDIO%3C/text%3E%3Ctext x='60' y='57' text-anchor='middle' font-family='sans-serif' font-size='10.5' font-weight='800' letter-spacing='1.4' fill='%23ba4526'%3EARCHIVE%3C/text%3E%3Ctext x='60' y='71' text-anchor='middle' font-family='sans-serif' font-size='9' font-weight='700' letter-spacing='1.6' fill='%232b2118'%3E2026%3C/text%3E%3Ctext x='60' y='101' text-anchor='middle' font-family='sans-serif' font-size='7.2' font-weight='700' letter-spacing='1.4' fill='%23ba4526'%3EEST. 2026%3C/text%3E%3C/svg%3E");
+}
+
+@media print {
+  .slide.has-header-logo:not(.slide--cover):not(.slide--divider):not(.slide--closing) .slide-inner > .header-logo-sticker {
+    transform: rotate(5.5deg) !important;
+  }
+
+  .slide--divider::after,
+  .slide--closing::after {
+    opacity: 0.36 !important;
+  }
+}

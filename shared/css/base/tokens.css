@@ -1,40 +1,49 @@
 @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css');
 
 :root {
-  /* Quiet Editorial Minimal — 60-30-10 Warm Stone Palette */
-  /* 60% Calm Warm Ivory / Stone White Canvas */
-  --color-bg: #f7f5f0;
-  --color-surface: #ffffff;
-  --color-surface-subtle: #efece6;
-  --color-stage-present: #141312;
-  --color-stage-doc: #e6e2da;
+  /* THE TOE STUDIO — Quiet Vintage Editorial + Die-Cut Sticker Palette */
+  /* Brand Stage: Muted Vintage Sage Green */
+  --color-sage: #546b5e;
+  --color-sage-dark: #3f5348;
+  --color-sage-light: #6d8477;
+  --color-sage-soft: #ebf0ed;
+  --color-sage-border: #ced9d2;
+  --color-stage-dark: #546b5e;
+  --color-stage-present: #1f2722;
+  --color-stage-doc: #e4ded3;
 
-  /* 30% Deep Warm Charcoal & Muted Stone Greys */
-  --color-ink: #1f1e1c;
-  --color-navy: #1f1e1c;
-  --color-navy-soft: #2c2a27;
-  --color-stage-dark: #1c1b1a;
-  --color-slate-700: #363430;
-  --color-slate-600: #4d4a45;
-  --color-slate-500: #6e6a63;
-  --color-slate-400: #969188;
+  /* 60% Calm Warm Ivory Paper & Clean Cream/Sand Surfaces */
+  --color-bg: #f6f2ea;
+  --color-surface: #fffdf9;
+  --color-surface-subtle: #efeae0;
 
-  /* Whisper-Thin Hairlines & Soft Floating Elevation */
-  --color-border: #dcd6cc;
-  --color-border-subtle: #e5e0d8;
-  --shadow-soft: 0 2px 10px rgba(28, 25, 23, 0.04);
+  /* 30% Warm Deep Espresso Brown Ink & Muted Earth Greys */
+  --color-ink: #2b2118;
+  --color-navy: #2b2118;
+  --color-navy-soft: #3d3024;
+  --color-slate-700: #43372c;
+  --color-slate-600: #5d5147;
+  --color-slate-500: #75685d;
+  --color-slate-400: #85796d;
 
-  /* 10% Single Restrained Accent — Warm Terracotta / Crimson */
-  --color-accent: #c24135;
-  --color-accent-dark: #a13228;
-  --color-accent-soft: #fbf1f0;
-  --color-accent-border: #edd0cd;
+  /* Whisper-Thin Hairlines & Soft Paper Elevation */
+  --color-border: #d8d0c3;
+  --color-border-subtle: #e3ddd2;
+  --shadow-soft: 0 2px 10px rgba(43, 33, 24, 0.05);
+  --shadow-sticker: 2px 3px 0 rgba(43, 33, 24, 0.16);
 
-  /* Neutral Warm Draft / Subtle Tag */
-  --color-gold: #8c7a62;
-  --color-gold-dark: #6b5d4a;
-  --color-gold-soft: #f2ede4;
-  --color-gold-border: #dfd6c7;
+  /* 10% Brand Accents: Rust Terracotta + Vintage Kraft Tan */
+  --color-accent: #ba4526;
+  --color-accent-dark: #97361c;
+  --color-accent-soft: #faefe9;
+  --color-accent-border: #e9c9bd;
+
+  --color-kraft: #d7ae78;
+  --color-kraft-rim: #e5c79b;
+  --color-gold: #9a7443;
+  --color-gold-dark: #74552d;
+  --color-gold-soft: #f5ebd9;
+  --color-gold-border: #e2cda8;
 
   /* Typography */
   --font-sans: 'Pretendard Variable', 'Pretendard', 'Malgun Gothic', '맑은 고딕', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -45,7 +54,7 @@
   --font-size-lg: 19px;
   --font-size-xl: 28px;
   --font-size-2xl: 44px;
-  --font-size-hero: 52px;
+  --font-size-hero: 50px;
 
   --line-height-tight: 1.24;
   --line-height-base: 1.56;

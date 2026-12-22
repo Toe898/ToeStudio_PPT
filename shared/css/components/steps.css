@@ -1,6 +1,7 @@
-/* Quiet Editorial Motion System
+/* THE TOE STUDIO Motion System
  * 1) [data-reveal="1..5"]: Gentle staggered fade-up on slide enter
  * 2) [data-step="1..N"]:   Optional click/key triggered highlight step
+ * 3) .sticker-badge:       Tactile die-cut sticker landing (scale 1.04 -> 1.0)
  */
 
 @keyframes deck-reveal-up {
@@ -14,8 +15,24 @@
   }
 }
 
+@keyframes deck-sticker-place {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(1.04) rotate(var(--sticker-rot, -1deg));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(var(--sticker-rot, -1deg));
+  }
+}
+
 body[data-mode='present'] .slide.is-active [data-reveal] {
   animation: deck-reveal-up 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+body[data-mode='present'] .slide.is-active .sticker-badge[data-reveal],
+body[data-mode='present'] .slide.is-active .badge--section {
+  animation: deck-sticker-place 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 body[data-mode='present'] .slide.is-active [data-reveal='1'] {
@@ -51,6 +68,16 @@ body[data-mode='present'] [data-step].is-revealed {
   pointer-events: auto;
 }
 
+body[data-mode='present'] .sticker-badge[data-step] {
+  opacity: 0;
+  transform: translateY(-6px) scale(1.04) rotate(var(--sticker-rot, -1deg));
+}
+
+body[data-mode='present'] .sticker-badge[data-step].is-revealed {
+  opacity: 1;
+  transform: translateY(0) scale(1) rotate(var(--sticker-rot, -1deg));
+}
+
 body[data-mode='doc'] [data-reveal],
 body[data-mode='doc'] [data-step] {
   opacity: 1;
@@ -60,11 +87,19 @@ body[data-mode='doc'] [data-step] {
   pointer-events: auto;
 }
 
+body[data-mode='doc'] .sticker-badge,
+body[data-mode='doc'] .badge--section {
+  opacity: 1;
+  animation: none;
+  transition: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  body[data-mode='present'] .slide.is-active [data-reveal] {
+  body[data-mode='present'] .slide.is-active [data-reveal],
+  body[data-mode='present'] .slide.is-active .sticker-badge[data-reveal],
+  body[data-mode='present'] .slide.is-active .badge--section {
     animation: none;
     opacity: 1;
-    transform: none;
   }
 
   body[data-mode='present'] [data-step] {

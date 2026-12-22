@@ -47,6 +47,63 @@ export async function loadSlides({ container, config }) {
       footerMetaEl.textContent = footerDefault;
     }
 
+    const isStageSlide =
+      slideEl.classList.contains('slide--cover') ||
+      slideEl.classList.contains('slide--divider') ||
+      slideEl.classList.contains('slide--closing');
+    const innerEl = slideEl.querySelector('.slide-inner');
+    const headerEl = slideEl.querySelector('.slide-header');
+    if (!isStageSlide && innerEl && headerEl) {
+      // Build 4-chapter physical Manila Folder Index Tabs along top-left
+      const sectionBadge = headerEl.querySelector('.badge--section');
+      const badgeText = sectionBadge ? sectionBadge.textContent.trim() : '';
+      const activeMatch = badgeText.match(/^(0[1-4])/);
+      const activeCh = activeMatch ? activeMatch[1] : '00';
+
+      if (!innerEl.querySelector('.folder-tabs')) {
+        const chapters = [
+          { id: '01', label: '01 기업·대표자' },
+          { id: '02', label: '02 Project Beat' },
+          { id: '03', label: '03 시장·수익' },
+          { id: '04', label: '04 자금·로드맵' },
+        ];
+        const tabsWrap = document.createElement('div');
+        tabsWrap.className = 'folder-tabs';
+        tabsWrap.setAttribute('aria-hidden', 'true');
+
+        if (activeCh === '00') {
+          const idxTab = document.createElement('span');
+          idxTab.className = 'folder-tab is-active';
+          idxTab.innerHTML = `<span class="folder-tab__dot"></span><span class="folder-tab__label">목차 · INDEX</span>`;
+          tabsWrap.appendChild(idxTab);
+        }
+
+        chapters.forEach((ch) => {
+          const tab = document.createElement('span');
+          const isAct = ch.id === activeCh;
+          tab.className = isAct ? 'folder-tab is-active' : 'folder-tab';
+          tab.innerHTML = isAct
+            ? `<span class="folder-tab__dot"></span><span class="folder-tab__label">${ch.label}</span>`
+            : `<span class="folder-tab__label">${ch.label}</span>`;
+          tabsWrap.appendChild(tab);
+        });
+
+        innerEl.insertBefore(tabsWrap, innerEl.firstChild);
+        if (sectionBadge) sectionBadge.remove();
+      }
+
+      // Pin larger funky full-color brand logo sticker at top-right corner of archive sheet
+      if (!innerEl.querySelector('.header-logo-sticker')) {
+        slideEl.classList.add('has-header-logo');
+        const logoImg = document.createElement('img');
+        logoImg.src = '../../shared/assets/toe-studio-logo.png';
+        logoImg.alt = 'THE TOE STUDIO';
+        logoImg.className = 'header-logo-sticker';
+        logoImg.setAttribute('aria-hidden', 'true');
+        innerEl.appendChild(logoImg);
+      }
+    }
+
     container.appendChild(slideEl);
     mountedSlides.push(slideEl);
   });
