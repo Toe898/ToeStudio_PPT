@@ -22,6 +22,20 @@ body {
   text-rendering: optimizeLegibility;
 }
 
+/* Remove blinking text caret on slide clicks; block accidental selection in Present mode */
+html,
+body,
+.slide,
+.slide * {
+  caret-color: transparent !important;
+}
+
+body:not([data-mode='doc']):not(.mode-doc):not([data-mode='edit']):not(.mode-edit) .slide,
+body:not([data-mode='doc']):not(.mode-doc):not([data-mode='edit']):not(.mode-edit) .slide * {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
 /* Fixed 1280x720 Clean Minimal Canvas with Subtle Crumpled Paper Overlay */
 .slide {
   width: var(--slide-width);

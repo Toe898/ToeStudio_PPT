@@ -8,6 +8,8 @@ body.pointer-enabled .slide {
 
 body.pointer-enabled .deck-controls,
 body.pointer-enabled .deck-controls *,
+body.pointer-enabled .archive-folder-tab,
+body.pointer-enabled .archive-folder-tab *,
 body.pointer-enabled a,
 body.pointer-enabled button,
 body.pointer-enabled select,

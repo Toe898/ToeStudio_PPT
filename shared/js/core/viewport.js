@@ -14,9 +14,9 @@ export function initViewport({ stage, state }) {
     const vw = window.innerWidth;
     const vh = window.innerHeight;
 
-    if (mode === 'present') {
-      const padX = fullscreen ? 0 : 32;
-      const padY = fullscreen ? 0 : 84;
+    if (mode === 'present' || mode === 'edit') {
+      const padX = fullscreen && mode !== 'edit' ? 0 : 32;
+      const padY = mode === 'edit' ? 124 : fullscreen ? 0 : 84;
       const availW = Math.max(320, vw - padX);
       const availH = Math.max(180, vh - padY);
       const scale = Math.min(availW / SLIDE_WIDTH, availH / SLIDE_HEIGHT);

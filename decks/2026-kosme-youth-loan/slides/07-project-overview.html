@@ -9,7 +9,7 @@
     </header>
 
     <div class="slide-body">
-      <div class="split-45-55" style="align-items: center">
+      <div class="split-45-55" style="align-items: center; gap: 22px">
         <div class="stack-sm">
           <article class="card card--accent" data-reveal="1" style="padding: 16px 18px; gap: 8px">
             <span class="badge badge--accent" style="align-self: flex-start">CORE SPEC</span>
@@ -25,7 +25,7 @@
                 </tr>
                 <tr>
                   <th>플랫폼</th>
-                  <td>PC(Steam 글로벌 + STOVE 국내) 얼리액세스 → 정식 출시(멀티플레이 추가) → 콘솔 확장</td>
+                  <td>PC(Steam 글로벌 + STOVE 국내) · <strong>얼리액세스 2027년 12월</strong> → <strong>정식 출시 2028년 12월</strong>(멀티플레이 추가) → 콘솔 확장</td>
                 </tr>
                 <tr>
                   <th>개발 엔진</th>
@@ -45,14 +45,33 @@
           </article>
         </div>
 
-        <div class="visual-slot visual-slot--hero" data-reveal="3" aria-label="Project Beat 대표 플레이 화면 자리">
-          <span class="visual-slot__badge">[시각자료 자리 · 16:9 대표 화면]</span>
-          <p class="visual-slot__title">Project Beat 대표 인게임 플레이 화면</p>
-          <p class="visual-slot__desc">
-            종이 판넬 서커스 무대 위 캐릭터 크루 전투 · 리듬 노트 UI · 단장 연출이<br />
-            한눈에 보이는 16:9 핵심 스크린샷(또는 캡처 스틸) 교체 영역
-          </p>
-        </div>
+        <figure class="hero-photo-mount hero-photo-mount--portal" data-reveal="3" aria-label="Project Beat 실제 인게임 메인 타이틀 화면">
+          <span class="hero-photo-mount__tape" aria-hidden="true"></span>
+          <div class="hero-photo-mount__viewport hero-portal-viewport" data-hat-portal-viewport="true">
+            <img
+              class="hero-photo-mount__img"
+              src="./assets/project-beat-main-menu.png"
+              alt="Project Beat 실제 인게임 메인 타이틀 화면 — UNSTOPPABLE SHOW"
+            />
+            <video
+              class="hero-continue-video no-print"
+              data-continue-video="true"
+              src="./assets/project-beat-continue.mp4"
+              poster="./assets/project-beat-main-menu.png"
+              muted
+              playsinline
+              preload="auto"
+              aria-hidden="true"
+            ></video>
+          </div>
+          <figcaption class="hero-photo-mount__caption">
+            <span class="hero-photo-mount__cap-left">
+              <span class="calm-accent-dot" aria-hidden="true"></span>
+              실제 인게임 메인 타이틀 화면
+            </span>
+            <span class="hero-photo-mount__cap-tag">Unity URP · 16:9</span>
+          </figcaption>
+        </figure>
       </div>
     </div>
 

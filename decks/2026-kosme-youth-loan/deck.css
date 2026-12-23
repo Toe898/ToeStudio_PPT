@@ -1531,3 +1531,4841 @@
   padding-left: 14px;
   border-left: 1px solid var(--color-border-subtle);
 }
+
+/* =========================================================
+   Slide 09 — Real In-Game 3-Layer Exploded Diagram + Aligned Callout Cards
+   ========================================================= */
+.show-arch-body {
+  padding: 10px 0 8px !important;
+  gap: 10px !important;
+  justify-content: space-between;
+}
+
+.show-exploded-stage {
+  position: relative;
+  width: 100%;
+  height: 454px;
+  flex-shrink: 0;
+}
+
+.show-exploded-visual {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 610px;
+  height: 454px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.show-exploded-img {
+  position: absolute;
+  top: 0;
+  left: -45px;
+  width: 649px;
+  height: 454px;
+  max-width: none;
+  display: block;
+  object-fit: contain;
+  user-select: none;
+}
+
+.show-connector-svg {
+  position: absolute;
+  inset: 0;
+  width: 1142px;
+  height: 454px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.show-layer-cards {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 496px;
+  height: 454px;
+  z-index: 3;
+}
+
+.show-layer-kicker {
+  position: absolute;
+  top: 46px;
+  left: 2px;
+  right: 0;
+  margin: 0;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--color-slate-500);
+}
+
+.show-layer-card {
+  position: absolute;
+  left: 0;
+  right: 0;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-soft);
+  padding: 13px 18px 13px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  overflow: hidden;
+}
+
+.show-layer-card::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3.5px;
+}
+
+.show-layer-card--l3 {
+  top: 80px;
+  height: 104px;
+}
+
+.show-layer-card--l3::before {
+  background-color: var(--color-sage);
+}
+
+.show-layer-card--l2 {
+  top: 198px;
+  height: 104px;
+  background-color: #fffbf7;
+  border-color: var(--color-accent-border);
+  box-shadow: 0 4px 14px rgba(186, 69, 38, 0.1);
+}
+
+.show-layer-card--l2::before {
+  width: 4.5px;
+  background-color: var(--color-accent);
+}
+
+.show-layer-card--l1 {
+  top: 316px;
+  height: 96px;
+}
+
+.show-layer-card--l1::before {
+  background-color: var(--color-ink);
+}
+
+.show-layer-card__head {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.show-layer-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #fffdf9;
+  flex-shrink: 0;
+}
+
+.show-layer-badge--sage {
+  background-color: var(--color-sage);
+}
+
+.show-layer-badge--rust {
+  background-color: var(--color-accent);
+}
+
+.show-layer-badge--espresso {
+  background-color: var(--color-ink);
+}
+
+.show-layer-card__title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--color-ink);
+  letter-spacing: -0.02em;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 7px;
+}
+
+.show-layer-card__sub {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--color-slate-500);
+}
+
+.show-layer-card--l2 .show-layer-card__sub {
+  color: var(--color-accent-dark);
+}
+
+.show-layer-pill {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  padding: 2.5px 9px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 700;
+  background-color: var(--color-accent-soft);
+  color: var(--color-accent-dark);
+  border: 1px solid var(--color-accent-border);
+  white-space: nowrap;
+}
+
+.show-layer-card__desc {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--color-slate-600);
+}
+
+.show-layer-card__desc strong {
+  color: var(--color-ink);
+  font-weight: 700;
+}
+
+.show-relation-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 18px;
+  border-radius: var(--radius-md);
+  background-color: var(--color-sage-dark);
+  color: #fffdf9;
+  box-shadow: 0 3px 10px rgba(31, 39, 34, 0.14);
+}
+
+.show-relation-bar__tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  background-color: var(--color-accent);
+  color: #fffdf9;
+  flex-shrink: 0;
+}
+
+.show-relation-bar__text {
+  margin: 0;
+  font-size: 13.2px;
+  line-height: 1.42;
+  color: #e6ede8;
+  white-space: nowrap;
+}
+
+.show-relation-bar__arrow {
+  margin: 0 6px;
+  color: #e7cea8;
+  font-weight: 700;
+}
+
+.show-relation-bar__text strong {
+  color: #fffdf9;
+  font-weight: 700;
+}
+
+/* =========================================================
+   Slide 01 — Opening the Toe Studio Inc. Physical Archive Folder Cover
+   Tone-matched to Body Slides' Crumpled Sage Green Desk (#546B5E)
+   ========================================================= */
+.slide--cover,
+.slide--divider-folder,
+.slide--closing-folder {
+  background-color: var(--color-sage);
+  color: #1f1b18;
+}
+
+.slide--cover::before,
+.slide--divider-folder::before,
+.slide--closing-folder::before {
+  opacity: 0.22;
+}
+
+/* Suppress legacy dark-divider pseudo-stamps when folder divider/closing is active */
+.slide--divider-folder::after,
+.slide--closing-folder::after {
+  content: none !important;
+  display: none !important;
+}
+
+.slide--cover .cover-archive-stage,
+.slide--divider-folder .cover-archive-stage,
+.slide--closing-folder .cover-archive-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  z-index: 2;
+}
+
+/* Top Peeking Terracotta-Rust Index Bar (aligned to 21px inactive folder-tab height) */
+.cover-rust-strip {
+  position: absolute;
+  top: 7px;
+  left: 26px;
+  right: 28px;
+  height: 25px;
+  padding: 0 18px 0 242px;
+  border-radius: 6px 6px 0 0;
+  background-color: #ba4526;
+  color: #fff8ee;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 3px 10px rgba(18, 24, 20, 0.22);
+  z-index: 1;
+}
+
+.cover-rust-strip__main {
+  font-size: 10.2px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  color: #fff8ee;
+  white-space: nowrap;
+}
+
+.cover-rust-strip__code {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  font-variant-numeric: tabular-nums;
+  color: #f6d8bf;
+  white-space: nowrap;
+}
+
+/* Main Physical Manila Kraft Archive Folder — 100% Pixel-Matched to Body 18 Slides (1238x674) */
+.cover-folder {
+  position: absolute;
+  top: 28px;
+  left: 20px;
+  right: 22px;
+  bottom: 18px;
+  z-index: 2;
+}
+
+.cover-folder-tab {
+  position: absolute;
+  top: -23px;
+  left: -1px;
+  height: 25px;
+  padding: 0 14px 0 12px;
+  border-radius: 7px 9px 0 0;
+  background: linear-gradient(180deg, #e1ceaf 0%, #d8c3a5 100%);
+  border-top: 1px solid rgba(255, 252, 244, 0.65);
+  border-left: 1px solid rgba(43, 33, 24, 0.14);
+  border-right: 1px solid rgba(43, 33, 24, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 253, 248, 0.55);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  z-index: 4;
+  white-space: nowrap;
+}
+
+.cover-folder-tab__brand {
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  color: #1f1b18;
+}
+
+.cover-folder-tab__sep {
+  font-size: 10px;
+  color: rgba(43, 33, 24, 0.42);
+}
+
+.cover-folder-tab__num {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+  color: #4f4338;
+}
+
+.cover-folder__body {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(155deg, #dec9ab 0%, #d6bf9f 56%, #ccb390 100%);
+  border-radius: 0 7px 7px 7px;
+  border-top: 1px solid rgba(255, 252, 244, 0.62);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 253, 248, 0.58),
+    inset 0 -1px 0 rgba(58, 43, 28, 0.22),
+    0 2px 4px rgba(10, 14, 12, 0.24),
+    0 12px 28px rgba(15, 22, 18, 0.3);
+  overflow: visible;
+}
+
+.cover-folder__body::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-image: url('../../shared/assets/paper-texture.jpg');
+  background-size: cover;
+  background-position: center;
+  mix-blend-mode: multiply;
+  opacity: 0.19;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Layered Cream Paper Sheet with Tactile Thickness & Dual Contact+Ambient Shadow */
+.cover-cream-sheet {
+  position: absolute;
+  top: 34px;
+  left: 44px;
+  width: 806px;
+  height: 534px;
+  padding: 26px 44px 28px;
+  background: linear-gradient(160deg, #f3eee3 0%, #ede6d9 56%, #e6ded0 100%);
+  border: 1px solid rgba(43, 33, 24, 0.12);
+  border-radius: 2px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 254, 250, 0.85),
+    inset 1px 0 0 rgba(255, 254, 250, 0.52),
+    0 1px 2px rgba(24, 18, 12, 0.24),
+    0 12px 26px rgba(18, 16, 12, 0.21);
+  transform: rotate(-0.5deg);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  z-index: 2;
+}
+
+/* Subtle paper fiber passing gently over cream sheet & stamped ink */
+.cover-cream-sheet::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-image: url('../../shared/assets/paper-texture.jpg');
+  background-size: cover;
+  background-position: center;
+  mix-blend-mode: multiply;
+  opacity: 0.16;
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* Truly Translucent Hand-Torn Terracotta Washi Tape straddling Folder & Cream Sheet Seam */
+.cover-tape {
+  position: absolute;
+  top: 21px;
+  left: 24px;
+  width: 108px;
+  height: 28px;
+  background: linear-gradient(
+    100deg,
+    rgba(196, 78, 45, 0.68) 0%,
+    rgba(182, 65, 34, 0.74) 48%,
+    rgba(198, 84, 50, 0.66) 100%
+  );
+  clip-path: polygon(
+    2% 4%,
+    98% 0%,
+    100% 18%,
+    97.5% 39%,
+    100% 60%,
+    98% 82%,
+    100% 98%,
+    2% 100%,
+    0% 82%,
+    2.8% 62%,
+    0.4% 40%,
+    2.4% 21%
+  );
+  mix-blend-mode: multiply;
+  transform: rotate(-12deg);
+  box-shadow: inset 0 1px 0 rgba(255, 240, 224, 0.35);
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* Translucent Vellum / Tracing Paper Slip overlapping Left Edge of Cream Sheet & Kraft Folder */
+.cover-vellum-slip {
+  position: absolute;
+  top: 178px;
+  left: 16px;
+  width: 140px;
+  height: 162px;
+  padding: 19px 15px 15px;
+  background: linear-gradient(
+    148deg,
+    rgba(253, 250, 244, 0.66) 0%,
+    rgba(246, 241, 231, 0.52) 60%,
+    rgba(241, 235, 223, 0.58) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.62);
+  border-radius: 2px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    inset 0 0 0 1px rgba(43, 33, 24, 0.06),
+    0 1px 3px rgba(28, 22, 16, 0.16),
+    0 10px 20px rgba(24, 20, 14, 0.12);
+  transform: rotate(-2.1deg);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.cover-vellum-slip::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url('../../shared/assets/paper-texture.jpg');
+  background-size: cover;
+  mix-blend-mode: multiply;
+  opacity: 0.1;
+  pointer-events: none;
+}
+
+.cover-vellum-slip__tape {
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  width: 48px;
+  height: 14px;
+  transform: translateX(-50%) rotate(3deg);
+  background-color: rgba(210, 198, 176, 0.62);
+  clip-path: polygon(
+    3% 6%,
+    97% 0%,
+    100% 35%,
+    96% 68%,
+    100% 100%,
+    3% 96%,
+    0% 62%,
+    4% 30%
+  );
+  mix-blend-mode: multiply;
+}
+
+.cover-vellum-slip__code {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.11em;
+  color: rgba(43, 33, 24, 0.64);
+}
+
+.cover-vellum-slip__rule {
+  display: block;
+  width: 100%;
+  height: 1px;
+  background-color: rgba(186, 69, 38, 0.36);
+}
+
+.cover-vellum-slip__meta {
+  font-size: 9.2px;
+  font-weight: 700;
+  line-height: 1.55;
+  letter-spacing: 0.08em;
+  color: rgba(43, 33, 24, 0.56);
+}
+
+.cover-vellum-slip__ticks {
+  display: block;
+  width: 100%;
+  height: 8px;
+  border-top: 1px solid rgba(43, 33, 24, 0.24);
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(43, 33, 24, 0.28) 0 1px,
+    transparent 1px 8px
+  );
+}
+
+.cover-paperclip {
+  position: absolute;
+  top: -19px;
+  right: 212px;
+  width: 31px;
+  height: 60px;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.cover-sheet-topmeta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(31, 27, 24, 0.15);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #5c5247;
+}
+
+.cover-mono-logo-wrap {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 0 2px;
+}
+
+/* Monochrome Logo Stamped directly onto Cream Paper in Pure Black Ink */
+.cover-mono-logo {
+  display: block;
+  width: 396px;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  opacity: 0.88;
+  user-select: none;
+}
+
+.cover-sheet-identity {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 14px;
+  border-top: 1.5px solid #1f1b18;
+}
+
+.cover-sheet-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.cover-archive-title {
+  margin: 0;
+  font-size: 50px;
+  font-weight: 900;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  color: #181512;
+  white-space: nowrap;
+}
+
+.cover-archive-oval {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 18px;
+  border: 2px solid #181512;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: #181512;
+  white-space: nowrap;
+}
+
+.cover-sheet-subrow {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  font-size: 14.5px;
+  line-height: 1.4;
+}
+
+.cover-sheet-ko {
+  font-weight: 800;
+  color: #181512;
+  white-space: nowrap;
+}
+
+.cover-sheet-dot {
+  color: #ba4526;
+  font-weight: 800;
+}
+
+.cover-sheet-tagline {
+  color: #4f463e;
+  font-weight: 500;
+}
+
+/* Mini Red TOE Foot Die-Cut Sticker pinned along Bottom Edge of Cream Sheet */
+.cover-toe-sticker {
+  position: absolute;
+  bottom: -18px;
+  right: 34px;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background-color: #fffdf9;
+  border: 3px solid #fffdf9;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 1px 2px rgba(24, 18, 12, 0.28),
+    0 6px 14px rgba(20, 16, 12, 0.24);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(-9deg);
+  pointer-events: none;
+  z-index: 5;
+}
+
+.cover-toe-sticker__img {
+  display: block;
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+}
+
+/* Curved 2-Strand Rust Hanging Cord SVG with Cast Shadow & Brass Tack */
+.cover-tag-cord {
+  position: absolute;
+  top: -19px;
+  right: 158px;
+  width: 70px;
+  height: 118px;
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* Right Hanging Paper Tag with Dual Shadow, Subtle Grain & Brass Eyelet */
+.cover-hanging-tag {
+  position: absolute;
+  top: 66px;
+  right: 44px;
+  width: 298px;
+  padding: 32px 26px 24px;
+  background: linear-gradient(164deg, #faf6ec 0%, #f3ece0 100%);
+  border: 1px solid rgba(43, 33, 24, 0.15);
+  border-radius: 5px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 1px 3px rgba(24, 18, 12, 0.24),
+    0 12px 26px rgba(18, 15, 12, 0.22);
+  transform: rotate(1.8deg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  z-index: 3;
+  overflow: hidden;
+}
+
+.cover-hanging-tag::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url('../../shared/assets/paper-texture.jpg');
+  background-size: cover;
+  mix-blend-mode: multiply;
+  opacity: 0.14;
+  pointer-events: none;
+}
+
+.cover-hanging-tag__eyelet {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  width: 15px;
+  height: 15px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(circle at 60% 62%, #bfa788 0%, #7d674d 100%);
+  border: 2.5px solid #a64a28;
+  box-shadow:
+    inset 0 1.5px 2.5px rgba(24, 16, 10, 0.55),
+    0 1px 0 rgba(255, 252, 245, 0.85),
+    0 0 0 1px rgba(112, 42, 18, 0.42);
+}
+
+.cover-hanging-tag__kicker {
+  margin-top: 6px;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: #ba4526;
+}
+
+.cover-hanging-tag__title {
+  margin: 0;
+  font-size: 31px;
+  font-weight: 900;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: #181512;
+}
+
+.cover-hanging-tag__genre {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  background-color: #e6ebe7;
+  color: #3f5348;
+}
+
+.cover-hanging-tag__rule {
+  width: 100%;
+  height: 0;
+  margin: 6px 0 4px;
+  border-top: 1px dashed rgba(43, 33, 24, 0.24);
+}
+
+.cover-hanging-tag__purpose {
+  margin: 0;
+  font-size: 12.2px;
+  line-height: 1.52;
+  color: #4f463e;
+}
+
+.cover-hanging-tag__purpose strong {
+  color: #181512;
+  font-weight: 700;
+}
+
+/* Bottom-Right Overlapping Rust Circular Archive Stamps (Ink-Soaked Multiply on Kraft) */
+.cover-stamps {
+  position: absolute;
+  right: 58px;
+  bottom: 76px;
+  width: 232px;
+  height: 144px;
+  mix-blend-mode: multiply;
+  opacity: 0.84;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.cover-stamps__svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Printed Archival Metadata Strip along Bottom of Kraft Folder */
+.cover-folder-meta {
+  position: absolute;
+  left: 40px;
+  right: 40px;
+  bottom: 0;
+  height: 56px;
+  border-top: 1px solid rgba(43, 33, 24, 0.2);
+  display: grid;
+  grid-template-columns: 0.9fr 0.9fr 1.35fr 1.05fr;
+  align-items: center;
+  gap: 16px;
+  z-index: 2;
+}
+
+.cover-folder-meta__item {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.cover-folder-meta__label {
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #6b5b4b;
+}
+
+.cover-folder-meta__val {
+  font-size: 12.2px;
+  font-weight: 700;
+  color: #211c18;
+}
+
+/* =========================================================
+   Chapter Divider Folders (section-01~04) & Closing Folder (20-closing)
+   Shared Physical Manila Kraft Archive Folder System
+   ========================================================= */
+.divider-rust-strip {
+  padding: 0 22px 0 820px;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.divider-rust-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.divider-rust-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: rgba(255, 248, 238, 0.5);
+}
+
+.divider-rust-step__dot {
+  width: 5.5px;
+  height: 5.5px;
+  border-radius: 50%;
+  border: 1.2px solid rgba(255, 248, 238, 0.6);
+  background-color: transparent;
+}
+
+.divider-rust-step.is-done {
+  color: #f6d8bf;
+}
+
+.divider-rust-step.is-done .divider-rust-step__dot {
+  background-color: #f6d8bf;
+  border-color: #f6d8bf;
+}
+
+.divider-rust-step.is-current {
+  color: #fffdf9;
+  font-weight: 800;
+}
+
+.divider-rust-step.is-current .divider-rust-step__dot {
+  width: 7px;
+  height: 7px;
+  background-color: #fffdf9;
+  border-color: #fffdf9;
+}
+
+.divider-rust-step__line {
+  width: 12px;
+  height: 1px;
+  background-color: rgba(255, 248, 238, 0.32);
+}
+
+.divider-rust-step__line.is-done {
+  background-color: rgba(246, 216, 191, 0.8);
+}
+
+/* Exact Pixel-Matched Alignment with Body 18 Slides' Active 5-Tab Bar (01..04) */
+.cover-folder-tab--ch1 {
+  left: 48px;
+}
+
+.cover-folder-tab--ch2 {
+  left: 141px;
+}
+
+.cover-folder-tab--ch3 {
+  left: 245px;
+}
+
+.cover-folder-tab--ch4 {
+  left: 330px;
+}
+
+.cover-folder__body--staggered {
+  border-radius: 7px;
+}
+
+/* Chapter Divider Cream Sheet Content */
+.divider-cream-sheet {
+  padding: 28px 46px 30px;
+}
+
+.divider-sheet-hero {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+  padding-left: 78px;
+}
+
+.divider-sheet-num-row {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.divider-sheet-num {
+  font-size: 126px;
+  font-weight: 900;
+  line-height: 0.88;
+  letter-spacing: -0.055em;
+  font-variant-numeric: tabular-nums;
+  color: #1c1814;
+  mix-blend-mode: multiply;
+  opacity: 0.88;
+}
+
+.divider-sheet-badge-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 9px;
+}
+
+.divider-sheet-act {
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: #ba4526;
+}
+
+.divider-sheet-title {
+  margin: 0;
+  font-size: 50px;
+  font-weight: 900;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  color: #181512;
+}
+
+.divider-sheet-foot {
+  padding-top: 15px;
+  padding-left: 78px;
+  border-top: 1.5px solid #1f1b18;
+}
+
+.divider-sheet-sub {
+  margin: 0;
+  font-size: 17.5px;
+  font-weight: 500;
+  line-height: 1.52;
+  color: #4a4139;
+}
+
+/* Chapter Divider Hanging Tag Topic List */
+.divider-hanging-tag {
+  padding: 31px 22px 20px;
+  align-items: stretch;
+  text-align: left;
+  gap: 10px;
+}
+
+.divider-hanging-tag .cover-hanging-tag__kicker {
+  text-align: center;
+}
+
+.divider-tag-list {
+  list-style: none;
+  margin: 2px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.divider-tag-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  padding-top: 7px;
+  border-top: 1px dashed rgba(43, 33, 24, 0.18);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #211c18;
+  line-height: 1.35;
+}
+
+.divider-tag-list li:first-child {
+  padding-top: 0;
+  border-top: none;
+}
+
+.divider-tag-num {
+  font-size: 11px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: #ba4526;
+  flex-shrink: 0;
+}
+
+/* Divider Bottom Kraft Folder Meta Strip */
+.divider-folder-meta {
+  grid-template-columns: 1fr auto auto;
+  gap: 24px;
+}
+
+.divider-folder-page {
+  font-size: 12px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: #211c18;
+}
+
+/* Closing Folder Slide (20-closing.html) */
+.closing-cream-sheet {
+  padding: 24px 40px 26px;
+}
+
+.closing-sheet-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+  padding-left: 72px;
+}
+
+.closing-sheet-logo-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.closing-ink-logo {
+  display: block;
+  width: 214px;
+  height: auto;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  opacity: 0.88;
+  user-select: none;
+}
+
+.closing-sheet-vision {
+  margin: 0;
+  font-size: 35px;
+  font-weight: 900;
+  line-height: 1.28;
+  letter-spacing: -0.028em;
+  color: #181512;
+}
+
+.closing-sheet-sub {
+  margin: 0;
+  font-size: 15.8px;
+  line-height: 1.56;
+  color: #4a4139;
+}
+
+.closing-sheet-sub strong {
+  color: #181512;
+  font-weight: 800;
+}
+
+.closing-folder-meta {
+  grid-template-columns: 1.25fr 0.95fr 0.95fr 1.2fr auto;
+  gap: 14px;
+}
+
+.closing-tag-qa {
+  margin: 0;
+  font-size: 34px;
+  font-weight: 900;
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  color: #181512;
+}
+
+/* =========================================================
+   Slide 07 — Real In-Game Hero Screenshot Photo Mount (07-project-overview.html)
+   ========================================================= */
+.hero-photo-mount {
+  position: relative;
+  margin: 0;
+  padding: 10px 10px 11px;
+  background-color: #fffdf9;
+  border: 1px solid rgba(43, 33, 24, 0.14);
+  border-radius: 8px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 2px 5px rgba(32, 24, 18, 0.12),
+    0 12px 26px rgba(32, 24, 18, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.hero-photo-mount__tape {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  width: 82px;
+  height: 18px;
+  transform: translateX(-50%) rotate(-1.8deg);
+  background: linear-gradient(96deg, rgba(196, 78, 45, 0.72) 0%, rgba(182, 65, 34, 0.78) 55%, rgba(198, 84, 50, 0.7) 100%);
+  clip-path: polygon(
+    2% 8%,
+    98% 0%,
+    100% 34%,
+    97% 68%,
+    100% 100%,
+    2% 96%,
+    0% 64%,
+    3% 30%
+  );
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.hero-photo-mount__viewport {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 4px;
+  overflow: hidden;
+  background-color: #1f1916;
+  border: 1px solid rgba(43, 33, 24, 0.12);
+}
+
+.hero-photo-mount__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-photo-mount__caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 4px;
+}
+
+.hero-photo-mount__cap-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-slate-600);
+}
+
+.hero-photo-mount__cap-tag {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--color-sage-dark);
+  background-color: var(--color-sage-soft);
+  padding: 2.5px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+/* =========================================================
+   Slide 09 — Full-Width Horizontal Left->Right 3-Layer Show (Sequential Steps)
+   ========================================================= */
+.show-h-body {
+  padding: 8px 0 8px !important;
+  gap: 8px !important;
+  justify-content: space-between;
+}
+
+.show-h-bypass {
+  width: 100%;
+  height: 50px;
+  flex-shrink: 0;
+}
+
+.show-h-bypass__svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.show-h-grid {
+  width: 100%;
+  height: 394px;
+  display: grid;
+  grid-template-columns: 320px 44px 360px 44px 374px;
+  align-items: stretch;
+  flex-shrink: 0;
+}
+
+.show-h-grid--v2 {
+  height: 396px;
+  grid-template-columns: 316px 68px 346px 68px 344px;
+}
+
+.show-h-grid--v2 .show-h-visual {
+  height: 252px;
+}
+
+.show-h-grid--v2 .show-h-pane-img {
+  max-height: 252px;
+  transform: scale(1.1);
+}
+
+.show-h-grid--v2 .show-h-card {
+  padding: 10px 14px 10px 16px;
+  gap: 5px;
+}
+
+.show-h-grid--v2 .show-layer-card__desc {
+  font-size: 11.7px;
+  line-height: 1.44;
+}
+
+.show-h-conn--wide {
+  padding-top: 98px;
+  gap: 3px;
+}
+
+.show-h-conn__svg-wide {
+  display: block;
+  width: 62px;
+  height: 30px;
+}
+
+.show-h-conn__label--stack {
+  text-align: center;
+  line-height: 1.25;
+  padding: 3px 6px;
+  border-radius: 8px;
+  font-size: 9.8px;
+}
+
+.show-h-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.show-h-visual {
+  position: relative;
+  height: 274px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.show-h-visual--player {
+  background-color: #f3eee3;
+  border: 1px dashed rgba(84, 107, 94, 0.32);
+  border-radius: var(--radius-lg);
+  padding: 8px;
+}
+
+.show-h-pane-tag {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2.5px 9px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #fffdf9;
+  z-index: 2;
+}
+
+.show-h-pane-tag--sage {
+  background-color: var(--color-sage);
+}
+
+.show-h-player-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.show-h-visual--pane {
+  padding: 0;
+}
+
+.show-h-pane-img {
+  display: block;
+  max-width: 100%;
+  max-height: 274px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  transform: scale(1.12);
+  user-select: none;
+}
+
+.show-h-card {
+  position: relative;
+  flex: 1;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-soft);
+  padding: 12px 15px 12px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  overflow: hidden;
+}
+
+.show-h-card::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3.5px;
+}
+
+.show-h-card--l3::before {
+  background-color: var(--color-sage);
+}
+
+.show-h-card--l2 {
+  background-color: #fffbf7;
+  border-color: var(--color-accent-border);
+  box-shadow: 0 4px 12px rgba(186, 69, 38, 0.1);
+}
+
+.show-h-card--l2::before {
+  width: 4.5px;
+  background-color: var(--color-accent);
+}
+
+.show-h-card--l1::before {
+  background-color: var(--color-ink);
+}
+
+.show-h-card .show-layer-card__title {
+  font-size: 15px;
+}
+
+.show-h-card .show-layer-card__sub {
+  font-size: 11.8px;
+}
+
+.show-h-card .show-layer-card__desc {
+  font-size: 12.2px;
+  line-height: 1.46;
+}
+
+.show-h-conn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: 114px;
+  gap: 2px;
+}
+
+.show-h-conn__svg {
+  display: block;
+  width: 42px;
+  height: 36px;
+}
+
+.show-h-conn__label {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  padding: 2px 5px;
+  border-radius: 999px;
+}
+
+.show-h-conn__label--sage {
+  color: var(--color-sage-dark);
+  background-color: var(--color-sage-soft);
+}
+
+.show-h-conn__label--rust {
+  color: var(--color-accent-dark);
+  background-color: var(--color-accent-soft);
+  border: 1px solid var(--color-accent-border);
+}
+
+/* =========================================================
+   Slide 13 (11-art-production.html) — 2-Column Editorial + Frameless Hip Die-Cut Sticker Collage
+   ========================================================= */
+.art-hip-body {
+  padding: 12px 0 8px !important;
+  justify-content: center;
+}
+
+.art-hip-grid {
+  display: grid;
+  grid-template-columns: 500px 1fr;
+  gap: 20px;
+  align-items: stretch;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+
+.art-hip-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 0;
+}
+
+.art-hip-card {
+  flex: 1;
+  padding: 18px 20px;
+  gap: 11px;
+  justify-content: center;
+}
+
+.art-hip-card--navy {
+  border-left: 4px solid var(--color-navy);
+}
+
+.art-hip-card .card__title {
+  font-size: 16.5px;
+  letter-spacing: -0.02em;
+}
+
+.art-hip-list {
+  gap: 10px;
+}
+
+.art-hip-list li {
+  font-size: 13.4px;
+  line-height: 1.54;
+}
+
+/* Frameless Collage Stage — 0 Borders, 0 Box Frame, Direct on Crumpled Warm Ivory Sheet */
+.art-hip-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 486px;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  overflow: visible;
+}
+
+.art-hip-item {
+  position: absolute;
+  pointer-events: none;
+  transform: rotate(var(--stk-rot, 0deg));
+  transform-origin: center center;
+}
+
+.art-hip-item__inner {
+  width: 100%;
+  height: auto;
+}
+
+.art-hip-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+}
+
+/* Upper Focal Hero — Representative Boss Monster (음악 기사단장) */
+.art-hip-item--boss {
+  top: 0;
+  left: 128px;
+  width: 306px;
+  --stk-rot: -2deg;
+  z-index: 2;
+}
+
+/* Mid / Front Layer — URP 2.5D KiKi & Prop-Swap Monster Pair */
+.art-hip-item--kiki {
+  bottom: 10px;
+  left: 4px;
+  width: 162px;
+  --stk-rot: -4.5deg;
+  z-index: 4;
+}
+
+.art-hip-item--melee {
+  bottom: 22px;
+  left: 158px;
+  width: 220px;
+  --stk-rot: -2.2deg;
+  z-index: 5;
+}
+
+.art-hip-item--ranged {
+  bottom: 8px;
+  right: -4px;
+  width: 228px;
+  --stk-rot: 3.5deg;
+  z-index: 6;
+}
+
+/* Hip Rust Die-Cut Mini Sticker Badge between Melee & Ranged Mobs */
+.art-hip-swap {
+  position: absolute;
+  top: 264px;
+  left: 332px;
+  transform: rotate(2.5deg);
+  z-index: 8;
+  pointer-events: none;
+}
+
+.art-hip-swap__inner {
+  display: inline-flex;
+  align-items: center;
+  padding: 5.5px 14px;
+  border-radius: 999px;
+  font-size: 11.8px;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  color: #fffdf9;
+  background-color: var(--color-accent);
+  border: 2.5px solid #fffdf9;
+  box-shadow: 0 3px 9px rgba(32, 24, 18, 0.24);
+  white-space: nowrap;
+}
+
+/* Restrained Frameless Die-Cut Mini Label Stickers */
+.art-hip-tag {
+  position: absolute;
+  pointer-events: none;
+  z-index: 7;
+}
+
+.art-hip-tag--boss {
+  top: 10px;
+  left: 12px;
+  transform: rotate(-2.5deg);
+}
+
+.art-hip-tag--mobs {
+  bottom: 4px;
+  left: 256px;
+  transform: rotate(-2deg);
+  z-index: 8;
+}
+
+.art-hip-tag__inner {
+  display: inline-flex;
+  align-items: center;
+  padding: 3.5px 10px;
+  border-radius: 4px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 10.2px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: var(--color-ink);
+  background-color: #fffdf9;
+  border: 1.5px solid rgba(43, 33, 24, 0.2);
+  box-shadow: 0 2px 6px rgba(32, 24, 18, 0.14);
+  white-space: nowrap;
+}
+
+.art-hip-tag--boss .art-hip-tag__inner {
+  color: #fffdf9;
+  background-color: var(--color-ink);
+  border: 2px solid #fffdf9;
+  box-shadow: 0 2px 8px rgba(32, 24, 18, 0.22);
+}
+
+.art-hip-tag--mobs .art-hip-tag__inner {
+  color: #fffdf9;
+  background-color: var(--color-sage-dark);
+  border: 2px solid #fffdf9;
+  box-shadow: 0 2px 7px rgba(32, 24, 18, 0.2);
+}
+
+/* Automatic Sticker-Slap Entrance Animation (Present Mode Only, 0 Extra Clicks) */
+@keyframes art-sticker-slap {
+  0% {
+    opacity: 0;
+    transform: scale(1.07) translateY(-6px);
+  }
+  72% {
+    opacity: 1;
+    transform: scale(0.99) translateY(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+body[data-mode='present'] .slide--art-stickers.is-active .art-hip-item--boss .art-hip-item__inner {
+  animation: art-sticker-slap 320ms cubic-bezier(0.22, 1, 0.36, 1) 60ms both;
+}
+
+body[data-mode='present'] .slide--art-stickers.is-active .art-hip-item--kiki .art-hip-item__inner {
+  animation: art-sticker-slap 320ms cubic-bezier(0.22, 1, 0.36, 1) 140ms both;
+}
+
+body[data-mode='present'] .slide--art-stickers.is-active .art-hip-item--melee .art-hip-item__inner {
+  animation: art-sticker-slap 320ms cubic-bezier(0.22, 1, 0.36, 1) 220ms both;
+}
+
+body[data-mode='present'] .slide--art-stickers.is-active .art-hip-item--ranged .art-hip-item__inner {
+  animation: art-sticker-slap 320ms cubic-bezier(0.22, 1, 0.36, 1) 300ms both;
+}
+
+body[data-mode='present'] .slide--art-stickers.is-active .art-hip-swap__inner,
+body[data-mode='present'] .slide--art-stickers.is-active .art-hip-tag__inner {
+  animation: art-sticker-slap 300ms cubic-bezier(0.22, 1, 0.36, 1) 380ms both;
+}
+
+/* Doc Mode, Print Mode, Reduced Motion: Instant Static Collage Preserving All Static Tilts */
+body[data-mode='doc'] .slide--art-stickers .art-hip-item__inner,
+body[data-mode='doc'] .slide--art-stickers .art-hip-swap__inner,
+body[data-mode='doc'] .slide--art-stickers .art-hip-tag__inner {
+  animation: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+@media print, (prefers-reduced-motion: reduce) {
+  .slide--art-stickers .art-hip-item__inner,
+  .slide--art-stickers .art-hip-swap__inner,
+  .slide--art-stickers .art-hip-tag__inner {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* =========================================================
+   Slide 15 (13-demo-alpha) — Dominant "약 4개월" Velocity Hero Panel
+   ========================================================= */
+.demo-hero-panel {
+  display: grid;
+  grid-template-columns: 1fr 254px;
+  align-items: center;
+  gap: 20px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-accent-border);
+  border-left: 4.5px solid var(--color-accent);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+  padding: 16px 22px;
+}
+
+.demo-hero-panel__left {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.demo-hero-stat {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+}
+
+.demo-hero-stat__num {
+  font-size: 46px;
+  font-weight: 900;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  color: var(--color-accent);
+  white-space: nowrap;
+}
+
+.demo-hero-stat__period {
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-sage-dark);
+  background-color: var(--color-sage-soft);
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+
+.demo-hero-panel__quote {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--color-slate-600);
+}
+
+.demo-hero-panel__quote strong {
+  color: var(--color-ink);
+  font-weight: 800;
+}
+
+.demo-hero-mini-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 11px 14px;
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface-subtle);
+  border: 1px solid var(--color-border-subtle);
+}
+
+.demo-hero-mini-progress__top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.demo-hero-mini-progress__label {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--color-slate-600);
+}
+
+.demo-hero-mini-progress__pct {
+  font-size: 15px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-ink);
+}
+
+.demo-hero-mini-progress__sub {
+  font-size: 10.5px;
+  color: var(--color-slate-500);
+}
+
+/* =========================================================
+   Slide 21 (17a-before-after) — Loan Before / After Comparison Matrix
+   ========================================================= */
+.ba-body {
+  gap: 18px !important;
+  justify-content: center;
+}
+
+.ba-thesis-bar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 15px 22px;
+  border-radius: var(--radius-lg);
+  background-color: var(--color-sage-dark);
+  color: #fffdf9;
+  box-shadow: 0 4px 14px rgba(31, 39, 34, 0.14);
+}
+
+.ba-thesis-bar__tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 800;
+  background-color: var(--color-accent);
+  color: #fffdf9;
+  flex-shrink: 0;
+}
+
+.ba-thesis-bar__text {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.45;
+  color: #e4ece7;
+}
+
+.ba-thesis-bar__text strong {
+  color: #fffdf9;
+  font-weight: 800;
+}
+
+.ba-matrix {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ba-matrix__head {
+  display: grid;
+  grid-template-columns: 180px 1fr 44px 1.2fr;
+  align-items: end;
+  gap: 10px;
+  padding: 0 4px;
+}
+
+.ba-col-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--color-slate-500);
+  padding-bottom: 6px;
+}
+
+.ba-col-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 8px 18px;
+  border-radius: var(--radius-md);
+}
+
+.ba-col-head--before {
+  background-color: #ebe4d7;
+  color: var(--color-slate-600);
+}
+
+.ba-col-head--after {
+  background-color: var(--color-accent-soft);
+  border: 1px solid var(--color-accent-border);
+  color: var(--color-accent-dark);
+}
+
+.ba-col-head__eyebrow {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  opacity: 0.78;
+}
+
+.ba-col-head__title {
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.ba-row {
+  display: grid;
+  grid-template-columns: 180px 1fr 44px 1.2fr;
+  align-items: stretch;
+  gap: 10px;
+}
+
+.ba-row__category {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 16px;
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border-subtle);
+  font-size: 15.5px;
+  color: var(--color-ink);
+}
+
+.ba-row__num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  font-size: 11px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  background-color: var(--color-surface-subtle);
+  color: var(--color-sage-dark);
+  flex-shrink: 0;
+}
+
+.ba-row__num--accent {
+  background-color: var(--color-accent);
+  color: #fffdf9;
+}
+
+.ba-cell {
+  display: flex;
+  align-items: center;
+  padding: 18px 22px;
+  border-radius: var(--radius-md);
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+.ba-cell--before {
+  background-color: #f0ebe1;
+  border: 1px solid rgba(43, 33, 24, 0.08);
+  color: var(--color-slate-600);
+}
+
+.ba-cell--after {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border-subtle);
+  border-left: 4px solid var(--color-sage);
+  box-shadow: var(--shadow-soft);
+  color: var(--color-ink);
+}
+
+.ba-cell--outcome {
+  background-color: #fffbf7;
+  border-color: var(--color-accent-border);
+  border-left: 4.5px solid var(--color-accent);
+  font-size: 18px;
+  color: var(--color-accent-dark);
+}
+
+.ba-row__arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--color-slate-400);
+}
+
+.ba-row__arrow--accent {
+  color: var(--color-accent);
+}
+
+/* =========================================================
+   Slides 22 & 23 (17-funding-plan, 18-repayment-plan) — Financial Tables
+   ========================================================= */
+.ch04-body {
+  gap: 12px !important;
+  padding: 10px 0 8px !important;
+  justify-content: space-between;
+}
+
+.ch04-table-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.ch04-table-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.ch04-table-caption__title {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--color-ink);
+}
+
+.ch04-table th {
+  padding: 8px 14px;
+  font-size: 12px;
+}
+
+.ch04-table td {
+  padding: 7.5px 14px;
+  font-size: 12.8px;
+}
+
+.ch04-table__total {
+  background-color: #faefe9;
+}
+
+.ch04-bar-cell {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.ch04-mini-bar {
+  width: 84px;
+  height: 7px;
+  border-radius: 999px;
+  background-color: #ebe5d9;
+  overflow: hidden;
+  display: inline-block;
+}
+
+.ch04-mini-bar__fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background-color: #9b8f82;
+}
+
+.ch04-mini-bar__fill--rust {
+  background-color: var(--color-accent);
+}
+
+.ch04-mini-bar__fill--sage {
+  background-color: var(--color-sage);
+}
+
+.ch04-pct {
+  min-width: 42px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.ch04-inline-tag {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 700;
+  background-color: var(--color-sage-soft);
+  color: var(--color-sage-dark);
+}
+
+/* =========================================================
+   Slide 24 (19-roadmap) — Confirmed Schedule + Investment Priority Split
+   ========================================================= */
+.timeline__marker--accent {
+  background-color: var(--color-accent) !important;
+  color: #fffdf9 !important;
+}
+
+.timeline__marker--sage {
+  background-color: var(--color-sage) !important;
+  color: #fffdf9 !important;
+}
+
+.timeline__card--accent {
+  background-color: #fffbf7 !important;
+  border-color: var(--color-accent-border) !important;
+}
+
+.timeline__card--sage {
+  background-color: #f3f7f4 !important;
+  border-color: #ced9d2 !important;
+}
+
+.timeline__period--accent {
+  color: var(--color-accent) !important;
+  font-weight: 800 !important;
+}
+
+.timeline__period--sage {
+  color: var(--color-sage-dark) !important;
+  font-weight: 800 !important;
+}
+
+.roadmap-bottom-split {
+  display: grid;
+  grid-template-columns: 1.24fr 1fr;
+  gap: 18px;
+  align-items: stretch;
+  flex: 1;
+  min-height: 0;
+}
+
+.roadmap-invest-card {
+  padding: 16px 20px;
+  gap: 10px;
+  justify-content: space-between;
+}
+
+.roadmap-invest-lead {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.48;
+  color: var(--color-ink);
+  padding: 9px 14px;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-accent-soft);
+  border: 1px solid var(--color-accent-border);
+}
+
+.roadmap-invest-lead strong {
+  color: var(--color-accent-dark);
+  font-weight: 800;
+}
+
+.roadmap-invest-uses {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--color-border-subtle);
+}
+
+.roadmap-invest-uses__label {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--color-slate-500);
+  white-space: nowrap;
+}
+
+.roadmap-use-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  background-color: var(--color-sage-soft);
+  color: var(--color-sage-dark);
+  white-space: nowrap;
+}
+
+.roadmap-bench-col {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  justify-content: space-between;
+}
+
+.roadmap-bench-card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  padding: 11px 15px;
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border-subtle);
+  box-shadow: var(--shadow-soft);
+}
+
+.roadmap-bench-card__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--color-ink);
+}
+
+.roadmap-bench-card__meta {
+  font-size: 11.2px;
+  color: var(--color-slate-500);
+}
+
+.roadmap-bench-card__text {
+  margin: 0;
+  font-size: 12.2px;
+  line-height: 1.48;
+  color: var(--color-slate-600);
+}
+
+.roadmap-bench-card__text strong {
+  color: var(--color-ink);
+  font-weight: 700;
+}
+
+/* =========================================================
+   Slide 11 (09-show-structure.html) — Diagonal Corridor 3D Showpiece (Owner Sketch v6)
+   L3 Bottom-Left (Front) -> L2 Center Transparent Curtain -> L1 Top-Right 3D Stage Box
+   ========================================================= */
+.show-exp-body {
+  padding: 6px 0 6px !important;
+  gap: 8px !important;
+  justify-content: space-between;
+}
+
+.show-exp-stage {
+  position: relative;
+  width: 100%;
+  height: 282px;
+  flex-shrink: 0;
+  overflow: visible;
+}
+
+.show-exp-guides {
+  position: absolute;
+  inset: 0;
+  width: 1142px;
+  height: 282px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.show-exp-pane {
+  position: absolute;
+  pointer-events: none;
+}
+
+/* L1 (Top-Right Back, z-index: 1): Real Unity MainCamera 3D Side-Angle Circus Stage */
+.show-exp-pane--l1 {
+  left: 652px;
+  top: 12.3px;
+  width: 352px;
+  height: 173.2px;
+  z-index: 1;
+}
+
+/* L2 (Center Middle, z-index: 2): 304x180.5 COMPLETELY TRANSPARENT Curtain Window */
+.show-exp-pane--l2 {
+  left: 376px;
+  top: 37.7px;
+  width: 304px;
+  height: 180.5px;
+  z-index: 2;
+}
+
+/* L3 (Bottom-Left Front, z-index: 3): 280x183.5 Transparent Sage Player Window */
+.show-exp-pane--l3 {
+  left: 68px;
+  top: 66px;
+  width: 280px;
+  height: 183.5px;
+  z-index: 3;
+}
+
+/* Cross-Section Slices aligned exactly to the 2 Straight Corridor Rails (skewY 5deg) */
+.show-v4-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 9px;
+  overflow: hidden;
+  transform-origin: 0 0;
+  transform: skewY(5deg);
+}
+
+/* L1: Crisp Deep Espresso Stage Frame holding Real Unity 3D Side-Angle Stage */
+.show-v4-card--l1 {
+  background-color: #160c07;
+  border: 2.5px solid #2b2118;
+  box-shadow:
+    0 12px 26px rgba(24, 18, 12, 0.26),
+    inset 0 0 0 1.4px rgba(255, 240, 208, 0.36);
+}
+
+/* L2: COMPLETELY TRANSPARENT Window — Center Open to L1 Real 3D Stage & Warm Ivory Sheet */
+.show-v4-card--l2 {
+  background: transparent;
+  border: 2.5px solid var(--color-accent);
+  box-shadow:
+    0 10px 22px rgba(132, 40, 18, 0.16),
+    inset 0 0 0 1.2px rgba(255, 248, 236, 0.55);
+}
+
+/* L3: Transparent Sage Player Window Facing Up-Right into the Corridor */
+.show-v4-card--l3 {
+  background-color: rgba(255, 253, 249, 0.24);
+  border: 2.5px solid var(--color-sage);
+  box-shadow:
+    0 12px 26px rgba(45, 62, 53, 0.18),
+    inset 0 0 0 1.5px rgba(255, 255, 255, 0.62);
+}
+
+/* Real Unity 3D Side-Angle Circus Stage Background */
+.show-v7-real-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 45%;
+  display: block;
+  user-select: none;
+}
+
+/* Crisp Layer Corner Pill Tags */
+.show-v4-tag {
+  position: absolute;
+  top: 8px;
+  left: 10px;
+  z-index: 12;
+  display: inline-flex;
+  align-items: center;
+  padding: 2.5px 9px;
+  border-radius: 999px;
+  font-size: 9.2px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #fffdf9;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.26);
+}
+
+.show-v4-tag--l1 {
+  background-color: rgba(43, 33, 24, 0.92);
+  border: 1px solid rgba(255, 240, 210, 0.45);
+}
+
+.show-v4-tag--l2 {
+  background-color: var(--color-accent);
+  border: 1px solid rgba(255, 240, 214, 0.58);
+}
+
+.show-v4-tag--l3 {
+  background-color: var(--color-sage-dark);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+/* L1 — 2.5D Standees Standing Upright on the Real Unity 3D Diagonal Wooden Stage Floor */
+.stage-actor {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: skewY(-5deg);
+}
+
+.stage-actor__sprite {
+  display: block;
+  width: 100%;
+  height: auto;
+  position: relative;
+  z-index: 2;
+  transform-origin: center bottom;
+  user-select: none;
+}
+
+.stage-actor__shadow {
+  position: absolute;
+  bottom: -2px;
+  width: 74%;
+  height: 8px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(20, 10, 4, 0.72) 0%, rgba(20, 10, 4, 0) 74%);
+  z-index: 1;
+}
+
+/* Front-Left Hero KiKi on the Illuminated Wooden Stage Foreground */
+.stage-actor--kiki {
+  left: 17%;
+  bottom: 6%;
+  width: 66px;
+  z-index: 6;
+}
+
+.stage-actor--kiki .stage-actor__shadow {
+  width: 72%;
+  height: 10px;
+  bottom: 0;
+}
+
+/* Mid-Back Monster Trio Aligned on the Real 3D Diagonal Lanes */
+.stage-actor--mob1 {
+  left: 36%;
+  bottom: 30%;
+  width: 48px;
+  z-index: 3;
+}
+
+.stage-actor--mob2 {
+  left: 49%;
+  bottom: 26%;
+  width: 48px;
+  z-index: 4;
+}
+
+.stage-actor--mob3 {
+  left: 61%;
+  bottom: 21%;
+  width: 58px;
+  z-index: 5;
+}
+
+/* L2 — Bottom-Right Ringmaster Closeup + Center Ink Speech Bubble + Live Parting Velvet Curtains */
+.show-v4-ringmaster {
+  position: absolute;
+  bottom: -16px;
+  right: 2%;
+  width: 164px;
+  height: auto;
+  display: block;
+  z-index: 3;
+  user-select: none;
+}
+
+.show-v4-speech {
+  position: absolute;
+  top: 46px;
+  left: 38px;
+  width: 148px;
+  height: auto;
+  display: block;
+  z-index: 4;
+  user-select: none;
+}
+
+.show-v4-curtain {
+  position: absolute;
+  top: 0;
+  width: 54%;
+  height: 102%;
+  object-fit: cover;
+  display: block;
+  z-index: 5;
+  user-select: none;
+}
+
+.show-v4-curtain--left {
+  left: 0;
+  object-position: right top;
+  transform: translateX(-78%);
+}
+
+.show-v4-curtain--right {
+  right: 0;
+  object-position: left top;
+  transform: translateX(78%);
+}
+
+.show-v4-curtain-top {
+  position: absolute;
+  top: -2px;
+  left: -2%;
+  width: 104%;
+  height: 20px;
+  object-fit: fill;
+  display: block;
+  z-index: 6;
+  user-select: none;
+}
+
+/* L3 — Player Audience Viewfinder SVG */
+.show-v4-player-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Unified High-Legibility Bidirectional Relation Bar */
+.show-exp-relbar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 12px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background-color: #fffbf7;
+  border: 1px solid var(--color-accent-border);
+  box-shadow: 0 2px 8px rgba(186, 69, 38, 0.08);
+  flex-shrink: 0;
+}
+
+.show-exp-relbar__side {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--color-accent-dark);
+  text-align: center;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+}
+
+.show-exp-relbar__hub {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 16px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 800;
+  color: #fffdf9;
+  background-color: var(--color-accent);
+  white-space: nowrap;
+}
+
+/* 3 Clean Layer Explanation Cards */
+.show-exp-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  flex: 1;
+  min-height: 0;
+}
+
+.show-exp-card {
+  position: relative;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-soft);
+  padding: 11px 15px 11px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  overflow: hidden;
+}
+
+.show-exp-card::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3.5px;
+}
+
+.show-exp-card--l1::before {
+  background-color: var(--color-ink);
+}
+
+.show-exp-card--l2 {
+  background-color: #fffbf7;
+  border-color: var(--color-accent-border);
+  box-shadow: 0 4px 14px rgba(186, 69, 38, 0.1);
+}
+
+.show-exp-card--l2::before {
+  width: 4.5px;
+  background-color: var(--color-accent);
+}
+
+.show-exp-card--l3::before {
+  background-color: var(--color-sage);
+}
+
+.show-exp-card__desc {
+  margin: 0;
+  font-size: 12.8px;
+  line-height: 1.46;
+  color: var(--color-slate-600);
+}
+
+.show-exp-card__desc strong {
+  color: var(--color-ink);
+  font-weight: 700;
+}
+
+/* =========================================================
+   Slide 11 Live Keyframes (Present Mode Only, 0 Extra Clicks)
+   ========================================================= */
+/* 1. Diagonal Corridor Split: 3 Layers start stacked on L2 and glide along exact corridor rails! */
+@keyframes show-split-l3 {
+  0%, 14% {
+    opacity: 0.96;
+    transform: translate(306px, -25px) scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+}
+
+@keyframes show-split-l2 {
+  0%, 14% {
+    opacity: 0.96;
+    transform: scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes show-split-l1 {
+  0%, 14% {
+    opacity: 0.96;
+    transform: translate(-270px, 22px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+}
+
+@keyframes show-guides-in {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes show-fade-up {
+  0% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 2. L1 Rhythmic Stage Hop for 2.5D Standees + Synced Ground Shadow */
+@keyframes stageHop {
+  0%, 100% {
+    transform: translateY(0) scaleY(1) scaleX(1);
+  }
+  14% {
+    transform: translateY(1.5px) scaleY(0.95) scaleX(1.04);
+  }
+  48% {
+    transform: translateY(-8px) scaleY(1.03) scaleX(0.98);
+  }
+  82% {
+    transform: translateY(0) scaleY(0.97) scaleX(1.02);
+  }
+}
+
+@keyframes stageShadowPulse {
+  0%, 100% {
+    transform: scaleX(1);
+    opacity: 0.72;
+  }
+  48% {
+    transform: scaleX(0.76);
+    opacity: 0.42;
+  }
+}
+
+/* 3. L2 Theater Curtain Intro Parting + Graceful 6.4s Show Loop */
+@keyframes curtainOpenIntroLeft {
+  0%, 24% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-78%);
+  }
+}
+
+@keyframes curtainOpenIntroRight {
+  0%, 24% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(78%);
+  }
+}
+
+@keyframes curtainPartLeft {
+  0%, 60%, 100% {
+    transform: translateX(-78%);
+  }
+  79% {
+    transform: translateX(-24%);
+  }
+}
+
+@keyframes curtainPartRight {
+  0%, 60%, 100% {
+    transform: translateX(78%);
+  }
+  79% {
+    transform: translateX(24%);
+  }
+}
+
+@keyframes playerNotesDrift {
+  0%, 100% {
+    transform: translate(0, 0);
+    opacity: 0.92;
+  }
+  50% {
+    transform: translate(5px, -3px);
+    opacity: 0.62;
+  }
+}
+
+@keyframes playerRecBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.38; }
+}
+
+/* Present-Mode Triggers */
+body[data-mode='present'] .slide--show-exploded.is-active .show-exp-pane--l3 {
+  animation: show-split-l3 920ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+body[data-mode='present'] .slide--show-exploded.is-active .show-exp-pane--l2 {
+  animation: show-split-l2 920ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+body[data-mode='present'] .slide--show-exploded.is-active .show-exp-pane--l1 {
+  animation: show-split-l1 920ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+body[data-mode='present'] .slide--show-exploded.is-active .show-exp-guides {
+  animation: show-guides-in 500ms ease-out 360ms both;
+}
+
+body[data-mode='present'] .slide--show-exploded.is-active .show-exp-relbar {
+  animation: show-fade-up 420ms cubic-bezier(0.22, 1, 0.36, 1) 520ms both;
+}
+
+body[data-mode='present'] .slide--show-exploded.is-active .show-exp-card--l3 {
+  animation: show-fade-up 420ms cubic-bezier(0.22, 1, 0.36, 1) 620ms both;
+}
+
+body[data-mode='present'] .slide--show-exploded.is-active .show-exp-card--l2 {
+  animation: show-fade-up 420ms cubic-bezier(0.22, 1, 0.36, 1) 720ms both;
+}
+
+body[data-mode='present'] .slide--show-exploded.is-active .show-exp-card--l1 {
+  animation: show-fade-up 420ms cubic-bezier(0.22, 1, 0.36, 1) 820ms both;
+}
+
+body[data-mode='present'] .slide--show-exploded.is-active .show-exp-diffbar {
+  animation: show-fade-up 420ms cubic-bezier(0.22, 1, 0.36, 1) 920ms both;
+}
+
+/* L1 Live Rhythmic Hop Loops */
+body[data-mode='present'] .slide--show-exploded.is-active .stage-actor--kiki .stage-actor__sprite {
+  animation: stageHop 1.05s cubic-bezier(0.36, 0, 0.64, 1) 0.55s infinite;
+}
+
+body[data-mode='present'] .slide--show-exploded.is-active .stage-actor--kiki .stage-actor__shadow {
+  animation: stageShadowPulse 1.05s cubic-bezier(0.36, 0, 0.64, 1) 0.55s infinite;
+}
+
+body[data-mode='present'] .slide--show-exploded.is-active .stage-actor--mob1 .stage-actor__sprite {
+  animation: stageHop 1.15s cubic-bezier(0.36, 0, 0.64, 1) 0.72s infinite;
+}
+
+body[data-mode='present'] .slide--show-exploded.is-active .stage-actor--mob1 .stage-actor__shadow {
+  animation: stageShadowPulse 1.15s cubic-bezier(0.36, 0, 0.64, 1) 0.72s infinite;
+}
+
+body[data-mode='present'] .slide--show-exploded.is-active .stage-actor--mob2 .stage-actor__sprite {
+  animation: stageHop 1.15s cubic-bezier(0.36, 0, 0.64, 1) 0.98s infinite;
+}
+
+body[data-mode='present'] .slide--show-exploded.is-active .stage-actor--mob2 .stage-actor__shadow {
+  animation: stageShadowPulse 1.15s cubic-bezier(0.36, 0, 0.64, 1) 0.98s infinite;
+}
+
+body[data-mode='present'] .slide--show-exploded.is-active .stage-actor--mob3 .stage-actor__sprite {
+  animation: stageHop 1.15s cubic-bezier(0.36, 0, 0.64, 1) 1.24s infinite;
+}
+
+body[data-mode='present'] .slide--show-exploded.is-active .stage-actor--mob3 .stage-actor__shadow {
+  animation: stageShadowPulse 1.15s cubic-bezier(0.36, 0, 0.64, 1) 1.24s infinite;
+}
+
+/* L2 Live Curtain Dramatic Reveal -> 6.4s Graceful Loop */
+body[data-mode='present'] .slide--show-exploded.is-active .show-v4-curtain--left {
+  animation:
+    curtainOpenIntroLeft 960ms cubic-bezier(0.22, 1, 0.36, 1) 420ms both,
+    curtainPartLeft 6400ms ease-in-out 1380ms infinite;
+}
+
+body[data-mode='present'] .slide--show-exploded.is-active .show-v4-curtain--right {
+  animation:
+    curtainOpenIntroRight 960ms cubic-bezier(0.22, 1, 0.36, 1) 420ms both,
+    curtainPartRight 6400ms ease-in-out 1380ms infinite;
+}
+
+/* L3 Subtle Rhythm Motion */
+body[data-mode='present'] .slide--show-exploded.is-active .show-v4-notes {
+  animation: playerNotesDrift 2.2s ease-in-out 0.8s infinite;
+}
+
+body[data-mode='present'] .slide--show-exploded.is-active .show-v4-rec-dot {
+  animation: playerRecBlink 1.8s ease-in-out 0.8s infinite;
+}
+
+/* Doc Mode, Print Mode, Reduced Motion: Static Wide-Open Best Frame (Preserving Corridor Layout & Open Curtains!) */
+body[data-mode='doc'] .slide--show-exploded .show-exp-pane,
+body[data-mode='doc'] .slide--show-exploded .show-exp-guides,
+body[data-mode='doc'] .slide--show-exploded .show-exp-relbar,
+body[data-mode='doc'] .slide--show-exploded .show-exp-card,
+body[data-mode='doc'] .slide--show-exploded .show-exp-diffbar,
+body[data-mode='doc'] .slide--show-exploded .stage-actor__sprite,
+body[data-mode='doc'] .slide--show-exploded .stage-actor__shadow,
+body[data-mode='doc'] .slide--show-exploded .show-v4-notes,
+body[data-mode='doc'] .slide--show-exploded .show-v4-rec-dot {
+  animation: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+body[data-mode='doc'] .slide--show-exploded .show-v4-curtain--left {
+  animation: none !important;
+  transform: translateX(-78%) !important;
+}
+
+body[data-mode='doc'] .slide--show-exploded .show-v4-curtain--right {
+  animation: none !important;
+  transform: translateX(78%) !important;
+}
+
+@media print, (prefers-reduced-motion: reduce) {
+  .slide--show-exploded .show-exp-pane,
+  .slide--show-exploded .show-exp-guides,
+  .slide--show-exploded .show-exp-relbar,
+  .slide--show-exploded .show-exp-card,
+  .slide--show-exploded .show-exp-diffbar,
+  .slide--show-exploded .stage-actor__sprite,
+  .slide--show-exploded .stage-actor__shadow,
+  .slide--show-exploded .show-v4-notes,
+  .slide--show-exploded .show-v4-rec-dot {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .slide--show-exploded .show-v4-curtain--left {
+    animation: none !important;
+    transform: translateX(-78%) !important;
+  }
+
+  .slide--show-exploded .show-v4-curtain--right {
+    animation: none !important;
+    transform: translateX(78%) !important;
+  }
+}
+
+/* =========================================================
+   Slide 14 (12-character-gimmick.html) — Interactive KiKi Palette Combat Demo
+   ========================================================= */
+.kiki-gimmick-body {
+  padding: 10px 0 6px !important;
+  gap: 11px !important;
+  justify-content: space-between;
+}
+
+.kiki-demo-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 232px minmax(0, 1fr) 236px;
+  gap: 12px;
+  align-items: stretch;
+  min-height: 0;
+  height: 398px;
+}
+
+/* Left Panel: Standalone KiKi Palette UI (0px-aligned 506x640 RGBA layers) */
+.kiki-palette-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  padding: 11px 14px 10px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(160deg, #f4ede0 0%, #eae0ce 100%);
+  border: 1px solid rgba(43, 33, 24, 0.14);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 253, 249, 0.78),
+    0 4px 14px rgba(32, 24, 18, 0.08);
+  min-height: 0;
+}
+
+.kiki-palette-panel__head {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(43, 33, 24, 0.1);
+}
+
+.kiki-panel-eyebrow {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 9.8px;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  color: var(--color-slate-500);
+  white-space: nowrap;
+}
+
+.kiki-panel-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2.5px 8px;
+  border-radius: 999px;
+  font-size: 9.8px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: #fffdf9;
+  background-color: var(--color-sage-dark);
+  white-space: nowrap;
+}
+
+.kiki-palette-canvas {
+  position: relative;
+  width: 204px;
+  height: 258px;
+  aspect-ratio: 506 / 640;
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.kiki-palette-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+}
+
+.kiki-palette__slot {
+  opacity: 0;
+  transform: scale(0.68);
+  transition: opacity 220ms ease, transform 280ms cubic-bezier(0.22, 1.32, 0.36, 1);
+}
+
+.kiki-palette__slot--1 {
+  transform-origin: 30% 16%;
+}
+
+.kiki-palette__slot--2 {
+  transform-origin: 17% 33%;
+}
+
+.kiki-palette__slot--3 {
+  transform-origin: 30% 49%;
+}
+
+.kiki-palette__slot--4 {
+  transform-origin: 22% 61%;
+}
+
+.kiki-palette__slot.is-filled {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.kiki-palette__slot.is-popping {
+  animation: kikiSlotPop 440ms cubic-bezier(0.22, 1.35, 0.36, 1) forwards;
+}
+
+.kiki-palette__slot.is-consuming {
+  animation: kikiSlotConsume 420ms ease-out forwards;
+}
+
+@keyframes kikiSlotPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.45);
+  }
+  58% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes kikiSlotConsume {
+  0% {
+    opacity: 1;
+    transform: scale(1.14);
+  }
+  45% {
+    opacity: 0.72;
+    transform: scale(1.22);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+}
+
+.kiki-palette-meter {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding-top: 7px;
+  border-top: 1px solid rgba(43, 33, 24, 0.1);
+}
+
+.kiki-palette-dots {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.kiki-palette-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(43, 33, 24, 0.28);
+  background-color: rgba(255, 253, 249, 0.65);
+  transition: transform 220ms ease, background-color 220ms ease, border-color 220ms ease;
+}
+
+.kiki-palette-dot--1.is-filled,
+.kiki-palette-dot--2.is-filled,
+.kiki-palette-dot--3.is-filled,
+.kiki-palette-dot--4.is-filled {
+  background-color: #d51810;
+  border-color: #84100b;
+  transform: scale(1.14);
+}
+
+.kiki-palette-meter__label {
+  font-size: 12.2px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.015em;
+  color: var(--color-ink);
+  white-space: nowrap;
+}
+
+/* Center Column: Mini Combat Arena + 3-Step Interactive In-Game Action Bar */
+.kiki-combat-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+  min-height: 0;
+}
+
+.kiki-arena {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 9px 14px 9px;
+  border-radius: var(--radius-lg);
+  background: radial-gradient(circle at 50% 42%, #2c3731 0%, #1d2521 64%, #161c19 100%);
+  border: 1.5px solid rgba(204, 173, 114, 0.45);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 245, 224, 0.12),
+    0 6px 18px rgba(24, 21, 18, 0.16);
+  overflow: hidden;
+  min-height: 210px;
+}
+
+.kiki-arena__topbar {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.kiki-arena__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background-color: rgba(255, 250, 240, 0.09);
+  border: 1px solid rgba(255, 248, 232, 0.18);
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: #e8e1d3;
+  white-space: nowrap;
+}
+
+.kiki-arena__live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: #ef5a3c;
+  box-shadow: 0 0 0 2px rgba(239, 90, 60, 0.3);
+}
+
+.kiki-enemy-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3.5px 11px;
+  border-radius: 999px;
+  background-color: rgba(255, 250, 240, 0.1);
+  border: 1px solid rgba(255, 248, 232, 0.22);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #d9d4c7;
+  font-variant-numeric: tabular-nums;
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+.kiki-enemy-badge strong {
+  font-size: 13px;
+  font-weight: 900;
+  color: #fffdf9;
+}
+
+.kiki-enemy-badge.has-marks {
+  background-color: rgba(199, 26, 20, 0.88);
+  border-color: #f8a794;
+  color: #fff5f2;
+}
+
+.kiki-arena__stage {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+}
+
+.kiki-arena__floor {
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 240px;
+  height: 28px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(214, 180, 120, 0.28) 0%, rgba(16, 20, 18, 0) 74%);
+  pointer-events: none;
+}
+
+.kiki-monster-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 230px;
+  height: 146px;
+  user-select: none;
+}
+
+.kiki-monster-img {
+  display: block;
+  max-height: 142px;
+  max-width: 196px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.kiki-monster-wrap.is-hit {
+  animation: kikiMonsterHit 320ms ease-out;
+}
+
+.kiki-monster-wrap.is-heavy-hit {
+  animation: kikiMonsterHeavyHit 440ms ease-out;
+}
+
+.kiki-monster-wrap.is-climax-hit {
+  animation: kikiMonsterClimaxHit 520ms ease-out;
+}
+
+@keyframes kikiMonsterHit {
+  0% { transform: translateX(0) scale(1); }
+  25% { transform: translateX(8px) rotate(2.5deg) scale(0.97); }
+  60% { transform: translateX(-5px) rotate(-1.5deg) scale(1.02); }
+  100% { transform: translateX(0) scale(1); }
+}
+
+@keyframes kikiMonsterHeavyHit {
+  0% { transform: translate(0, 0) scale(1); }
+  20% { transform: translate(13px, -4px) rotate(5deg) scale(0.93); }
+  50% { transform: translate(-10px, 2px) rotate(-4deg) scale(1.04); }
+  78% { transform: translate(5px, 0) rotate(2deg); }
+  100% { transform: translate(0, 0) scale(1); }
+}
+
+@keyframes kikiMonsterClimaxHit {
+  0% { transform: translate(0, 0) scale(1); }
+  18% { transform: translate(18px, -7px) rotate(8deg) scale(0.88); }
+  46% { transform: translate(-14px, 3px) rotate(-6deg) scale(1.06); }
+  74% { transform: translate(7px, -2px) rotate(3deg); }
+  100% { transform: translate(0, 0) scale(1); }
+}
+
+/* Enemy Paint Mark Overlays (up to 5 stacks) */
+.kiki-paint-mark {
+  position: absolute;
+  width: 44px;
+  height: auto;
+  object-fit: contain;
+  opacity: 0;
+  transform: scale(0.35) rotate(-14deg);
+  pointer-events: none;
+  z-index: 3;
+  transition: opacity 160ms ease, transform 240ms cubic-bezier(0.22, 1.35, 0.36, 1);
+}
+
+.kiki-paint-mark--1 { top: 20px; left: 72px; width: 46px; }
+.kiki-paint-mark--2 { top: 56px; right: 44px; width: 42px; }
+.kiki-paint-mark--3 { top: 10px; right: 56px; width: 38px; }
+.kiki-paint-mark--4 { bottom: 22px; left: 54px; width: 40px; }
+.kiki-paint-mark--5 { top: 48px; left: 96px; width: 48px; }
+
+.kiki-paint-mark.is-visible {
+  opacity: 0.96;
+  transform: scale(1) rotate(0deg);
+}
+
+.kiki-paint-mark.is-popping {
+  animation: kikiMarkPop 320ms cubic-bezier(0.2, 1.4, 0.35, 1) forwards;
+}
+
+@keyframes kikiMarkPop {
+  0% { opacity: 0; transform: scale(0.25) rotate(-18deg); }
+  60% { opacity: 1; transform: scale(1.22) rotate(5deg); }
+  100% { opacity: 0.96; transform: scale(1) rotate(0deg); }
+}
+
+/* Pop-Cel Paint Splash Burst Ring */
+.kiki-splash-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 176px;
+  height: auto;
+  object-fit: contain;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.35) rotate(-12deg);
+  pointer-events: none;
+  z-index: 4;
+}
+
+.kiki-splash-ring.is-splashing {
+  animation: kikiSplashBurst 540ms cubic-bezier(0.18, 0.9, 0.25, 1) forwards;
+}
+
+.kiki-splash-ring.is-climax-splashing {
+  width: 228px;
+  animation: kikiClimaxBurst 660ms cubic-bezier(0.18, 0.9, 0.25, 1) forwards;
+}
+
+@keyframes kikiSplashBurst {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.3) rotate(-16deg); }
+  30% { opacity: 1; transform: translate(-50%, -50%) scale(1.06) rotate(4deg); }
+  72% { opacity: 0.92; transform: translate(-50%, -50%) scale(1.18) rotate(8deg); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(1.32) rotate(12deg); }
+}
+
+@keyframes kikiClimaxBurst {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.32) rotate(-20deg); }
+  25% { opacity: 1; transform: translate(-50%, -50%) scale(1.16) rotate(6deg); }
+  68% { opacity: 0.95; transform: translate(-50%, -50%) scale(1.32) rotate(14deg); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(1.5) rotate(22deg); }
+}
+
+/* Dynamic Multi-Burst VFX Layer (Splashes, Paint Droplets, Floating Damage Numbers) */
+.kiki-vfx-layer {
+  position: absolute;
+  inset: -26px -110px -12px -110px;
+  pointer-events: none;
+  z-index: 8;
+  overflow: visible;
+}
+
+.kiki-dyn-splash {
+  position: absolute;
+  height: auto;
+  object-fit: contain;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.32) rotate(var(--rot, 0deg));
+}
+
+.kiki-dyn-splash--chain {
+  animation: kikiDynSplash 540ms cubic-bezier(0.18, 0.92, 0.28, 1) forwards;
+}
+
+.kiki-dyn-splash--climax {
+  animation: kikiDynClimaxSplash 660ms cubic-bezier(0.16, 0.9, 0.25, 1) forwards;
+}
+
+@keyframes kikiDynSplash {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.28) rotate(var(--rot, 0deg));
+  }
+  26% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.06) rotate(var(--rot, 0deg));
+  }
+  70% {
+    opacity: 0.92;
+    transform: translate(-50%, -50%) scale(1.18) rotate(var(--rot, 0deg));
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.34) rotate(var(--rot, 0deg));
+  }
+}
+
+@keyframes kikiDynClimaxSplash {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.3) rotate(var(--rot, 0deg));
+  }
+  24% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.15) rotate(var(--rot, 0deg));
+  }
+  68% {
+    opacity: 0.95;
+    transform: translate(-50%, -50%) scale(1.32) rotate(var(--rot, 0deg));
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.52) rotate(var(--rot, 0deg));
+  }
+}
+
+/* Radial Paint Droplet Particles (pure transform + opacity) */
+.kiki-particle {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.6);
+  animation: kikiParticleFly 520ms cubic-bezier(0.16, 0.86, 0.3, 1) forwards;
+}
+
+.kiki-particle--red {
+  background-color: #ef2e24;
+  border: 1.5px solid #220b09;
+}
+
+.kiki-particle--gold {
+  background-color: #ffd452;
+  border: 1.5px solid #6b240e;
+}
+
+@keyframes kikiParticleFly {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.15);
+  }
+  65% {
+    opacity: 0.95;
+    transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% + var(--dy, 0px))) scale(0.95);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--dx, 0px) * 1.25), calc(-50% + var(--dy, 0px) * 1.2 + 12px)) scale(0.3);
+  }
+}
+
+/* Floating Game Damage Numbers (Crisp multi-direction text-shadow outline, zero prohibited filters) */
+.kiki-dmg-num {
+  position: absolute;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+  z-index: 8;
+}
+
+.kiki-dmg-num--normal {
+  font-size: 24px;
+  color: #fffdf7;
+  text-shadow:
+    -2px -2px 0 #1f1712,
+     2px -2px 0 #1f1712,
+    -2px  2px 0 #1f1712,
+     2px  2px 0 #1f1712,
+     0px  3px 0 #1f1712;
+  animation: kikiDmgPop 900ms cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
+}
+
+.kiki-dmg-num--burst {
+  font-size: 27px;
+  color: #ff453a;
+  text-shadow:
+    -2px -2px 0 #260705,
+     2px -2px 0 #260705,
+    -2px  2px 0 #260705,
+     2px  2px 0 #260705,
+     0px  3px 0 #260705;
+  animation: kikiDmgBurstPop 920ms cubic-bezier(0.18, 1.15, 0.32, 1) forwards;
+}
+
+.kiki-dmg-num--crit {
+  font-size: 32px;
+  color: #ffd559;
+  letter-spacing: -0.02em;
+  text-shadow:
+    -2.5px -2.5px 0 #5b1008,
+     2.5px -2.5px 0 #5b1008,
+    -2.5px  2.5px 0 #5b1008,
+     2.5px  2.5px 0 #5b1008,
+     0px    4px   0 #220604;
+  animation: kikiDmgCritPop 1100ms cubic-bezier(0.18, 1.2, 0.3, 1) forwards;
+}
+
+@keyframes kikiDmgPop {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 10px) scale(0.6);
+  }
+  18% {
+    opacity: 1;
+    transform: translate(-50%, -10px) scale(1.16);
+  }
+  42% {
+    opacity: 1;
+    transform: translate(-50%, -18px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -34px) scale(0.92);
+  }
+}
+
+@keyframes kikiDmgBurstPop {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 12px) scale(0.5) rotate(-8deg);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(-50%, -8px) scale(1.25) rotate(3deg);
+  }
+  48% {
+    opacity: 1;
+    transform: translate(-50%, -16px) scale(1.04) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -34px) scale(0.92) rotate(0deg);
+  }
+}
+
+@keyframes kikiDmgCritPop {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 16px) scale(0.45) rotate(-6deg);
+  }
+  18% {
+    opacity: 1;
+    transform: translate(-50%, -10px) scale(1.3) rotate(2deg);
+  }
+  38% {
+    opacity: 1;
+    transform: translate(-50%, -16px) scale(1.08) rotate(0deg);
+  }
+  76% {
+    opacity: 1;
+    transform: translate(-50%, -22px) scale(1.04);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -38px) scale(0.94);
+  }
+}
+
+/* Subtle Static Damage Callout for Doc / Print Snapshot */
+.kiki-dmg-static {
+  position: absolute;
+  top: 6px;
+  right: -34px;
+  font-size: 22px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  color: #ff453a;
+  text-shadow:
+    -2px -2px 0 #260705,
+     2px -2px 0 #260705,
+    -2px  2px 0 #260705,
+     2px  2px 0 #260705,
+     0px  3px 0 #260705;
+  transform: rotate(7deg);
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* Floating Combat Callout Badge */
+.kiki-callout {
+  position: absolute;
+  top: 52px;
+  right: -134px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  color: #fffdf9;
+  background-color: #d51810;
+  border: 1.5px solid #ffd5c8;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(10px) scale(0.85);
+  pointer-events: none;
+  z-index: 7;
+}
+
+.kiki-callout[data-tone='detonate'] {
+  background-color: #d51810;
+  border-color: #ffe29e;
+}
+
+.kiki-callout[data-tone='climax'] {
+  background-color: #ba4526;
+  border-color: #ffe29e;
+  font-size: 12.5px;
+}
+
+.kiki-callout.is-visible {
+  animation: kikiCalloutFloat 920ms ease-out forwards;
+}
+
+@keyframes kikiCalloutFloat {
+  0% { opacity: 0; transform: translateY(12px) scale(0.82); }
+  18% { opacity: 1; transform: translateY(-2px) scale(1.06); }
+  75% { opacity: 1; transform: translateY(-8px) scale(1); }
+  100% { opacity: 0; transform: translateY(-16px) scale(0.95); }
+}
+
+/* Live Combat Feedback Strip inside Arena */
+.kiki-feedback-bar {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5.5px 11px;
+  border-radius: 8px;
+  background-color: rgba(17, 21, 19, 0.78);
+  border: 1px solid rgba(255, 248, 232, 0.16);
+  color: #f3ede1;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.3;
+  transition: border-color 180ms ease, background-color 180ms ease;
+}
+
+.kiki-feedback-bar__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: #d6b676;
+  flex-shrink: 0;
+}
+
+.kiki-feedback-bar__text {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.kiki-feedback-bar[data-tone='paint'] {
+  border-color: rgba(235, 92, 72, 0.65);
+}
+
+.kiki-feedback-bar[data-tone='paint'] .kiki-feedback-bar__dot {
+  background-color: #ef5a3c;
+}
+
+.kiki-feedback-bar[data-tone='detonate'] {
+  border-color: rgba(110, 152, 255, 0.72);
+}
+
+.kiki-feedback-bar[data-tone='detonate'] .kiki-feedback-bar__dot {
+  background-color: #6b9aff;
+}
+
+.kiki-feedback-bar[data-tone='climax'] {
+  border-color: rgba(246, 190, 88, 0.85);
+  background-color: rgba(58, 25, 16, 0.88);
+}
+
+.kiki-feedback-bar[data-tone='climax'] .kiki-feedback-bar__dot {
+  background-color: #ffcf66;
+}
+
+.kiki-feedback-bar[data-tone='warn'] {
+  border-color: rgba(245, 179, 86, 0.7);
+  color: #ffe3b0;
+}
+
+.kiki-feedback-bar[data-tone='warn'] .kiki-feedback-bar__dot {
+  background-color: #f5b356;
+}
+
+/* Lower 3-Step Clickable In-Game Skill Button Bar */
+.kiki-action-bar {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  height: 168px;
+}
+
+.kiki-skill-btn {
+  appearance: none;
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3px;
+  padding: 7px 8px 7px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #fffdf9 0%, #f5efe3 100%);
+  border: 1.5px solid rgba(43, 33, 24, 0.16);
+  box-shadow: 0 3px 10px rgba(32, 24, 18, 0.08);
+  cursor: pointer;
+  font: inherit;
+  color: var(--color-ink);
+  transition: transform 140ms ease, border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+}
+
+.kiki-skill-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-accent);
+  box-shadow: 0 6px 14px rgba(186, 69, 38, 0.18);
+}
+
+.kiki-skill-btn.is-pressed,
+.kiki-skill-btn:active {
+  transform: translateY(1px) scale(0.97);
+}
+
+.kiki-skill-btn.is-recommended {
+  border-color: rgba(186, 69, 38, 0.65);
+  box-shadow: 0 0 0 2px rgba(186, 69, 38, 0.18), 0 4px 12px rgba(186, 69, 38, 0.16);
+}
+
+.kiki-skill-btn--detonate.is-ready {
+  border-color: #2149d6;
+  background: linear-gradient(180deg, #f8faff 0%, #eaf0ff 100%);
+  box-shadow: 0 0 0 2.5px rgba(33, 73, 214, 0.24), 0 6px 14px rgba(33, 73, 214, 0.2);
+}
+
+.kiki-skill-btn--climax.is-ready {
+  border-color: #ba4526;
+  background: linear-gradient(180deg, #fffaf4 0%, #fbe8dd 100%);
+  box-shadow: 0 0 0 2.5px rgba(186, 69, 38, 0.28), 0 6px 16px rgba(186, 69, 38, 0.24);
+}
+
+.kiki-skill-btn.is-nudge {
+  animation: kikiBtnNudge 320ms ease-in-out;
+}
+
+@keyframes kikiBtnNudge {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  55% { transform: translateX(4px); }
+  80% { transform: translateX(-2px); }
+}
+
+.kiki-skill-btn__step {
+  font-size: 10.2px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: var(--color-slate-500);
+  line-height: 1;
+}
+
+.kiki-skill-btn--detonate.is-ready .kiki-skill-btn__step {
+  color: #1639b8;
+}
+
+.kiki-skill-btn--climax.is-ready .kiki-skill-btn__step {
+  color: #ba4526;
+}
+
+.kiki-skill-btn__art {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  width: 100%;
+}
+
+.kiki-skill-btn__img {
+  display: block;
+  max-height: 112px;
+  max-width: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+}
+
+.kiki-skill-btn__hint {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2.5px 8px;
+  border-radius: 999px;
+  background-color: rgba(43, 33, 24, 0.06);
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--color-ink);
+  white-space: nowrap;
+}
+
+.kiki-skill-btn--detonate.is-ready .kiki-skill-btn__hint {
+  background-color: #1639b8;
+  color: #fffdf9;
+}
+
+.kiki-skill-btn--climax.is-ready .kiki-skill-btn__hint {
+  background-color: #ba4526;
+  color: #fffdf9;
+}
+
+.kiki-action-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 900;
+  color: var(--color-accent);
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.kiki-reset-btn {
+  appearance: none;
+  width: 54px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 8px 4px;
+  border-radius: 12px;
+  background-color: #f2ece0;
+  border: 1px dashed rgba(43, 33, 24, 0.28);
+  color: var(--color-slate-600);
+  cursor: pointer;
+  font: inherit;
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease, transform 120ms ease;
+}
+
+.kiki-reset-btn:hover {
+  background-color: #fffdf9;
+  border-color: var(--color-ink);
+  color: var(--color-ink);
+}
+
+.kiki-reset-btn.is-pressed,
+.kiki-reset-btn:active {
+  transform: scale(0.95);
+}
+
+.kiki-reset-btn__icon {
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.kiki-reset-btn__label {
+  font-size: 10.2px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+/* Right-Bottom: Large Hero KiKi 01 Skin Die-Cut Character Sticker (+30% scale) */
+.kiki-sticker-zone {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  min-height: 0;
+  padding: 0;
+  overflow: visible;
+  user-select: none;
+}
+
+.kiki-sticker-tag {
+  position: absolute;
+  bottom: 4px;
+  right: 2px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px 4px 6px;
+  border-radius: 999px;
+  background-color: #fffdf9;
+  border: 1.5px solid rgba(43, 33, 24, 0.18);
+  box-shadow: 0 3px 8px rgba(32, 24, 18, 0.12);
+  transform: rotate(-2.2deg);
+  z-index: 4;
+}
+
+.kiki-sticker-tag__num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background-color: #d51810;
+  color: #fffdf9;
+  font-size: 10px;
+  font-weight: 900;
+}
+
+.kiki-sticker-tag__name {
+  font-size: 11.2px;
+  font-weight: 800;
+  color: var(--color-ink);
+  white-space: nowrap;
+}
+
+.kiki-sticker-figure {
+  margin: -10px 0 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 100%;
+  height: 406px;
+  transform: rotate(2.6deg);
+  transform-origin: 50% 88%;
+  transition: transform 200ms ease;
+}
+
+.kiki-sticker-figure.is-acting {
+  animation: kikiStickerBounce 380ms cubic-bezier(0.22, 1.35, 0.36, 1);
+}
+
+.kiki-sticker-figure.is-climax-act {
+  animation: kikiStickerClimax 520ms cubic-bezier(0.22, 1.35, 0.36, 1);
+}
+
+@keyframes kikiStickerBounce {
+  0% { transform: rotate(2.6deg) translateY(0) scale(1); }
+  38% { transform: rotate(-2.5deg) translateY(-12px) scale(1.04); }
+  100% { transform: rotate(2.6deg) translateY(0) scale(1); }
+}
+
+@keyframes kikiStickerClimax {
+  0% { transform: rotate(2.6deg) translateY(0) scale(1); }
+  32% { transform: rotate(-5.5deg) translateY(-16px) scale(1.07); }
+  65% { transform: rotate(4.5deg) translateY(-4px) scale(1.02); }
+  100% { transform: rotate(2.6deg) translateY(0) scale(1); }
+}
+
+.kiki-sticker-img {
+  display: block;
+  max-height: 404px;
+  max-width: 234px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+/* Bottom: PDF / Print-Ready 3-Step Combat Rules Strip */
+.kiki-rules-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.kiki-rule-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 10px 13px;
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border-subtle);
+  box-shadow: var(--shadow-soft);
+  min-width: 0;
+}
+
+.kiki-rule-card--mid {
+  background-color: #fffbf7;
+  border-color: var(--color-accent-border);
+}
+
+.kiki-rule-card--burst {
+  background-color: var(--color-sage-dark);
+  border-color: transparent;
+  color: #fffdf9;
+  box-shadow: 0 4px 12px rgba(31, 39, 34, 0.16);
+}
+
+.kiki-rule-card__num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background-color: var(--color-surface-subtle);
+  border: 1px solid var(--color-border-subtle);
+  font-size: 12.5px;
+  font-weight: 900;
+  color: var(--color-ink);
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.kiki-rule-card__num--rust {
+  background-color: var(--color-accent-soft);
+  border-color: var(--color-accent-border);
+  color: var(--color-accent-dark);
+}
+
+.kiki-rule-card__num--burst {
+  background-color: var(--color-accent);
+  border-color: transparent;
+  color: #fffdf9;
+}
+
+.kiki-rule-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.kiki-rule-card__title {
+  margin: 0;
+  font-size: 13.8px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--color-ink);
+  line-height: 1.25;
+}
+
+.kiki-rule-card__desc {
+  margin: 0;
+  font-size: 11.7px;
+  line-height: 1.44;
+  color: var(--color-slate-600);
+}
+
+.kiki-rule-card__desc em {
+  font-style: normal;
+  color: var(--color-slate-500);
+}
+
+.kiki-rule-card--burst .kiki-rule-card__title {
+  color: #fffdf9;
+}
+
+.kiki-rule-card--burst .kiki-rule-card__desc {
+  color: #e4ede7;
+}
+
+/* Live vs Static Print/Doc Snapshot Toggling */
+.kiki-print-only {
+  display: none;
+}
+
+body[data-mode='doc'] .kiki-live-only,
+body[data-mode='doc'] .kiki-reset-btn {
+  display: none !important;
+}
+
+body[data-mode='doc'] .kiki-print-only {
+  display: inline-flex !important;
+}
+
+body[data-mode='doc'] .kiki-feedback-bar.kiki-print-only {
+  display: flex !important;
+}
+
+body[data-mode='doc'] .kiki-palette__slot--1,
+body[data-mode='doc'] .kiki-palette__slot--2,
+body[data-mode='doc'] .kiki-palette__slot--3 {
+  opacity: 1 !important;
+  transform: scale(1) !important;
+  animation: none !important;
+}
+
+body[data-mode='doc'] .kiki-palette__slot--4 {
+  opacity: 0 !important;
+}
+
+body[data-mode='doc'] .kiki-palette-dot--1,
+body[data-mode='doc'] .kiki-palette-dot--2,
+body[data-mode='doc'] .kiki-palette-dot--3 {
+  background-color: #d51810 !important;
+  border-color: #84100b !important;
+  transform: scale(1.12) !important;
+}
+
+body[data-mode='doc'] .kiki-palette-dot--4 {
+  background-color: rgba(255, 253, 249, 0.65) !important;
+  border-color: rgba(43, 33, 24, 0.28) !important;
+  transform: none !important;
+}
+
+body[data-mode='doc'] .kiki-vfx-layer {
+  display: none !important;
+}
+
+body[data-mode='doc'] .kiki-paint-mark {
+  opacity: 0 !important;
+  animation: none !important;
+}
+
+body[data-mode='doc'] .kiki-paint-mark.is-print-mark {
+  opacity: 0.96 !important;
+  transform: scale(1) rotate(0deg) !important;
+}
+
+body[data-mode='doc'] .kiki-skill-btn {
+  border-color: rgba(43, 33, 24, 0.2) !important;
+  box-shadow: 0 2px 6px rgba(32, 24, 18, 0.08) !important;
+  transform: none !important;
+}
+
+@media print {
+  .kiki-live-only,
+  .kiki-reset-btn,
+  .kiki-callout,
+  .kiki-splash-ring,
+  .kiki-vfx-layer {
+    display: none !important;
+  }
+
+  .kiki-print-only {
+    display: inline-flex !important;
+  }
+
+  .kiki-feedback-bar.kiki-print-only {
+    display: flex !important;
+  }
+
+  .kiki-palette__slot--1,
+  .kiki-palette__slot--2,
+  .kiki-palette__slot--3 {
+    opacity: 1 !important;
+    transform: scale(1) !important;
+    animation: none !important;
+  }
+
+  .kiki-palette__slot--4 {
+    opacity: 0 !important;
+  }
+
+  .kiki-palette-dot--1,
+  .kiki-palette-dot--2,
+  .kiki-palette-dot--3 {
+    background-color: #d51810 !important;
+    border-color: #84100b !important;
+  }
+
+  .kiki-palette-dot--4 {
+    background-color: rgba(255, 253, 249, 0.65) !important;
+    border-color: rgba(43, 33, 24, 0.28) !important;
+  }
+
+  .kiki-paint-mark {
+    opacity: 0 !important;
+    animation: none !important;
+  }
+
+  .kiki-paint-mark.is-print-mark {
+    opacity: 0.96 !important;
+    transform: scale(1) rotate(0deg) !important;
+  }
+
+  .kiki-skill-btn {
+    border-color: rgba(43, 33, 24, 0.2) !important;
+    box-shadow: none !important;
+    transform: none !important;
+  }
+}
+
+/* =========================================================
+   Slide 15 (12b-character-roster.html) — Imperfect Circus Troupe 4-Card 2x2 Grid
+   ========================================================= */
+.roster-body {
+  padding: 10px 0 8px !important;
+  gap: 12px !important;
+  justify-content: space-between;
+}
+
+.roster-concept-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 16px;
+  border-radius: var(--radius-md);
+  background-color: var(--color-sage-dark);
+  color: #fffdf9;
+  box-shadow: 0 3px 10px rgba(31, 39, 34, 0.14);
+  flex-shrink: 0;
+}
+
+.roster-concept-bar__tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  background-color: var(--color-accent);
+  color: #fffdf9;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.roster-concept-bar__text {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.4;
+  color: #e4ede7;
+  white-space: nowrap;
+}
+
+.roster-concept-bar__text strong {
+  color: #fffdf9;
+  font-weight: 800;
+}
+
+.roster-concept-bar__sep {
+  margin: 0 8px;
+  color: rgba(255, 253, 249, 0.4);
+}
+
+.roster-grid-2x2 {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  min-height: 0;
+}
+
+.roster-card {
+  display: grid;
+  grid-template-columns: 146px 1fr;
+  align-items: stretch;
+  gap: 16px;
+  padding: 12px 16px 12px 12px;
+  min-height: 0;
+}
+
+.roster-card--has-art {
+  background-color: #fffdf9;
+  border-color: rgba(43, 33, 24, 0.16);
+}
+
+.roster-art-well {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  padding: 6px;
+  background: linear-gradient(155deg, #f5efe3 0%, #ebe1cf 100%);
+  border: 1px solid rgba(43, 33, 24, 0.12);
+  overflow: hidden;
+  min-height: 0;
+}
+
+.roster-art-well--emblem {
+  justify-content: space-between;
+  padding: 7px 6px 6px;
+  background: linear-gradient(155deg, #f6f1e6 0%, #ede3d1 100%);
+}
+
+.roster-char-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: 184px;
+  object-fit: contain;
+  user-select: none;
+}
+
+.roster-emblem-svg {
+  display: block;
+  width: 118px;
+  height: 130px;
+  flex-shrink: 0;
+}
+
+.roster-art-well__caption {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--color-slate-500);
+  text-align: center;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.roster-card__info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.roster-card__head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: nowrap;
+}
+
+.roster-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background-color: var(--color-surface-subtle);
+  border: 1px solid var(--color-border-subtle);
+  font-size: 11px;
+  font-weight: 900;
+  color: var(--color-ink);
+  flex-shrink: 0;
+}
+
+.roster-num--rust {
+  background-color: var(--color-accent-soft);
+  border-color: var(--color-accent-border);
+  color: var(--color-accent-dark);
+}
+
+.roster-name {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 900;
+  letter-spacing: -0.025em;
+  color: var(--color-ink);
+  white-space: nowrap;
+}
+
+.roster-name__en {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-slate-400);
+  margin-left: 2px;
+}
+
+.roster-card__head .badge {
+  margin-left: auto;
+  font-size: 10.5px;
+  padding: 2.5px 8px;
+  white-space: nowrap;
+}
+
+.roster-flaw-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  align-self: flex-start;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background-color: var(--color-sage-soft);
+  border: 1px solid #cedad2;
+  font-size: 12.2px;
+  color: var(--color-ink);
+}
+
+.roster-flaw-pill--warm {
+  background-color: var(--color-accent-soft);
+  border-color: var(--color-accent-border);
+}
+
+.roster-flaw-pill__label {
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--color-sage-dark);
+  padding-right: 6px;
+  border-right: 1px solid rgba(43, 33, 24, 0.16);
+  white-space: nowrap;
+}
+
+.roster-flaw-pill--warm .roster-flaw-pill__label {
+  color: var(--color-accent-dark);
+}
+
+.roster-flaw-pill strong {
+  font-weight: 800;
+  color: var(--color-ink);
+}
+
+.roster-desc {
+  margin: 0;
+  font-size: 12.8px;
+  line-height: 1.54;
+  color: var(--color-slate-600);
+}
+
+.roster-desc strong {
+  color: var(--color-ink);
+  font-weight: 800;
+}
+
+/* Final Slide 15 Layout: 2-Column Large Hero Showcase (Echo & Victoria) + Bottom Text Lineup */
+.roster-hero-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  min-height: 0;
+}
+
+.roster-hero-card {
+  display: grid;
+  grid-template-columns: 226px minmax(0, 1fr);
+  align-items: stretch;
+  gap: 14px;
+  padding: 10px 16px 10px 10px;
+  min-height: 0;
+}
+
+.roster-hero-art {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  overflow: visible;
+  min-height: 0;
+}
+
+.roster-hero-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: 318px;
+  object-fit: contain;
+  user-select: none;
+}
+
+.roster-hero-img--echo {
+  transform: rotate(-1.4deg);
+}
+
+.roster-hero-img--victoria {
+  transform: rotate(1.2deg);
+}
+
+.roster-hero-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.roster-hero-name {
+  margin: 0;
+  font-size: 19.5px;
+  font-weight: 900;
+  letter-spacing: -0.025em;
+  color: var(--color-ink);
+  white-space: nowrap;
+}
+
+.roster-hero-desc {
+  margin: 0;
+  font-size: 12.2px;
+  line-height: 1.5;
+  color: var(--color-slate-600);
+  word-break: keep-all;
+}
+
+.roster-hero-desc strong {
+  color: var(--color-ink);
+  font-weight: 800;
+}
+
+/* Compact Combat Gimmick Inset Section inside Hero Showcase Cards */
+.roster-gimmick-box {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 9px 11px 10px;
+  border-radius: 9px;
+  background-color: var(--color-surface-subtle);
+  border: 1px solid var(--color-border-subtle);
+  border-left: 3px solid var(--color-sage);
+}
+
+.roster-gimmick-box--warm {
+  border-left-color: var(--color-accent);
+}
+
+.roster-gimmick-box__head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.roster-gimmick-box__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--color-sage);
+  flex-shrink: 0;
+}
+
+.roster-gimmick-box--warm .roster-gimmick-box__dot {
+  background-color: var(--color-accent);
+}
+
+.roster-gimmick-box__title {
+  font-size: 10.8px;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  color: var(--color-ink);
+  white-space: nowrap;
+}
+
+.roster-gimmick-box__en {
+  margin-left: auto;
+  font-size: 9.2px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--color-slate-400);
+  white-space: nowrap;
+}
+
+.roster-gimmick-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.roster-gimmick-list li {
+  position: relative;
+  padding-left: 10px;
+  font-size: 11.7px;
+  line-height: 1.44;
+  color: var(--color-slate-600);
+  word-break: keep-all;
+}
+
+.roster-gimmick-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 6px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background-color: var(--color-sage);
+}
+
+.roster-gimmick-box--warm .roster-gimmick-list li::before {
+  background-color: var(--color-accent);
+}
+
+.roster-gimmick-key {
+  display: inline-block;
+  margin-right: 5px;
+  padding: 0.5px 6px;
+  border-radius: 4px;
+  font-size: 10.6px;
+  font-weight: 800;
+  background-color: var(--color-sage-soft);
+  color: var(--color-sage-dark);
+  vertical-align: 0.5px;
+  white-space: nowrap;
+}
+
+.roster-gimmick-box--warm .roster-gimmick-key {
+  background-color: var(--color-accent-soft);
+  color: var(--color-accent-dark);
+}
+
+.roster-gimmick-list strong {
+  color: var(--color-ink);
+  font-weight: 800;
+}
+
+/* Bottom Text-Only Upcoming Crew Lineup Strip */
+.roster-lineup-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 10px 14px 11px;
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border-subtle);
+  flex-shrink: 0;
+}
+
+.roster-lineup-panel__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.roster-lineup-eyebrow {
+  font-size: 10.2px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: var(--color-slate-500);
+}
+
+.roster-lineup-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.roster-lineup-item {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 9px 13px;
+  border-radius: 9px;
+  background-color: var(--color-surface-subtle);
+  border: 1px solid var(--color-border-subtle);
+  min-width: 0;
+}
+
+.roster-lineup-item__top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: nowrap;
+}
+
+.roster-lineup-item__top .badge {
+  margin-left: auto;
+  font-size: 10.5px;
+  padding: 2.5px 9px;
+  white-space: nowrap;
+}
+
+.roster-lineup-name {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: var(--color-ink);
+  white-space: nowrap;
+}
+
+.roster-lineup-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  background-color: var(--color-sage-soft);
+  color: var(--color-sage-dark);
+  white-space: nowrap;
+}
+
+.roster-lineup-desc {
+  margin: 0;
+  font-size: 12.6px;
+  line-height: 1.42;
+  color: var(--color-slate-600);
+}
+
+/* =========================================================
+   Slide 02 (02-toc.html) — Classic Editorial Book Table of Contents (2-Column Spread)
+   Pure Typography · Dotted Leaders · Tabular Page Numbers · Zero Boxes
+   ========================================================= */
+.toc-book-header {
+  padding-bottom: 12px;
+}
+
+.toc-book-title-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding-right: 112px;
+}
+
+.toc-book-meta {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--color-slate-500);
+  white-space: nowrap;
+}
+
+.toc-book-body {
+  padding: 20px 10px 14px !important;
+  justify-content: center;
+}
+
+.toc-book-spread {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: stretch;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+
+.toc-book-col {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.toc-book-col--left {
+  padding-right: 46px;
+  gap: 24px;
+}
+
+.toc-book-col--right {
+  padding-left: 46px;
+  border-left: 1px solid rgba(43, 33, 24, 0.16);
+  gap: 28px;
+}
+
+.toc-book-chapter {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Reset native button chrome on TOC links */
+.toc-book__link {
+  appearance: none;
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  width: 100%;
+}
+
+.toc-book__link:focus-visible {
+  outline: 1.5px dashed var(--color-accent);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+/* Chapter Heading: Pure Book Rule (No Box, No Fill) */
+.toc-book-chapter__head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 0 2px 7px;
+  border-bottom: 1.5px solid var(--color-ink);
+  transition: border-color 140ms ease;
+}
+
+.toc-book-chapter__head:hover {
+  border-bottom-color: var(--color-accent);
+}
+
+.toc-book-chapter__num {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  color: var(--color-accent);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.toc-book-chapter__title {
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--color-ink);
+  transition: color 140ms ease;
+}
+
+.toc-book-chapter__head:hover .toc-book-chapter__title {
+  color: var(--color-accent-dark);
+}
+
+.toc-book-chapter__range {
+  margin-left: auto;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--color-slate-500);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Dotted Leader Entry List */
+.toc-book-list {
+  list-style: none;
+  margin: 0;
+  padding: 2px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.toc-book-item {
+  margin: 0;
+  padding: 0;
+}
+
+.toc-book-item--closing {
+  margin-top: 6px;
+  padding-top: 7px;
+  border-top: 1px solid rgba(43, 33, 24, 0.12);
+}
+
+.toc-book-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0;
+  padding: 4.5px 4px;
+  border-radius: 4px;
+  transition: background-color 130ms ease, color 130ms ease;
+}
+
+.toc-book-row:hover {
+  background-color: rgba(186, 69, 38, 0.06);
+}
+
+.toc-book-row__title {
+  font-size: 13.8px;
+  font-weight: 500;
+  line-height: 1.42;
+  letter-spacing: -0.015em;
+  color: var(--color-ink);
+  white-space: nowrap;
+  transition: color 130ms ease;
+}
+
+.toc-book-row:hover .toc-book-row__title {
+  color: var(--color-accent-dark);
+  font-weight: 700;
+}
+
+.toc-book-row__dots {
+  flex: 1;
+  min-width: 18px;
+  margin: 0 11px;
+  border-bottom: 1.5px dotted rgba(43, 33, 24, 0.34);
+  transform: translateY(-3.5px);
+}
+
+.toc-book-row:hover .toc-book-row__dots {
+  border-bottom-color: rgba(186, 69, 38, 0.55);
+}
+
+.toc-book-row__page {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13.5px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-ink);
+  min-width: 24px;
+  text-align: right;
+  transition: color 130ms ease;
+}
+
+.toc-book-row:hover .toc-book-row__page {
+  color: var(--color-accent);
+}
+
+.toc-book-item--closing .toc-book-row__title {
+  font-weight: 700;
+  color: var(--color-sage-dark);
+}
+
+.toc-book-item--closing .toc-book-row__page {
+  color: var(--color-accent);
+}
+
+/* Understated Printed Book Colophon along Bottom-Right */
+.toc-book-colophon {
+  margin: auto 0 0;
+  padding-top: 12px;
+  border-top: 1px solid rgba(43, 33, 24, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--color-slate-400);
+}
+
+@media print {
+  .toc-book-row:hover {
+    background-color: transparent !important;
+  }
+}

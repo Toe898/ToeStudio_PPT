@@ -1,4 +1,4 @@
-const VALID_MODES = new Set(['present', 'doc']);
+const VALID_MODES = new Set(['present', 'doc', 'edit']);
 
 export function createState(initial = {}) {
   let current = {

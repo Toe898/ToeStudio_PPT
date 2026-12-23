@@ -17,7 +17,8 @@
   html,
   body,
   body[data-mode='present'],
-  body[data-mode='doc'] {
+  body[data-mode='doc'],
+  body[data-mode='edit'] {
     width: 1280px !important;
     height: auto !important;
     margin: 0 !important;
@@ -28,7 +29,8 @@
 
   .deck-viewport,
   body[data-mode='present'] .deck-viewport,
-  body[data-mode='doc'] .deck-viewport {
+  body[data-mode='doc'] .deck-viewport,
+  body[data-mode='edit'] .deck-viewport {
     display: block !important;
     width: 1280px !important;
     height: auto !important;
@@ -40,7 +42,8 @@
 
   .deck-stage,
   body[data-mode='present'] .deck-stage,
-  body[data-mode='doc'] .deck-stage {
+  body[data-mode='doc'] .deck-stage,
+  body[data-mode='edit'] .deck-stage {
     display: block !important;
     width: 1280px !important;
     height: auto !important;
@@ -54,7 +57,8 @@
 
   .slide,
   body[data-mode='present'] .slide,
-  body[data-mode='doc'] .slide {
+  body[data-mode='doc'] .slide,
+  body[data-mode='edit'] .slide {
     display: flex !important;
     width: 1280px !important;
     height: 720px !important;
@@ -67,7 +71,8 @@
     page-break-inside: avoid !important;
   }
 
-  .slide:last-child {
+  .slide:last-child,
+  .slide:last-of-type {
     break-after: auto !important;
     page-break-after: auto !important;
   }

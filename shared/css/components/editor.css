@@ -1,0 +1,290 @@
+/* =========================================================
+   Inline Text Edit Mode (body[data-mode="edit"] / body.mode-edit)
+   Zero impact on Present, Doc, and Print/PDF modes!
+   ========================================================= */
+
+/* Single Centered Scaled Canvas (Identical to Present Mode, with Top Room for Edit Toolbar) */
+body[data-mode='edit'] {
+  height: 100vh;
+  overflow: hidden;
+  background-color: var(--color-stage-present);
+}
+
+body[data-mode='edit'] .deck-viewport {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 56px;
+  padding-bottom: 56px;
+  overflow: hidden;
+}
+
+body[data-mode='edit'] .deck-stage {
+  width: var(--slide-width);
+  height: var(--slide-height);
+  position: relative;
+  transform: scale(var(--deck-scale));
+  transform-origin: center center;
+}
+
+body[data-mode='edit'] .slide {
+  display: none;
+}
+
+body[data-mode='edit'] .slide.is-active {
+  display: flex;
+}
+
+/* Override Laser Pointer Cursor -> Native OS Cursors in Edit Mode */
+body.mode-edit .deck-viewport,
+body.mode-edit .deck-stage,
+body.mode-edit .slide,
+body[data-mode='edit'] .deck-viewport,
+body[data-mode='edit'] .deck-stage,
+body[data-mode='edit'] .slide {
+  cursor: default !important;
+}
+
+body.mode-edit .archive-folder-tab,
+body.mode-edit .toc-book__link,
+body.mode-edit .deck-controls button,
+body.mode-edit .deck-edit-toolbar button,
+body[data-mode='edit'] .archive-folder-tab,
+body[data-mode='edit'] .toc-book__link,
+body[data-mode='edit'] .deck-controls button,
+body[data-mode='edit'] .deck-edit-toolbar button {
+  cursor: pointer !important;
+}
+
+/* Crisp Caret, Text Selection & Visual Guides strictly on Editable Slide Elements */
+body[data-mode='edit'] .slide [contenteditable='true'],
+body[data-mode='edit'] .slide [contenteditable='true'] * {
+  caret-color: #2b2420 !important;
+  user-select: text !important;
+  -webkit-user-select: text !important;
+  cursor: text !important;
+}
+
+body[data-mode='edit'] .slide [contenteditable='true'] {
+  outline: 1px dashed rgba(181, 69, 46, 0.24);
+  outline-offset: 2px;
+  border-radius: 3px;
+  transition: outline-color 120ms ease, background-color 120ms ease;
+}
+
+body[data-mode='edit'] .slide [contenteditable='true']:hover {
+  outline: 1.5px dashed rgba(181, 69, 46, 0.52);
+  outline-offset: 2px;
+  background-color: rgba(255, 248, 236, 0.45);
+}
+
+body[data-mode='edit'] .slide [contenteditable='true'][data-edit-dirty='true'] {
+  outline: 1.5px dashed rgba(181, 69, 46, 0.78);
+  outline-offset: 2px;
+  background-color: rgba(250, 239, 233, 0.42);
+}
+
+body[data-mode='edit'] .slide [contenteditable='true']:focus {
+  outline: 2px solid #b5452e !important;
+  outline-offset: 2px;
+  background-color: rgba(255, 251, 243, 0.86);
+}
+
+/* Keep All Reveals & Steps Instantly Visible in Edit Mode */
+body[data-mode='edit'] .slide.is-active [data-step],
+body[data-mode='edit'] .slide.is-active [data-reveal] {
+  opacity: 1 !important;
+  transform: none !important;
+  animation: none !important;
+}
+
+/* Floating Top Edit Mode Toolbar */
+.deck-edit-toolbar {
+  position: fixed;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1200;
+  display: none;
+  align-items: center;
+  gap: 8px;
+  max-width: calc(100vw - 24px);
+  padding: 6px 12px;
+  border-radius: 999px;
+  background-color: #261e17;
+  border: 1.5px solid #b5452e;
+  box-shadow: 0 6px 20px rgba(24, 18, 12, 0.28);
+  color: #fffdf9;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 1;
+  user-select: none;
+}
+
+body[data-mode='edit'] .deck-edit-toolbar {
+  display: inline-flex;
+}
+
+.deck-edit-toolbar__info {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 4px 0 2px;
+  white-space: nowrap;
+}
+
+.deck-edit-toolbar__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background-color: #b5452e;
+  color: #fffdf9;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.deck-edit-toolbar__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #ffe2a8;
+}
+
+.deck-edit-toolbar__meta {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #f4eee3;
+  font-variant-numeric: tabular-nums;
+}
+
+.deck-edit-toolbar__dirty {
+  display: inline-flex;
+  align-items: center;
+  padding: 3.5px 8px;
+  border-radius: 999px;
+  background-color: #546b5e;
+  color: #fffdf9;
+  font-size: 10.8px;
+  font-weight: 700;
+}
+
+.deck-edit-toolbar__dirty[hidden] {
+  display: none;
+}
+
+.deck-edit-toolbar__overflow {
+  display: inline-flex;
+  align-items: center;
+  padding: 3.5px 9px;
+  border-radius: 999px;
+  background-color: #7c3f14;
+  border: 1px solid #d99b52;
+  color: #fff6e5;
+  font-size: 10.6px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.deck-edit-toolbar__overflow[hidden] {
+  display: none;
+}
+
+.deck-edit-toolbar__sep {
+  width: 1px;
+  height: 15px;
+  background-color: #4f4134;
+  flex-shrink: 0;
+}
+
+.deck-edit-toolbar__actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.deck-edit-btn {
+  appearance: none;
+  border: 1px solid transparent;
+  background-color: #3a2e23;
+  color: #fffdf9;
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 6px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.deck-edit-btn:hover:not(:disabled) {
+  background-color: #546b5e;
+}
+
+.deck-edit-btn:disabled {
+  opacity: 0.38;
+  cursor: default;
+}
+
+.deck-edit-btn--save {
+  background-color: #b5452e;
+  border-color: #d6684f;
+  font-weight: 800;
+}
+
+.deck-edit-btn--save:hover:not(:disabled) {
+  background-color: #97361c;
+}
+
+.deck-edit-btn--exit {
+  background-color: #4a3d31;
+}
+
+/* Save Confirmation / Status Toast */
+.deck-edit-toast {
+  position: fixed;
+  top: 60px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1210;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background-color: #3f5348;
+  border: 1px solid #8ca897;
+  box-shadow: 0 6px 18px rgba(24, 18, 12, 0.24);
+  color: #fffdf9;
+  font-family: var(--font-sans);
+  font-size: 12.2px;
+  font-weight: 700;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.deck-edit-toast[hidden] {
+  display: none;
+}
+
+.deck-edit-toast--warn {
+  background-color: #8a3519;
+  border-color: #e49b7c;
+}
+
+/* Print / PDF Safety: Zero Edit Chrome, Zero Outlines */
+@media print {
+  .deck-edit-toolbar,
+  .deck-edit-toast {
+    display: none !important;
+    visibility: hidden !important;
+  }
+
+  body[data-mode='edit'] .slide [contenteditable='true'] {
+    outline: none !important;
+    background-color: transparent !important;
+  }
+}

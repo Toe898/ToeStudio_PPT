@@ -1,6 +1,6 @@
 export default {
-  title: '주식회사 토우스튜디오 × Project Beat — 중진공 청년전용창업자금 사업소개서',
-  footerLabel: '주식회사 토우스튜디오  |  Project Beat  |  중소벤처기업진흥공단 청년전용창업자금 사업소개서',
+  title: 'Toe Studio Inc. | Project Beat 사업소개서',
+  footerLabel: '주식회사 토우스튜디오 | Project Beat | 사업소개서',
   defaultMode: 'present',
   slides: [
     'slides/01-cover.html',
@@ -17,12 +17,14 @@ export default {
     'slides/10-story-twist.html',
     'slides/11-art-production.html',
     'slides/12-character-gimmick.html',
+    'slides/12b-character-roster.html',
     'slides/13-demo-alpha.html',
     'slides/section-03-market-bm.html',
     'slides/14-market.html',
     'slides/15-positioning.html',
     'slides/16-business-model.html',
     'slides/section-04-funding-roadmap.html',
+    'slides/17a-before-after.html',
     'slides/17-funding-plan.html',
     'slides/18-repayment-plan.html',
     'slides/19-roadmap.html',

@@ -1,80 +1,217 @@
-<section class="slide" aria-label="차별성 2 3층 쇼 구조">
+<section class="slide slide--show-exploded" aria-label="차별성 2 3층 쇼 구조">
   <div class="slide-inner">
     <header class="slide-header">
       <div class="slide-header__top">
         <p class="slide-kicker">DIFFERENTIATION 02 · 3-LAYER SHOW ARCHITECTURE</p>
         <span class="badge badge--section">02 · Project Beat</span>
       </div>
-      <h2 class="slide-title">인게임 · 단장 · 플레이어, 세 층으로 나뉜 쇼</h2>
+      <h2 class="slide-title">인게임 · 단장 · 플레이어, 세 층으로 나뉜 프레임</h2>
     </header>
 
-    <div class="slide-body">
-      <div class="split-60-40">
-        <div class="diagram-frame" data-reveal="1" style="padding: 16px">
-          <svg viewBox="0 0 640 390" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="인게임 단장 플레이어 3층 구조도">
-            <defs>
-              <marker id="arr-sage-s9" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
-                <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#546b5e" />
-              </marker>
-              <marker id="arr-rust-s9" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
-                <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#ba4526" />
-              </marker>
-            </defs>
+    <div class="slide-body show-exp-body">
+      <!-- Diagonal Perspective Corridor Showpiece: L3 Bottom-Left -> L2 Center Transparent Curtain -> L1 Top-Right Real Unity 3D Stage -->
+      <div class="show-exp-stage" aria-label="좌하단 L3 플레이어에서 중앙 L2 투명 단장 커튼 창을 거쳐 우상단 L1 실제 Unity 3D 반측면 무대로 이어지는 대각선 투시 3층 구조">
+        <!-- 2 Clean Straight Diagonal Perspective Corridor Rails piercing L3 -> L2 -> L1 -->
+        <svg viewBox="0 0 1142 282" xmlns="http://www.w3.org/2000/svg" class="show-exp-guides" aria-hidden="true">
+          <!-- Top Corridor Rail: L3 TL (68,66) -> L2 TL (376,37.7) -> L1 TL (652,12.3) -->
+          <line x1="46" y1="68" x2="674" y2="10.3" stroke="#3f5d6b" stroke-width="1.65" stroke-dasharray="6 4" stroke-opacity="0.72" />
+          <circle cx="68" cy="66" r="3.6" fill="#f7f3eb" stroke="#546b5e" stroke-width="1.8" />
+          <circle cx="376" cy="37.7" r="3.6" fill="#f7f3eb" stroke="#ba4526" stroke-width="1.8" />
+          <circle cx="652" cy="12.3" r="3.6" fill="#f7f3eb" stroke="#2b2118" stroke-width="1.8" />
 
-            <!-- Layer 3: Player (Warm Sand) -->
-            <rect x="44" y="18" width="416" height="92" rx="10" fill="#efeae0" stroke="#e3ddd2" stroke-width="1.2" />
-            <rect x="64" y="34" width="76" height="24" rx="12" fill="#fffdf9" stroke="#e3ddd2" stroke-width="1" />
-            <text x="102" y="50" text-anchor="middle" font-size="11" font-weight="700" fill="#5d5147">LAYER 3</text>
-            <text x="154" y="51" font-size="17.5" font-weight="700" fill="#2b2118">플레이어 (화면 밖의 관객)</text>
-            <text x="64" y="84" font-size="13" font-weight="400" fill="#5d5147">단장의 쇼를 바라보며, 무대에 벌어진 상황을 리듬으로 직접 타개</text>
+          <!-- Bottom Corridor Rail: L3 BR (348,274) -> L2 BR (680,244.8) -> L1 BR (1004,216.3) -->
+          <line x1="324" y1="276.1" x2="1028" y2="214.2" stroke="#3f5d6b" stroke-width="1.65" stroke-dasharray="6 4" stroke-opacity="0.72" />
+          <circle cx="348" cy="274" r="3.6" fill="#f7f3eb" stroke="#546b5e" stroke-width="1.8" />
+          <circle cx="680" cy="244.8" r="3.6" fill="#f7f3eb" stroke="#ba4526" stroke-width="1.8" />
+          <circle cx="1004" cy="216.3" r="3.6" fill="#f7f3eb" stroke="#2b2118" stroke-width="1.8" />
+        </svg>
 
-            <!-- Layer 2: Ringmaster (Brand Deep Sage / Espresso Focal Layer) -->
-            <rect x="44" y="148" width="416" height="92" rx="10" fill="#3f5348" />
-            <rect x="64" y="164" width="76" height="24" rx="12" fill="#ba4526" />
-            <text x="102" y="180" text-anchor="middle" font-size="11" font-weight="700" fill="#fffdf9">LAYER 2</text>
-            <text x="154" y="181" font-size="17.5" font-weight="700" fill="#fffdf9">단장 (UI 층 · 연출자)</text>
-            <text x="64" y="214" font-size="13" fill="#e5c79b">관객이 필요한 연출자 · 무대의 규칙과 상황을 마음대로 주무름</text>
+        <!-- Layer 1 (Top-Right Back, z-index: 1): Real Unity MainCamera 3D Side-Angle Circus Stage + Live-Hopping 2.5D Standees -->
+        <div class="show-exp-pane show-exp-pane--l1">
+          <div class="show-v4-card show-v4-card--l1">
+            <img
+              class="show-v7-real-bg"
+              src="./assets/show-v7-real-side-stage.png"
+              alt="L1 실제 Unity 3D 반측면 4레인 서커스 무대"
+            />
 
-            <!-- Layer 1: In-Game Stage (Clean Cream White) -->
-            <rect x="44" y="278" width="416" height="92" rx="10" fill="#fffdf9" stroke="#e3ddd2" stroke-width="1.2" />
-            <rect x="64" y="294" width="76" height="24" rx="12" fill="#f6f2ea" stroke="#e3ddd2" stroke-width="1" />
-            <text x="102" y="310" text-anchor="middle" font-size="11" font-weight="700" fill="#5d5147">LAYER 1</text>
-            <text x="154" y="311" font-size="17.5" font-weight="700" fill="#2b2118">인게임 (무대)</text>
-            <text x="64" y="344" font-size="13" font-weight="400" fill="#5d5147">크루 · 등장인물 · 종이 판넬 배경이 쇼의 일부로 등장하는 전장</text>
+            <!-- Real 2.5D Standees Standing on the Actual 3D Wooden Plank Lanes (Live Rhythmic stageHop!) -->
+            <div class="stage-actor stage-actor--kiki">
+              <span class="stage-actor__shadow" aria-hidden="true"></span>
+              <img class="stage-actor__sprite" src="./assets/show-v4-kiki.png" alt="주인공 키키 2.5D 스탠디" />
+            </div>
 
-            <!-- Arrow 1: Ringmaster manipulates Stage -->
-            <line x1="252" y1="240" x2="252" y2="273" stroke="#ba4526" stroke-width="2" marker-end="url(#arr-rust-s9)" />
-            <rect x="268" y="247" width="124" height="22" rx="11" fill="#faefe9" stroke="#e9c9bd" stroke-width="1" />
-            <text x="330" y="262" text-anchor="middle" font-size="11.5" font-weight="600" fill="#97361c">무대 상황을 조작</text>
+            <div class="stage-actor stage-actor--mob1">
+              <span class="stage-actor__shadow" aria-hidden="true"></span>
+              <img class="stage-actor__sprite" src="./assets/show-v4-mob1.png" alt="외발자전거 토끼 몬스터" />
+            </div>
+            <div class="stage-actor stage-actor--mob2">
+              <span class="stage-actor__shadow" aria-hidden="true"></span>
+              <img class="stage-actor__sprite" src="./assets/show-v4-mob2.png" alt="심벌즈 원숭이 몬스터" />
+            </div>
+            <div class="stage-actor stage-actor--mob3">
+              <span class="stage-actor__shadow" aria-hidden="true"></span>
+              <img class="stage-actor__sprite" src="./assets/show-v4-mob3.png" alt="대포곰 몬스터" />
+            </div>
 
-            <!-- Arrow 2: Player bypasses Ringmaster to strike Stage directly -->
-            <path d="M 464 64 L 550 64 L 550 324 L 468 324" fill="none" stroke="#546b5e" stroke-width="2" marker-end="url(#arr-sage-s9)" />
-            <rect x="480" y="160" width="144" height="68" rx="10" fill="#f6f2ea" stroke="#e3ddd2" stroke-width="1.2" />
-            <text x="552" y="182" text-anchor="middle" font-size="12" font-weight="700" fill="#2b2118">단장을 건너뛰어</text>
-            <text x="552" y="200" text-anchor="middle" font-size="12" font-weight="700" fill="#ba4526">리듬으로 무대</text>
-            <text x="552" y="218" text-anchor="middle" font-size="12" font-weight="700" fill="#2b2118">직접 타개</text>
-          </svg>
-        </div>
-
-        <div class="stack-sm">
-          <article class="card card--accent" data-step="1" style="padding: 18px 20px; gap: 10px">
-            <h3 class="card__title" style="font-size: 16px">메타 구조가 만드는 차별적 몰입감</h3>
-            <ul class="bullet-list">
-              <li><strong>UI가 곧 캐릭터:</strong> 단장은 단순 내레이터가 아닌 UI 층에 존재하는 개입자</li>
-              <li><strong>이중 긴장감:</strong> 무대 위 적과 싸우는 동시에, 판을 흔드는 단장의 연출에 맞서 리듬으로 응수</li>
-              <li><strong>서사 복선 장치:</strong> 이 3층 구조 자체가 후반부 결정적 반전의 무대가 됨</li>
-            </ul>
-          </article>
-
-          <div class="visual-slot" data-reveal="2" style="flex: 1" aria-label="3층 오버레이 가이드 자리">
-            <span class="visual-slot__badge">[시각자료 자리 · 화면 오버레이 가이드]</span>
-            <p class="visual-slot__title">실제 게임 화면 위 3층 구조 오버레이</p>
-            <p class="visual-slot__desc">
-              전투 화면 위에 <strong>무대(Layer 1) / UI 단장(Layer 2) / 관객 시점(Layer 3)</strong><br />
-              구간을 표시한 캡처 이미지 교체 영역
-            </p>
+            <span class="show-v4-tag show-v4-tag--l1">L1 · IN-GAME 3D</span>
           </div>
         </div>
+
+        <!-- Layer 2 (Center Middle, z-index: 2): COMPLETELY TRANSPARENT Curtain Window + Bottom-Right Ringmaster -->
+        <div class="show-exp-pane show-exp-pane--l2">
+          <div class="show-v4-card show-v4-card--l2">
+            <!-- Bottom-Right Ringmaster Closeup + Center Floating Ink Speech Bubble -->
+            <img
+              class="show-v4-ringmaster"
+              src="./assets/show-v4-ringmaster-closeup.png"
+              alt="L2 단장 우하단 클로즈업"
+            />
+            <img
+              class="show-v4-speech"
+              src="./assets/show-v4-ringmaster-speech.png"
+              alt="자, 그럼 서커스를 시작합니다 단장 말풍선"
+            />
+
+            <!-- Live Parting Red Velvet Theater Curtains + Top Gold Valance -->
+            <img
+              class="show-v4-curtain show-v4-curtain--left"
+              src="./assets/show-v4-curtain-left.png"
+              alt=""
+              aria-hidden="true"
+            />
+            <img
+              class="show-v4-curtain show-v4-curtain--right"
+              src="./assets/show-v4-curtain-right.png"
+              alt=""
+              aria-hidden="true"
+            />
+            <img
+              class="show-v4-curtain-top"
+              src="./assets/show-v4-curtain-top.png"
+              alt=""
+              aria-hidden="true"
+            />
+
+            <span class="show-v4-tag show-v4-tag--l2">L2 · SHOW UI</span>
+          </div>
+        </div>
+
+        <!-- Layer 3 (Bottom-Left Front, z-index: 3): Transparent Sage Player Window Facing Up-Right into L2 & L1 -->
+        <div class="show-exp-pane show-exp-pane--l3">
+          <div class="show-v4-card show-v4-card--l3">
+            <svg viewBox="0 0 280 184" xmlns="http://www.w3.org/2000/svg" class="show-v4-player-svg" role="img" aria-label="좌하단 맨 앞 창에서 우상단 단장과 3D 무대 방향을 바라보며 플레이하는 관객 실루엣">
+              <!-- Subtle Viewfinder Corner Brackets -->
+              <g stroke="#546b5e" stroke-opacity="0.5" stroke-width="1.5" fill="none" stroke-linecap="round">
+                <path d="M 12 24 L 12 12 L 24 12" />
+                <path d="M 256 12 L 268 12 L 268 24" />
+                <path d="M 12 160 L 12 172 L 24 172" />
+                <path d="M 256 172 L 268 172 L 268 160" />
+              </g>
+
+              <!-- Live Player Indicator Pill (Top-Right) -->
+              <rect x="192" y="10" width="74" height="19.5" rx="9.75" fill="#2c3a32" fill-opacity="0.92" />
+              <circle class="show-v4-rec-dot" cx="204" cy="19.8" r="3.5" fill="#ba4526" />
+              <text x="213" y="23.4" font-size="9.2" font-weight="800" letter-spacing="0.06em" fill="#f7f3eb">PLAYER</text>
+
+              <!-- Up-Rightward Sightline Beams pointing directly toward L2 Curtain & L1 Real 3D Stage -->
+              <g stroke="#546b5e" stroke-opacity="0.52" stroke-width="1.35" stroke-dasharray="4 4" fill="none">
+                <path d="M 122 69 L 262 46" />
+                <path d="M 126 82 L 266 80" />
+                <path d="M 124 94 L 262 114" />
+              </g>
+
+              <!-- Floating Rhythm Notes drifting UP-RIGHT into the Show -->
+              <g class="show-v4-notes" fill="#ba4526" font-weight="800">
+                <text x="170" y="66" font-size="16.5" fill-opacity="0.9">♪</text>
+                <text x="214" y="56" font-size="14.5" fill-opacity="0.78" fill="#546b5e">♫</text>
+                <text x="234" y="92" font-size="15.5" fill-opacity="0.86">♪</text>
+              </g>
+
+              <!-- Seated Player Silhouette (Left Side, 3/4 Back-Shoulder View Facing UP-RIGHT into the Corridor) -->
+              <path d="M 33 98 C 26 98 22 106 24 124 L 31 170 L 44 170 L 38 115 C 37 105 37 98 33 98 Z" fill="#415248" fill-opacity="0.68" />
+              <path d="M 88 100 C 67 99 47 112 40 135 L 35 174 L 126 174 L 124 135 C 122 115 107 101 88 100 Z" fill="#25312a" />
+              <path d="M 107 123 C 126 131 143 139 164 142 L 189 144 C 194 145 194 150 188 152 L 151 153 C 132 151 116 141 101 133 Z" fill="#1c2620" />
+              <path d="M 76 88 L 95 88 L 97 103 L 74 103 Z" fill="#25312a" />
+              <path d="M 87 46 C 69 46 58 58 58 73 C 58 88 69 97 86 97 C 98 97 106 91 110 85 L 115 80 C 117 78 116 74 113 72 L 112 66 C 111 53 101 46 87 46 Z" fill="#25312a" />
+
+              <!-- Over-Ear Gaming Headphones -->
+              <path d="M 88 44 C 75 42 64 49 63 64" fill="none" stroke="#ba4526" stroke-width="4" stroke-linecap="round" />
+              <rect x="67" y="62" width="16.5" height="22" rx="7.8" fill="#18201b" stroke="#ba4526" stroke-width="2" />
+              <line x1="75.2" y1="67" x2="75.2" y2="79" stroke="#e5c79b" stroke-width="1.8" stroke-linecap="round" />
+
+              <!-- Angled Desk & Mechanical Keyboard on Right Side -->
+              <polygon points="126,132 268,142 268,156 126,146" fill="#3b4d42" fill-opacity="0.92" />
+              <polygon points="145,132 226,138 220,146 139,140" fill="#18211c" />
+              <line x1="149" y1="137" x2="216" y2="142" stroke="#e5c79b" stroke-width="1.4" stroke-dasharray="5 3" />
+
+              <!-- Crisp Rhythm Keycap Chips along Bottom-Right -->
+              <g transform="translate(120, 158)">
+                <rect x="0" y="0" width="18.5" height="14.5" rx="3" fill="#fffdf9" stroke="#546b5e" stroke-width="1" />
+                <text x="9.2" y="10.4" text-anchor="middle" font-size="8.8" font-weight="800" fill="#2b2118">←</text>
+                <rect x="22" y="0" width="18.5" height="14.5" rx="3" fill="#fffdf9" stroke="#546b5e" stroke-width="1" />
+                <text x="31.2" y="10.4" text-anchor="middle" font-size="8.8" font-weight="800" fill="#2b2118">↓</text>
+                <rect x="44" y="0" width="18.5" height="14.5" rx="3" fill="#fffdf9" stroke="#546b5e" stroke-width="1" />
+                <text x="53.2" y="10.4" text-anchor="middle" font-size="8.8" font-weight="800" fill="#2b2118">↑</text>
+                <rect x="66" y="0" width="18.5" height="14.5" rx="3" fill="#fffdf9" stroke="#546b5e" stroke-width="1" />
+                <text x="75.2" y="10.4" text-anchor="middle" font-size="8.8" font-weight="800" fill="#2b2118">→</text>
+                <rect x="89" y="0" width="49" height="14.5" rx="3" fill="#ba4526" />
+                <text x="113.5" y="10.2" text-anchor="middle" font-size="8" font-weight="800" letter-spacing="0.06em" fill="#fffdf9">SPACE</text>
+              </g>
+            </svg>
+
+            <span class="show-v4-tag show-v4-tag--l3">L3 · AUDIENCE</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- High-Legibility Unified Bidirectional Relation Bar (L3 <- L2 -> L1 Order) -->
+      <div class="show-exp-relbar" aria-label="단장이 플레이어와 인게임 3D 무대를 양방향으로 이용하는 관계">
+        <span class="show-exp-relbar__side">← L3 플레이어 (관객으로 이용)</span>
+        <span class="show-exp-relbar__hub">L2 단장 (UI)</span>
+        <span class="show-exp-relbar__side">L1 단장의 쇼 진행 →</span>
+      </div>
+
+      <!-- 3 Clean Layer Explanation Cards (L3 · L2 · L1 Order) -->
+      <div class="show-exp-cards">
+        <article class="show-exp-card show-exp-card--l3">
+          <div class="show-layer-card__head">
+            <span class="show-layer-badge show-layer-badge--sage">L3</span>
+            <h3 class="show-layer-card__title">플레이어 <span class="show-layer-card__sub">/ 티켓에 이끌린 관객</span></h3>
+          </div>
+          <p class="show-exp-card__desc">
+            우연히 발견한 티켓으로 <em>이상한 나라의 앨리스</em>처럼 단장의 모자 속으로 빨려 들어온 플레이어. 단장이 준비한 쇼를 즐기면서도 <strong>어딘가 모르게 이용당하는 듯한 이질감</strong>을 느낀다.
+          </p>
+        </article>
+
+        <article class="show-exp-card show-exp-card--l2">
+          <div class="show-layer-card__head">
+            <span class="show-layer-badge show-layer-badge--rust">L2</span>
+            <h3 class="show-layer-card__title">단장 <span class="show-layer-card__sub">/ UI로 도망친 흑막</span></h3>
+            <span class="show-layer-pill">흑막 연출자</span>
+          </div>
+          <p class="show-exp-card__desc">
+            친절한 안내자가 아니다. 음악기사단 왕국을 피해 UI로 도망쳤으며, 게임을 쇼로 가장해 <strong>플레이어로 쇼를 키우고 음악기사단 왕국의 몰락을 기획</strong>한다.
+          </p>
+        </article>
+
+        <article class="show-exp-card show-exp-card--l1">
+          <div class="show-layer-card__head">
+            <span class="show-layer-badge show-layer-badge--espresso">L1</span>
+            <h3 class="show-layer-card__title">인게임 <span class="show-layer-card__sub">/ 2.5D 무대</span></h3>
+          </div>
+          <p class="show-exp-card__desc">
+            크루·몬스터·환경 모두 종이 판넬로 펼쳐진 쇼의 무대. 캐릭터들은 단장에게 철저히 <strong>가스라이팅당한 채 정해진 대사를 읊으며 이야기 속에서 고군분투</strong>한다.
+          </p>
+        </article>
+      </div>
+
+      <!-- Bottom Core Differentiation Strip -->
+      <div class="show-relation-bar show-exp-diffbar">
+        <span class="show-relation-bar__tag">차별 포인트</span>
+        <p class="show-relation-bar__text" style="font-size: 13.5px">
+          리듬의 즐거움 위에, <strong>정도를 넘어서는 단장의 자극적 전개와 묘한 이질감</strong>을 에너지 삼아 후반부까지 플레이어의 집중력을 붙잡는다
+        </p>
       </div>
     </div>
 

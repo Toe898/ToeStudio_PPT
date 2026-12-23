@@ -1,97 +1,277 @@
-<section class="slide" aria-label="캐릭터 기믹 전투">
+<section class="slide slide--kiki-gimmick" aria-label="캐릭터 기믹 전투 — 키키 팔레트 인터랙티브 시연">
   <div class="slide-inner">
     <header class="slide-header">
       <div class="slide-header__top">
-        <p class="slide-kicker">CHARACTER-DRIVEN COMBAT GIMMICK</p>
+        <p class="slide-kicker">CHARACTER GIMMICK · INTERACTIVE DEMO</p>
         <span class="badge badge--section">02 · Project Beat</span>
       </div>
-      <h2 class="slide-title">캐릭터의 컨셉이 곧 전투 기믹이다</h2>
+      <h2 class="slide-title">키키 — 물감을 묻히고, 터트려 채우고, 팔레트로 폭딜한다</h2>
     </header>
 
-    <div class="slide-body">
-      <div class="card card--accent" data-reveal="1" style="padding: 18px 22px; gap: 14px">
-        <div class="card__header">
-          <div class="pill-row">
-            <span class="badge badge--highlight">대표 기믹 예시</span>
-            <h3 class="card__title" style="font-size: 17px">키키 (Kiki) — 얼룩 피부의 삐에로</h3>
+    <div class="slide-body kiki-gimmick-body">
+      <!-- Middle Interactive Mini-Combat Demo (Excluded from inline text editing to preserve 1:1 parity) -->
+      <div class="kiki-demo-grid" data-kiki-demo="true" data-no-edit="true">
+        <!-- Left: Standalone KiKi Palette UI (0px-aligned 506x640 RGBA layers) -->
+        <aside class="kiki-palette-panel has-corner-tape" aria-label="키키 팔레트 기믹 UI">
+          <div class="kiki-palette-panel__head">
+            <span class="kiki-panel-eyebrow">KIKI PALETTE UI</span>
+            <span class="kiki-panel-pill">4 SLOTS</span>
           </div>
-          <span class="badge badge--neutral">컨셉: 자기 몸을 팔레트로 사용</span>
+
+          <div class="kiki-palette-canvas" aria-label="실제 인게임 팔레트 물감 슬롯">
+            <img
+              class="kiki-palette-layer kiki-palette-layer--base"
+              src="./assets/gimmick-palette-base.png"
+              alt="키키 빈 4칸 팔레트 베이스"
+            />
+            <img
+              class="kiki-palette-layer kiki-palette__slot kiki-palette__slot--1"
+              data-kiki-slot="1"
+              src="./assets/gimmick-palette-slot-1.png"
+              alt="팔레트 1번 레드 물감"
+            />
+            <img
+              class="kiki-palette-layer kiki-palette__slot kiki-palette__slot--2"
+              data-kiki-slot="2"
+              src="./assets/gimmick-palette-slot-2-red.png"
+              alt="팔레트 2번 레드 물감"
+            />
+            <img
+              class="kiki-palette-layer kiki-palette__slot kiki-palette__slot--3"
+              data-kiki-slot="3"
+              src="./assets/gimmick-palette-slot-3-red.png"
+              alt="팔레트 3번 레드 물감"
+            />
+            <img
+              class="kiki-palette-layer kiki-palette__slot kiki-palette__slot--4"
+              data-kiki-slot="4"
+              src="./assets/gimmick-palette-slot-4-red.png"
+              alt="팔레트 4번 레드 물감"
+            />
+          </div>
+
+          <div class="kiki-palette-meter">
+            <div class="kiki-palette-dots" aria-hidden="true">
+              <span class="kiki-palette-dot kiki-palette-dot--1" data-kiki-dot="1"></span>
+              <span class="kiki-palette-dot kiki-palette-dot--2" data-kiki-dot="2"></span>
+              <span class="kiki-palette-dot kiki-palette-dot--3" data-kiki-dot="3"></span>
+              <span class="kiki-palette-dot kiki-palette-dot--4" data-kiki-dot="4"></span>
+            </div>
+            <span class="kiki-palette-meter__label kiki-live-only" data-kiki-role="palette-count">팔레트 스택 0 / 4</span>
+            <span class="kiki-palette-meter__label kiki-print-only">팔레트 스택 3 / 4</span>
+          </div>
+        </aside>
+
+        <!-- Center: Target Monster Arena + Clickable In-Game 3-Step Action Buttons -->
+        <div class="kiki-combat-col" data-interactive-demo="true">
+          <!-- Upper Mini Combat Arena -->
+          <div class="kiki-arena" aria-label="키키 전투 기믹 시연 전장">
+            <div class="kiki-arena__topbar">
+              <span class="kiki-arena__tag kiki-live-only">
+                <span class="kiki-arena__live-dot" aria-hidden="true"></span>
+                LIVE DEMO · 버튼 클릭 시연
+              </span>
+              <span class="kiki-arena__tag kiki-print-only">IN-GAME COMBAT SNAPSHOT</span>
+
+              <span class="kiki-enemy-badge kiki-live-only" data-kiki-role="enemy-badge">
+                적 물감 표식 <strong data-kiki-role="enemy-count">×0</strong>
+              </span>
+              <span class="kiki-enemy-badge has-marks kiki-print-only">
+                적 물감 표식 <strong>×2</strong>
+              </span>
+            </div>
+
+            <div class="kiki-arena__stage">
+              <div class="kiki-arena__floor" aria-hidden="true"></div>
+
+              <div class="kiki-monster-wrap" data-kiki-role="monster">
+                <img
+                  class="kiki-monster-img"
+                  src="./assets/sticker-mob-melee.png"
+                  alt="시연 타겟 근접 음악 기사"
+                />
+
+                <!-- Up to 5 Enemy Paint Marks popped on Basic Attack -->
+                <img
+                  class="kiki-paint-mark kiki-paint-mark--1 is-print-mark"
+                  data-kiki-mark="1"
+                  src="./assets/gimmick-enemy-paint-mark.png"
+                  alt=""
+                />
+                <img
+                  class="kiki-paint-mark kiki-paint-mark--2 is-print-mark"
+                  data-kiki-mark="2"
+                  src="./assets/gimmick-enemy-paint-mark.png"
+                  alt=""
+                />
+                <img
+                  class="kiki-paint-mark kiki-paint-mark--3"
+                  data-kiki-mark="3"
+                  src="./assets/gimmick-enemy-paint-mark.png"
+                  alt=""
+                />
+                <img
+                  class="kiki-paint-mark kiki-paint-mark--4"
+                  data-kiki-mark="4"
+                  src="./assets/gimmick-enemy-paint-mark.png"
+                  alt=""
+                />
+                <img
+                  class="kiki-paint-mark kiki-paint-mark--5"
+                  data-kiki-mark="5"
+                  src="./assets/gimmick-enemy-paint-mark.png"
+                  alt=""
+                />
+
+                <!-- Pop-Cel Paint Splash Burst on Detonate / Climax -->
+                <img
+                  class="kiki-splash-ring"
+                  data-kiki-role="splash"
+                  src="./assets/gimmick-paint-splash.png"
+                  alt=""
+                />
+
+                <!-- Dynamic Multi-Burst Splash, Paint Droplet & Floating Damage Layer -->
+                <div class="kiki-vfx-layer" data-kiki-role="vfx-layer" aria-hidden="true"></div>
+
+                <!-- Subtle Static Damage Number for Doc / PDF Snapshot -->
+                <span class="kiki-dmg-static kiki-print-only" aria-hidden="true">-25!</span>
+
+                <!-- Floating Combat Callout -->
+                <span class="kiki-callout" data-kiki-role="callout" aria-live="polite"></span>
+              </div>
+            </div>
+
+            <div class="kiki-feedback-bar kiki-live-only" data-kiki-role="feedback-bar" data-tone="neutral">
+              <span class="kiki-feedback-bar__dot" aria-hidden="true"></span>
+              <span class="kiki-feedback-bar__text" data-kiki-role="feedback">
+                ① 평타 버튼을 눌러 키키의 물감 전투 기믹을 직접 시연해 보세요
+              </span>
+            </div>
+            <div class="kiki-feedback-bar kiki-print-only" data-tone="detonate">
+              <span class="kiki-feedback-bar__dot" aria-hidden="true"></span>
+              <span class="kiki-feedback-bar__text">
+                ① 평타로 적 물감 누적 → ② 팝핑 스매시 기폭·팔레트 충전 → ③ 2칸 소모 1.5배 강화 스플래시
+              </span>
+            </div>
+          </div>
+
+          <!-- Lower In-Game 3-Step Interactive Skill Bar -->
+          <div class="kiki-action-bar" role="group" aria-label="키키 평타 및 스킬 시연 버튼">
+            <button
+              type="button"
+              class="kiki-skill-btn kiki-skill-btn--attack"
+              data-kiki-action="attack"
+              title="평타 · 보잉 페인트: 적에게 물감 표식 +1 부여"
+            >
+              <span class="kiki-skill-btn__step">① 평타</span>
+              <span class="kiki-skill-btn__art">
+                <img
+                  class="kiki-skill-btn__img"
+                  src="./assets/gimmick-attack-ui.png"
+                  alt="Space 보잉 페인트 평타 UI"
+                />
+              </span>
+              <span class="kiki-skill-btn__hint">적 물감 표식 +1</span>
+            </button>
+
+            <span class="kiki-action-arrow" aria-hidden="true">→</span>
+
+            <button
+              type="button"
+              class="kiki-skill-btn kiki-skill-btn--detonate"
+              data-kiki-action="detonate"
+              title="스킬 · 팝핑 스매시: 적 물감 일괄 기폭 및 팔레트 충전"
+            >
+              <span class="kiki-skill-btn__step">② 기폭</span>
+              <span class="kiki-skill-btn__art">
+                <img
+                  class="kiki-skill-btn__img"
+                  src="./assets/gimmick-skill-detonate-ui.png"
+                  alt="S 팝핑 스매시 스킬 UI"
+                />
+              </span>
+              <span class="kiki-skill-btn__hint">표식 폭발 → 팔레트 충전</span>
+            </button>
+
+            <span class="kiki-action-arrow" aria-hidden="true">→</span>
+
+            <button
+              type="button"
+              class="kiki-skill-btn kiki-skill-btn--climax"
+              data-kiki-action="climax"
+              title="스킬 · 클라이맥스 스윙: 팔레트 2칸 소모 · 1.5배 강화 스플래시"
+            >
+              <span class="kiki-skill-btn__step">③ 소모</span>
+              <span class="kiki-skill-btn__art">
+                <img
+                  class="kiki-skill-btn__img"
+                  src="./assets/gimmick-skill-ui.png"
+                  alt="D 클라이맥스 스윙 강화 스킬 UI"
+                />
+              </span>
+              <span class="kiki-skill-btn__hint">팔레트 2칸 → 1.5배 폭딜</span>
+            </button>
+
+            <button
+              type="button"
+              class="kiki-reset-btn no-print"
+              data-kiki-action="reset"
+              title="시연 상태 초기화"
+            >
+              <span class="kiki-reset-btn__icon" aria-hidden="true">↺</span>
+              <span class="kiki-reset-btn__label">초기화</span>
+            </button>
+          </div>
         </div>
 
-        <svg viewBox="0 0 1040 116" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="키키 3단계 물감 스택 기믹 흐름도">
-          <defs>
-            <marker id="arr-s12" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
-              <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#ba4526" />
-            </marker>
-          </defs>
-
-          <!-- Step 1 -->
-          <rect x="6" y="8" width="300" height="100" rx="10" fill="#f6f2ea" stroke="#e3ddd2" stroke-width="1.2" />
-          <rect x="22" y="22" width="64" height="22" rx="11" fill="#fffdf9" stroke="#e3ddd2" stroke-width="1" />
-          <text x="54" y="37" text-anchor="middle" font-size="11" font-weight="600" fill="#5d5147">STEP 1</text>
-          <text x="98" y="38" font-size="15.5" font-weight="700" fill="#2b2118">물감 묻히기</text>
-          <text x="22" y="68" font-size="12.5" fill="#5d5147">리듬 커맨드 공격으로 적에게</text>
-          <text x="22" y="88" font-size="12.5" fill="#5d5147">얼룩 물감 표식을 부착</text>
-
-          <line x1="314" y1="58" x2="360" y2="58" stroke="#ba4526" stroke-width="2" marker-end="url(#arr-s12)" />
-
-          <!-- Step 2 -->
-          <rect x="370" y="8" width="300" height="100" rx="10" fill="#efeae0" stroke="#e3ddd2" stroke-width="1.2" />
-          <rect x="386" y="22" width="64" height="22" rx="11" fill="#faefe9" stroke="#e9c9bd" stroke-width="1" />
-          <text x="418" y="37" text-anchor="middle" font-size="11" font-weight="700" fill="#97361c">STEP 2</text>
-          <text x="462" y="38" font-size="15.5" font-weight="700" fill="#2b2118">물감 스택 누적</text>
-          <text x="386" y="68" font-size="12.5" fill="#5d5147">레인 이동 · 연속 박자 공격으로</text>
-          <text x="386" y="88" font-size="12.5" fill="#5d5147">물감 중첩(Stack)을 전략적으로 축적</text>
-
-          <line x1="678" y1="58" x2="724" y2="58" stroke="#ba4526" stroke-width="2" marker-end="url(#arr-s12)" />
-
-          <!-- Step 3 (Deep Sage Brand Focal Step) -->
-          <rect x="734" y="8" width="300" height="100" rx="10" fill="#3f5348" />
-          <rect x="750" y="22" width="64" height="22" rx="11" fill="#ba4526" />
-          <text x="782" y="37" text-anchor="middle" font-size="11" font-weight="700" fill="#fffdf9">STEP 3</text>
-          <text x="826" y="38" font-size="15.5" font-weight="700" fill="#fffdf9">한 번에 폭발</text>
-          <text x="750" y="68" font-size="12.5" fill="#e4ebe6">누적된 물감 스택을 한꺼번에 터뜨려</text>
-          <text x="750" y="88" font-size="12.5" font-weight="600" fill="#e5c79b">강력한 피니시 폭딜 및 시각 연출 발동</text>
-        </svg>
+        <!-- Right-Bottom: KiKi 01 Skin Die-Cut Sticker (bounces on skill click) -->
+        <aside class="kiki-sticker-zone" aria-label="키키 01 노멀 스킨 캐릭터 스티커">
+          <div class="kiki-sticker-tag">
+            <span class="kiki-sticker-tag__num">01</span>
+            <span class="kiki-sticker-tag__name">키키 (KiKi)</span>
+          </div>
+          <figure class="kiki-sticker-figure" data-kiki-role="kiki-sticker">
+            <img
+              class="kiki-sticker-img"
+              src="./assets/sticker-kiki.png"
+              alt="키키 01 노멀 스킨 2.5D 캐릭터 스티커"
+            />
+          </figure>
+        </aside>
       </div>
 
-      <div class="stack-sm" data-step="1">
-        <div class="pill-row" style="justify-content: space-between">
-          <strong style="font-size: 14.5px; color: var(--color-ink)">추후 확장 캐릭터 기믹 후보 5종</strong>
-          <span class="badge badge--draft">초안 · 밸런스 테스트 후 확정 예정</span>
-        </div>
+      <!-- Bottom: PDF / Print-Ready 3-Step Combat Guide Strip (Editable in Edit Mode) -->
+      <div class="kiki-rules-strip" aria-label="키키 전투 방식 3단계 요약">
+        <article class="kiki-rule-card">
+          <span class="kiki-rule-card__num">01</span>
+          <div class="kiki-rule-card__body">
+            <h3 class="kiki-rule-card__title">평타 · 보잉 페인트</h3>
+            <p class="kiki-rule-card__desc">
+              리듬 평타로 적에게 현재 색상의 물감 표식 누적 부여 <em>(컬러 체인지로 레드·블루·퍼플 전환)</em>
+            </p>
+          </div>
+        </article>
 
-        <div class="grid-5">
-          <article class="mini-card">
-            <h4 class="mini-card__title">에코</h4>
-            <span class="mini-card__sub">목청 큰 양</span>
-            <p class="mini-card__desc">외침 도발로 공격 집중 · 뿔나팔로 레인 전체 공명</p>
-          </article>
+        <article class="kiki-rule-card kiki-rule-card--mid">
+          <span class="kiki-rule-card__num kiki-rule-card__num--rust">02</span>
+          <div class="kiki-rule-card__body">
+            <h3 class="kiki-rule-card__title">기폭 · 팝핑 스매시</h3>
+            <p class="kiki-rule-card__desc">
+              적에게 쌓인 물감을 일괄 폭발시켜 추가 피해·방어 감소를 발동하고, 터진 물감을 4칸 팔레트에 자동 충전
+            </p>
+          </div>
+        </article>
 
-          <article class="mini-card">
-            <h4 class="mini-card__title">이디엇</h4>
-            <span class="mini-card__sub">꿰매진 인형</span>
-            <p class="mini-card__desc">몸 파츠를 떼어 던지고, 다시 꿰매 다른 능력 획득</p>
-          </article>
-
-          <article class="mini-card">
-            <h4 class="mini-card__title">빅토리아</h4>
-            <span class="mini-card__sub">마네킹 수리공</span>
-            <p class="mini-card__desc">마네킹을 세워 방어턴 노트를 대신 방어</p>
-          </article>
-
-          <article class="mini-card">
-            <h4 class="mini-card__title">저글러</h4>
-            <span class="mini-card__sub">서커스 곡예사</span>
-            <p class="mini-card__desc">박자마다 공을 공중에 쌓아 한꺼번에 낙하 공격</p>
-          </article>
-
-          <article class="mini-card">
-            <h4 class="mini-card__title">마술사</h4>
-            <span class="mini-card__sub">일루셔니스트</span>
-            <p class="mini-card__desc">상자 마술로 적의 레인 위치를 강제 교체</p>
-          </article>
-        </div>
+        <article class="kiki-rule-card kiki-rule-card--burst">
+          <span class="kiki-rule-card__num kiki-rule-card__num--burst">03</span>
+          <div class="kiki-rule-card__body">
+            <h3 class="kiki-rule-card__title">소모 · 클라이맥스 스윙</h3>
+            <p class="kiki-rule-card__desc">
+              충전된 팔레트 물감을 소모해 1.5배 강화·스플래시 범위 확장 등 고위력 피니시 스킬 발동
+            </p>
+          </div>
+        </article>
       </div>
     </div>
 

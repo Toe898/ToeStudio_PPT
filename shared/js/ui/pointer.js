@@ -1,5 +1,5 @@
 const INTERACTIVE_SELECTOR =
-  '.deck-controls, button, a, input, textarea, select, label, [role="button"], [contenteditable="true"]';
+  '.deck-controls, .archive-folder-tab, .folder-tab, [data-interactive-demo], button, a, input, textarea, select, label, [role="button"], [contenteditable="true"]';
 const SLIDE_AREA_SELECTOR = '.deck-stage, .deck-viewport, .slide';
 
 function isInteractive(target) {
@@ -41,6 +41,7 @@ export function initPointer({ stage, viewportEl, defaultEnabled = true } = {}) {
 
   function handlePointerDown(event) {
     if (!enabled || event.button !== 0 || event.pointerType === 'touch') return;
+    if (document.body.dataset.mode === 'edit' || document.body.classList.contains('mode-edit')) return;
     if (isInteractive(event.target) || !isInsideSlideArea(event.target, stage, viewportEl)) return;
     spawnRipple(event.clientX, event.clientY);
   }

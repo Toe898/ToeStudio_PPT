@@ -1,11 +1,17 @@
 const INTERACTIVE_SELECTOR =
-  '.deck-controls, button, a, input, textarea, select, label, [role="button"], [contenteditable="true"]';
+  '.deck-controls, .deck-edit-toolbar, .archive-folder-tab, .folder-tab, .toc-book__link, [data-interactive-demo], button, a, input, textarea, select, label, [role="button"], [contenteditable="true"]';
 const DRAG_THRESHOLD_PX = 6;
 
 function isEditableTarget(target) {
-  if (!target || !(target instanceof HTMLElement)) return false;
-  const tag = target.tagName;
-  return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || target.isContentEditable;
+  if (!target) return false;
+  if (target instanceof HTMLElement) {
+    const tag = target.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || target.isContentEditable) {
+      return true;
+    }
+    return Boolean(target.closest('[contenteditable="true"]'));
+  }
+  return target instanceof Element && Boolean(target.closest('[contenteditable="true"]'));
 }
 
 function isInteractiveClick(target) {
@@ -17,16 +23,28 @@ function hasTextSelection() {
   return Boolean(selection && selection.toString().length > 0);
 }
 
+function clearSlideCaretAndSelection() {
+  const selection = window.getSelection?.();
+  if (selection && selection.rangeCount > 0) {
+    selection.removeAllRanges();
+  }
+  const active = document.activeElement;
+  if (active instanceof HTMLElement && active !== document.body && !isInteractiveClick(active)) {
+    active.blur();
+  }
+}
+
 function padTwo(num) {
   return String(num).padStart(2, '0');
 }
 
-export function initControls({ container, stage, viewportEl, state, navigator, viewport, pointer }) {
+export function initControls({ container, stage, viewportEl, state, navigator, viewport, pointer, editor, hatTransition }) {
   let prevBtn;
   let nextBtn;
   let pageLabel;
   let stepBadge;
   let modeBtn;
+  let editBtn;
   let pointerBtn;
   let fsBtn;
 
@@ -45,6 +63,7 @@ export function initControls({ container, stage, viewportEl, state, navigator, v
       <button type="button" class="deck-controls__btn" data-action="next" title="다음 (→ / Space / 슬라이드 클릭)">다음 →</button>
       <span class="deck-controls__divider" aria-hidden="true"></span>
       <button type="button" class="deck-controls__btn" data-action="mode" title="발표/서류 모드 전환 (P / D)">발표 모드</button>
+      <button type="button" class="deck-controls__btn" data-action="edit" title="인라인 텍스트 편집 모드 전환 (E)">편집 (E)</button>
       <button type="button" class="deck-controls__btn" data-action="pointer" title="레이저 포인터 토글 (L)">포인터 ON (L)</button>
       <button type="button" class="deck-controls__btn" data-action="fullscreen" title="전체화면 토글 (F)">전체화면</button>
     `;
@@ -54,12 +73,14 @@ export function initControls({ container, stage, viewportEl, state, navigator, v
     pageLabel = container.querySelector('[data-role="page"]');
     stepBadge = container.querySelector('[data-role="step"]');
     modeBtn = container.querySelector('[data-action="mode"]');
+    editBtn = container.querySelector('[data-action="edit"]');
     pointerBtn = container.querySelector('[data-action="pointer"]');
     fsBtn = container.querySelector('[data-action="fullscreen"]');
 
     prevBtn.addEventListener('click', () => navigator.prev());
     nextBtn.addEventListener('click', () => navigator.next());
     modeBtn.addEventListener('click', () => navigator.toggleMode());
+    editBtn.addEventListener('click', () => editor?.toggle());
     pointerBtn.addEventListener('click', () => pointer?.toggle());
     fsBtn.addEventListener('click', () => viewport.toggleFullscreen());
   }
@@ -78,13 +99,19 @@ export function initControls({ container, stage, viewportEl, state, navigator, v
       stepBadge.hidden = true;
     }
 
-    const atStart = slideIndex === 0 && (mode === 'doc' || currentStep === 0);
-    const atEnd = slideIndex >= totalSlides - 1 && (mode === 'doc' || currentStep >= totalSteps);
+    const atStart = slideIndex === 0 && (mode !== 'present' || currentStep === 0);
+    const atEnd = slideIndex >= totalSlides - 1 && (mode !== 'present' || currentStep >= totalSteps);
     prevBtn.disabled = atStart;
     nextBtn.disabled = atEnd;
 
-    modeBtn.textContent = mode === 'present' ? '발표 모드 (P)' : '서류 모드 (D)';
+    modeBtn.textContent = mode === 'doc' ? '서류 모드 (D)' : '발표 모드 (P)';
     modeBtn.classList.toggle('deck-controls__btn--active', mode === 'doc');
+
+    if (editBtn) {
+      const isEditing = mode === 'edit';
+      editBtn.textContent = isEditing ? '편집 중 (Esc)' : '편집 (E)';
+      editBtn.classList.toggle('deck-controls__btn--active', isEditing);
+    }
 
     if (pointerBtn) {
       const pointerOn = Boolean(pointer?.isEnabled());
@@ -101,6 +128,20 @@ export function initControls({ container, stage, viewportEl, state, navigator, v
     }
 
     const { mode } = state.getState();
+
+    if (
+      hatTransition?.isActive() &&
+      (event.key === 'ArrowRight' ||
+        event.key === 'PageDown' ||
+        event.key === ' ' ||
+        event.key === 'Spacebar' ||
+        event.key === 'Enter' ||
+        event.key === 'Escape')
+    ) {
+      event.preventDefault();
+      hatTransition.skipIfActive();
+      return;
+    }
 
     switch (event.key) {
       case 'ArrowRight':
@@ -143,6 +184,11 @@ export function initControls({ container, stage, viewportEl, state, navigator, v
         event.preventDefault();
         navigator.setMode('doc');
         break;
+      case 'e':
+      case 'E':
+        event.preventDefault();
+        editor?.toggle();
+        break;
       case 'l':
       case 'L':
         event.preventDefault();
@@ -153,6 +199,22 @@ export function initControls({ container, stage, viewportEl, state, navigator, v
     }
   }
 
+  stage?.addEventListener('click', (event) => {
+    const navTrigger =
+      event.target instanceof Element
+        ? event.target.closest('.archive-folder-tab, .toc-book__link')
+        : null;
+    if (!navTrigger) return;
+    event.stopPropagation();
+    event.preventDefault();
+    clearSlideCaretAndSelection();
+    const targetSlide = navTrigger.dataset.targetSlide;
+    if (targetSlide) {
+      navigator.goToSlideByFile(targetSlide, { revealAll: false });
+    }
+    navTrigger.blur();
+  });
+
   const clickTarget = viewportEl || stage;
   if (clickTarget) {
     clickTarget.addEventListener('pointerdown', (event) => {
@@ -162,9 +224,20 @@ export function initControls({ container, stage, viewportEl, state, navigator, v
       }
       pointerDownPos = { x: event.clientX, y: event.clientY };
       hadSelectionOnDown = hasTextSelection();
+      if (state.getState().mode === 'present' && !isInteractiveClick(event.target)) {
+        clearSlideCaretAndSelection();
+      }
     });
 
     clickTarget.addEventListener('click', (event) => {
+      if (hatTransition?.isActive()) {
+        event.preventDefault();
+        hatTransition.skipIfActive();
+        return;
+      }
+      if (state.getState().mode === 'edit') {
+        return;
+      }
       if (event.button !== 0 || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) {
         return;
       }
@@ -180,6 +253,7 @@ export function initControls({ container, stage, viewportEl, state, navigator, v
           return;
         }
       }
+      clearSlideCaretAndSelection();
       navigator.next();
     });
   }

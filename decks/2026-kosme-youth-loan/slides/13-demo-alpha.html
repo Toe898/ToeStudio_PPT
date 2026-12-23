@@ -5,56 +5,67 @@
         <p class="slide-kicker">DEMO &amp; ALPHA BUILD STATUS</p>
         <span class="badge badge--section">02 · Project Beat</span>
       </div>
-      <h2 class="slide-title">튜토리얼과 도입부를 완성도 있게 직접 보여준다</h2>
+      <h2 class="slide-title">본업과 병행하며 약 4개월, 플레이 가능한 알파 빌드를 만들었다</h2>
     </header>
 
-    <div class="slide-body">
-      <div class="progress-panel" data-reveal="1">
-        <div class="progress-panel__top">
-          <div class="pill-row">
-            <span class="sticker-badge sticker-badge--rust sticker-badge--tilt-l">90% 완료</span>
-            <span class="progress-panel__label">시연 빌드 · 플레이 영상 제작 90% 완료 (다음 주 반영 예정)</span>
+    <div class="slide-body" style="gap: 13px; padding: 10px 0">
+      <!-- Hero Velocity Panel: "약 4개월" as Dominant Focal Metric + Secondary 90% Bar -->
+      <div class="demo-hero-panel" data-reveal="1">
+        <div class="demo-hero-panel__left">
+          <div class="demo-hero-stat">
+            <span class="demo-hero-stat__num">약 4개월</span>
+            <span class="demo-hero-stat__period">2026.08.18 첫 커밋 → 2026.12 알파 빌드</span>
           </div>
-          <span class="progress-panel__pct">90%</span>
+          <p class="demo-hero-panel__quote">
+            전업이 아닌 상태에서 만든 결과입니다. <strong>이제 4명이 온전히 집중할 차례입니다.</strong>
+          </p>
         </div>
-        <div class="progress-track" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100" aria-label="시연 빌드 완료율 90%">
-          <div class="progress-fill" style="width: 90%"></div>
+
+        <div class="demo-hero-mini-progress" aria-label="시연 빌드 완료율 90%">
+          <div class="demo-hero-mini-progress__top">
+            <span class="demo-hero-mini-progress__label">시연 빌드 · 플레이 영상</span>
+            <strong class="demo-hero-mini-progress__pct">90%</strong>
+          </div>
+          <div class="progress-track" style="height: 7px" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100">
+            <div class="progress-fill" style="width: 90%"></div>
+          </div>
+          <span class="demo-hero-mini-progress__sub">다음 주 비공개 영상·QR 반영</span>
         </div>
       </div>
 
       <div class="grid-3" data-reveal="2">
-        <article class="card card--accent" style="padding: 16px 18px; gap: 8px">
+        <article class="card card--accent" style="padding: 15px 18px; gap: 7px">
           <span class="badge badge--accent" style="align-self: flex-start">01 · 시연 범위</span>
-          <h3 class="card__title" style="font-size: 16px">튜토리얼 · 도입부 알파</h3>
-          <p class="card__text" style="font-size: 13px">
+          <h3 class="card__title" style="font-size: 15.5px">튜토리얼 · 도입부 알파</h3>
+          <p class="card__text" style="font-size: 12.8px">
             단장의 쇼 초대 장면부터 첫 전투 튜토리얼·게임 시작 도입부 전반을 플레이 가능한 <strong>알파 빌드</strong>로 구현.
           </p>
         </article>
 
-        <article class="card" style="padding: 16px 18px; gap: 8px">
+        <article class="card" style="padding: 15px 18px; gap: 7px">
           <span class="badge badge--navy" style="align-self: flex-start">02 · 구현 완료</span>
-          <h3 class="card__title" style="font-size: 16px">Unity(URP) 핵심 전투</h3>
-          <p class="card__text" style="font-size: 13px">
-            공격턴(레인 이동·스킬) · 방어턴(노트 패링) · 정밀 판정(±42ms) · 풀 패링 반격까지 <strong>핵심 전투 루프 구현 완료</strong>.
+          <h3 class="card__title" style="font-size: 15.5px">Unity(URP) 핵심 전투</h3>
+          <p class="card__text" style="font-size: 12.8px">
+            공격턴(레인 이동·스킬) · 방어턴(노트 패링) · 풀 패링 반격까지 <strong>핵심 전투 루프 구현 완료</strong>.
           </p>
         </article>
 
-        <article class="card" style="padding: 16px 18px; gap: 8px">
+        <article class="card" style="padding: 15px 18px; gap: 7px">
           <span class="badge badge--neutral" style="align-self: flex-start">03 · 확장 구조</span>
-          <h3 class="card__title" style="font-size: 16px">데이터 테이블 기반 확장</h3>
-          <p class="card__text" style="font-size: 13px">
+          <h3 class="card__title" style="font-size: 15.5px">데이터 테이블 기반 확장</h3>
+          <p class="card__text" style="font-size: 12.8px">
             노트 채보·캐릭터 스킬·대사/연출을 데이터 테이블화하여 신규 막과 크루 콘텐츠를 빠르게 양산할 수 있는 구조 구축 중.
           </p>
         </article>
       </div>
 
-      <div class="visual-slot visual-slot--compact" data-reveal="3" style="flex-direction: row; justify-content: space-between; text-align: left; padding: 14px 24px" aria-label="시연 영상 링크 및 QR 코드 자리">
-        <div class="stack-sm" style="gap: 4px">
-          <span class="visual-slot__badge" style="align-self: flex-start">[시각자료 자리 · 시연 영상]</span>
-          <p class="visual-slot__title">Project Beat 알파 빌드 시연 영상 링크 · QR 코드 자리</p>
-          <p class="visual-slot__desc">심사위원이 즉시 재생할 수 있는 시연 영상 썸네일 / URL / 스캔용 QR 코드 삽입 영역 (다음 주 최종 반영)</p>
+      <div class="visual-slot visual-slot--compact" data-reveal="3" style="flex-direction: row; justify-content: space-between; text-align: left; padding: 12px 24px; min-height: 84px" aria-label="비공개 시연 영상 및 대면 실기 시연 검증 안내">
+        <div class="stack-sm" style="gap: 3px">
+          <span class="visual-slot__badge" style="align-self: flex-start">[비공개 시연 · IP 보호]</span>
+          <p class="visual-slot__title">비공개 시연 영상 · 대면 실기 시연 검증 (외부 실행 파일 미배포)</p>
+          <p class="visual-slot__desc">IP·핵심 기획 보호를 위해 외부 실행 파일(.exe)을 미배포하며, 심사위원 전용 비공개 영상(URL·QR) 및 대면 실기 시연으로 검증합니다</p>
         </div>
-        <div style="width: 84px; height: 84px; border: 1.5px dashed var(--color-border); border-radius: 8px; background: var(--color-surface); display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--color-slate-600)">
+        <div style="width: 78px; height: 78px; border: 1.5px dashed var(--color-border); border-radius: 8px; background: var(--color-surface); display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--color-slate-600)">
           QR CODE
         </div>
       </div>

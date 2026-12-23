@@ -15,3 +15,7 @@ __pycache__/
 *.log
 *.tmp
 .cache/
+
+# Share build outputs & local owner edit exports
+dist/
+decks/*/owner-edits.md

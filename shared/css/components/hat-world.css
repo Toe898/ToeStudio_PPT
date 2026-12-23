@@ -1,0 +1,1060 @@
+/* ==========================================================================
+   INSIDE THE RINGMASTER'S HAT — Dark Circus Show Theme (Slides 10p ~ 16p)
+   + 09p CONTINUE Portal Trigger + Top-Hat Plunge Vortex + 17p Archive Return
+   100% Pure CSS & Vector SVG (Strictly PDF Print-Safe)
+   ========================================================================== */
+
+/* Present Mode Outer Stage Background Smooth World Shift */
+body[data-mode='present'][data-world='hat'] {
+  background-color: #0b080a;
+}
+
+/* --------------------------------------------------------------------------
+   1. Slide 09 (07-project-overview.html) — 100% Stealth Static Screenshot Disguise
+      Zero play icons, zero buttons, zero pointer hints until slide advances!
+   -------------------------------------------------------------------------- */
+.hero-portal-viewport {
+  position: relative;
+}
+
+.hero-continue-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.hero-continue-video.is-playing {
+  opacity: 1;
+}
+
+.slide.is-hat-expanding .hero-photo-mount--portal {
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+
+body[data-mode='doc'] .hero-continue-video,
+body[data-mode='edit'] .hero-continue-video {
+  display: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   2. Full-Stage Seamless Expand -> Real In-Game Plunge (09p -> 10p) & Archive Return (16p -> 17p)
+      Zero fake cartoon SVG hat — pure real Unity footage & obsidian lighting!
+   -------------------------------------------------------------------------- */
+.hat-transition-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 950;
+  display: none;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hat-transition-overlay.is-active {
+  display: block;
+  pointer-events: auto;
+}
+
+.hat-cinema-backdrop {
+  position: absolute;
+  inset: 0;
+  background-color: #000000;
+  opacity: 0;
+  z-index: 1;
+  transition: opacity 420ms ease;
+}
+
+.hat-transition-overlay.is-cinema-enter .hat-cinema-backdrop {
+  opacity: 1;
+}
+
+.hat-cinema-frame {
+  position: absolute;
+  z-index: 2;
+  overflow: hidden;
+  background-color: #000000;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.56);
+  opacity: 0;
+  transform: scale(1);
+  transform-origin: 50% 56%;
+  transition:
+    left 500ms cubic-bezier(0.22, 1, 0.36, 1),
+    top 500ms cubic-bezier(0.22, 1, 0.36, 1),
+    width 500ms cubic-bezier(0.22, 1, 0.36, 1),
+    height 500ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-radius 420ms ease,
+    transform 440ms cubic-bezier(0.45, 0.05, 0.85, 0.25);
+}
+
+.hat-transition-overlay.is-cinema-enter .hat-cinema-frame {
+  opacity: 1;
+}
+
+.hat-cinema-frame.is-fullscreen {
+  left: 0 !important;
+  top: 0 !important;
+  width: 1280px !important;
+  height: 720px !important;
+  border-radius: 0 !important;
+  box-shadow: none;
+}
+
+.hat-cinema-frame.is-plunging {
+  transform-origin: 50% 56%;
+  transform: scale(2.15);
+}
+
+.hat-cinema-frame.is-fallback-plunge {
+  transform-origin: 67% 66%;
+  transform: scale(2.25);
+}
+
+.hat-cinema-poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  z-index: 1;
+}
+
+.hat-cinema-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  opacity: 0;
+  z-index: 2;
+  transition: opacity 90ms ease;
+}
+
+.hat-cinema-video.is-playing {
+  opacity: 1;
+}
+
+/* Top-Most Atomic Zero-Flash Blackout Lock Curtain (z-index: 10, strictly ABOVE video!) */
+.hat-plunge-blackout {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  background: #000000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 380ms cubic-bezier(0.22, 0.85, 0.35, 1);
+}
+
+/* Instant 100% opaque #000000 lock before video unmount & slide swap (Zero Flash!) */
+.hat-transition-overlay.is-blackout-locked .hat-plunge-blackout {
+  opacity: 1 !important;
+  transition: none !important;
+  animation: none !important;
+}
+
+.hat-transition-overlay.is-plunging .hat-plunge-blackout {
+  opacity: 1;
+  transition: opacity 420ms cubic-bezier(0.45, 0.05, 0.85, 0.25);
+}
+
+.hat-transition-overlay.is-revealing .hat-cinema-backdrop,
+.hat-transition-overlay.is-revealing .hat-cinema-frame {
+  opacity: 0 !important;
+  transition: none !important;
+}
+
+.hat-transition-overlay.is-revealing .hat-plunge-blackout {
+  opacity: 0;
+  transition: opacity 380ms cubic-bezier(0.22, 0.85, 0.35, 1);
+}
+
+.hat-transition-overlay.is-revealing.is-fast-reveal .hat-plunge-blackout {
+  transition: opacity 150ms ease-out;
+}
+
+.hat-exit-curtain {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 52%;
+  background: linear-gradient(180deg, #120d10 0%, #1e1217 100%);
+  border-color: #dfb468;
+  opacity: 0;
+  z-index: 4;
+}
+
+.hat-exit-curtain--top {
+  top: 0;
+  border-bottom: 2px solid #dfb468;
+}
+
+.hat-exit-curtain--bottom {
+  bottom: 0;
+  border-top: 2px solid #dfb468;
+}
+
+/* EXIT ANIMATION: Hat Curtain Parts -> Physical Manila Folder Lands on Sage Desk (750ms) */
+.hat-transition-overlay.is-exiting .hat-exit-curtain--top {
+  animation: hatExitCurtainTop 720ms cubic-bezier(0.28, 0.84, 0.34, 1) forwards;
+}
+
+.hat-transition-overlay.is-exiting .hat-exit-curtain--bottom {
+  animation: hatExitCurtainBottom 720ms cubic-bezier(0.28, 0.84, 0.34, 1) forwards;
+}
+
+@keyframes hatExitCurtainTop {
+  0% { opacity: 0; transform: translateY(-100%); }
+  34% { opacity: 1; transform: translateY(0%); }
+  50% { opacity: 1; transform: translateY(0%); }
+  100% { opacity: 0; transform: translateY(-108%); }
+}
+
+@keyframes hatExitCurtainBottom {
+  0% { opacity: 0; transform: translateY(100%); }
+  34% { opacity: 1; transform: translateY(0%); }
+  50% { opacity: 1; transform: translateY(0%); }
+  100% { opacity: 0; transform: translateY(108%); }
+}
+
+.slide.is-archive-restoring .cover-folder,
+.slide.is-archive-restoring .slide-inner {
+  animation: archiveFolderLand 480ms cubic-bezier(0.18, 0.9, 0.28, 1) forwards;
+}
+
+@keyframes archiveFolderLand {
+  0% {
+    opacity: 0.72;
+    transform: translateY(-24px) scale(1.035) rotate(-0.7deg);
+  }
+  72% {
+    opacity: 1;
+    transform: translateY(2px) scale(0.996) rotate(0.15deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(0deg);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   3. Slides 10p ~ 16p (.slide--hat-world) — Dark Circus Theater Stage Shell
+   -------------------------------------------------------------------------- */
+.slide.slide--hat-world {
+  --color-ink: #f6efe4;
+  --color-slate-600: #d9cdbd;
+  --color-slate-500: #b8a895;
+  --color-slate-400: #9b8b7a;
+  --color-surface: #251d22;
+  --color-surface-subtle: #2d2329;
+  --color-border: rgba(212, 168, 92, 0.34);
+  --color-border-subtle: rgba(212, 168, 92, 0.22);
+  --color-accent: #e05340;
+  --color-accent-dark: #f2927c;
+  --color-accent-soft: rgba(214, 73, 56, 0.2);
+  --color-accent-border: rgba(214, 73, 56, 0.48);
+  --color-sage-soft: rgba(111, 150, 128, 0.2);
+  --color-sage-dark: #b4d8c3;
+  --color-navy: #dfb468;
+  --shadow-soft: 0 6px 18px rgba(0, 0, 0, 0.34);
+
+  background-color: #110d10 !important;
+  background-image:
+    radial-gradient(ellipse 74% 48% at 50% 0%, rgba(176, 52, 39, 0.24) 0%, rgba(17, 13, 16, 0) 68%),
+    radial-gradient(ellipse 52% 44% at 15% 100%, rgba(212, 168, 92, 0.1) 0%, rgba(17, 13, 16, 0) 65%) !important;
+  color: #f6efe4;
+}
+
+/* Remove light paper-grain overlay on outer obsidian desk */
+.slide.slide--hat-world::before {
+  opacity: 0.04 !important;
+}
+
+/* Back Layer: Deep Wine Velvet Backing peeking 7px right & bottom */
+.slide.slide--hat-world::after {
+  background-color: #271318 !important;
+  border: 1px solid rgba(212, 168, 92, 0.26);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.56) !important;
+}
+
+/* Front Stage Panel: Dark Circus Theater Stage with Double Antique Brass Frame */
+.slide.slide--hat-world .slide-inner {
+  background: linear-gradient(168deg, #211a1e 0%, #191317 55%, #151014 100%) !important;
+  border: 1.5px solid rgba(212, 168, 92, 0.44) !important;
+  box-shadow:
+    inset 0 0 0 4px #171115,
+    inset 0 0 0 5px rgba(212, 168, 92, 0.18),
+    0 10px 28px rgba(0, 0, 0, 0.48) !important;
+}
+
+/* Subtle Top Stage Spotlight & Brass Marquee Dot Accent (Zero Distraction) */
+.slide.slide--hat-world .slide-inner::before {
+  background-image:
+    radial-gradient(ellipse 68% 36% at 50% 0%, rgba(223, 180, 104, 0.09) 0%, rgba(223, 180, 104, 0) 70%),
+    repeating-radial-gradient(circle at 12px 5px, rgba(244, 211, 139, 0.45) 0 1.4px, transparent 1.6px 24px) !important;
+  background-size: 100% 100%, 24px 10px !important;
+  background-position: top center, top left !important;
+  background-repeat: no-repeat, repeat-x !important;
+  mix-blend-mode: normal !important;
+  opacity: 0.9 !important;
+}
+
+/* Header & Footer inside Hat World */
+.slide.slide--hat-world .slide-header {
+  border-bottom-color: rgba(212, 168, 92, 0.22) !important;
+}
+
+.slide.slide--hat-world .slide-kicker {
+  color: #dfb468 !important;
+}
+
+.slide.slide--hat-world .slide-title {
+  color: #f6efe4 !important;
+}
+
+.slide.slide--hat-world .slide-footer {
+  border-top-color: rgba(212, 168, 92, 0.2) !important;
+  color: #a89988 !important;
+}
+
+.slide.slide--hat-world .slide-page-number {
+  color: #dfb468 !important;
+}
+
+/* Top-Left 5-Tab Bar -> Dark Theater Ticket / Cue Tabs (100% Clickable) */
+.slide.slide--hat-world .folder-tab,
+.slide.slide--hat-world .archive-folder-tab {
+  background-color: #241b20 !important;
+  color: #b4a390 !important;
+  border-color: rgba(212, 168, 92, 0.24) !important;
+  opacity: 0.94;
+}
+
+.slide.slide--hat-world .archive-folder-tab:not(.is-active):hover {
+  background-color: #35272f !important;
+  color: #f6efe4 !important;
+  border-color: rgba(212, 168, 92, 0.48) !important;
+}
+
+.slide.slide--hat-world .folder-tab.is-active,
+.slide.slide--hat-world .archive-folder-tab.is-active {
+  background-color: #20191d !important;
+  color: #f4d38b !important;
+  border: 1.5px solid rgba(212, 168, 92, 0.52) !important;
+  border-top: 2px solid #dfb468 !important;
+  border-bottom: none !important;
+}
+
+.slide.slide--hat-world .folder-tab.is-active .folder-tab__label {
+  color: #f4d38b !important;
+}
+
+.slide.slide--hat-world .folder-tab__dot {
+  background-color: #e64e3d !important;
+}
+
+/* Shared Cards, Badges, Lists inside Hat World (WCAG AA+ Contrast) */
+.slide.slide--hat-world .card {
+  background-color: #251d22;
+  border-color: rgba(212, 168, 92, 0.24);
+  color: #f6efe4;
+}
+
+.slide.slide--hat-world .card--subtle {
+  background-color: #2b2127;
+  border-color: rgba(212, 168, 92, 0.22);
+}
+
+.slide.slide--hat-world .card--accent {
+  background-color: #2c1c20;
+  border-color: rgba(214, 73, 56, 0.44);
+}
+
+.slide.slide--hat-world .card__title {
+  color: #f6efe4;
+}
+
+.slide.slide--hat-world .card__text,
+.slide.slide--hat-world .bullet-list li {
+  color: #e2d6c5;
+}
+
+.slide.slide--hat-world .card__text strong,
+.slide.slide--hat-world .bullet-list li strong {
+  color: #ffe3a8;
+}
+
+.slide.slide--hat-world .bullet-list li::before {
+  background-color: #dfb468;
+}
+
+.slide.slide--hat-world .badge--neutral {
+  background-color: rgba(255, 244, 224, 0.1);
+  border: 1px solid rgba(212, 168, 92, 0.3);
+  color: #e9dcc9;
+}
+
+.slide.slide--hat-world .badge--accent {
+  background-color: rgba(214, 73, 56, 0.26);
+  border: 1px solid rgba(235, 102, 84, 0.55);
+  color: #ffd8cf;
+}
+
+.slide.slide--hat-world .badge--highlight {
+  background-color: #c83e2e;
+  border: 1px solid #f09585;
+  color: #fffdf9;
+}
+
+.slide.slide--hat-world .badge--navy {
+  background-color: rgba(223, 180, 104, 0.18);
+  border: 1px solid rgba(223, 180, 104, 0.48);
+  color: #f7dfb0;
+}
+
+/* --------------------------------------------------------------------------
+   4. Per-Slide Dark Circus Precision Tuning (10p ~ 16p)
+   -------------------------------------------------------------------------- */
+
+/* 10p (08-gameplay.html) — Brass Cinema Screen Frames */
+.slide.slide--hat-world .gameplay-media-frame {
+  background-color: #0e0a0c;
+  border: 1.5px solid rgba(212, 168, 92, 0.45);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.46);
+}
+
+.slide.slide--hat-world .gameplay-media-label {
+  background-color: rgba(20, 14, 17, 0.88);
+  border: 1px solid rgba(223, 180, 104, 0.52);
+  color: #f4d38b;
+}
+
+.slide.slide--hat-world .sticker-badge--rust {
+  background-color: #d64938;
+  color: #fffdf9;
+  border-color: #f4a495;
+}
+
+/* 11p (09-show-structure.html) — 3-Layer Floating Corridor inside Dark Stage */
+.slide.slide--hat-world .show-exp-guides line {
+  stroke: #dfb468;
+  stroke-opacity: 0.65;
+}
+
+.slide.slide--hat-world .show-exp-guides circle {
+  fill: #1a1317;
+  stroke: #dfb468;
+}
+
+/* Keep L3 Audience Window as crisp luminous glass peering INTO the dark hat show */
+.slide.slide--hat-world .show-v4-card--l3 {
+  background-color: rgba(246, 239, 228, 0.94);
+  border-color: rgba(223, 180, 104, 0.72);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.46);
+}
+
+.slide.slide--hat-world .show-v4-card--l1 {
+  border-color: rgba(223, 180, 104, 0.48);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.56);
+}
+
+.slide.slide--hat-world .show-exp-relbar {
+  background-color: #261d22;
+  border-color: rgba(212, 168, 92, 0.34);
+}
+
+.slide.slide--hat-world .show-exp-relbar__side {
+  color: #efe5d6;
+}
+
+.slide.slide--hat-world .show-exp-relbar__hub {
+  background-color: #d64938;
+  color: #fffdf9;
+}
+
+.slide.slide--hat-world .show-exp-card {
+  background-color: #251d22;
+  border-color: rgba(212, 168, 92, 0.24);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32);
+}
+
+.slide.slide--hat-world .show-exp-card--l2 {
+  background-color: #2f1b20;
+  border-color: rgba(214, 73, 56, 0.48);
+}
+
+.slide.slide--hat-world .show-exp-card--l1::before {
+  background-color: #dfb468;
+}
+
+.slide.slide--hat-world .show-layer-badge--espresso {
+  background-color: #dfb468;
+  color: #1a1317;
+}
+
+.slide.slide--hat-world .show-layer-card__title {
+  color: #f6efe4;
+}
+
+.slide.slide--hat-world .show-layer-card__sub {
+  color: #c9b8a3;
+}
+
+.slide.slide--hat-world .show-layer-pill {
+  background-color: rgba(214, 73, 56, 0.28);
+  border: 1px solid rgba(235, 102, 84, 0.55);
+  color: #ffd8cf;
+}
+
+.slide.slide--hat-world .show-exp-card__desc {
+  color: #dfd3c3;
+}
+
+.slide.slide--hat-world .show-exp-card__desc strong {
+  color: #ffe3a8;
+}
+
+.slide.slide--hat-world .show-exp-diffbar {
+  background-color: #36191e;
+  border: 1px solid rgba(223, 180, 104, 0.36);
+}
+
+.slide.slide--hat-world .show-relation-bar__tag {
+  background-color: #d64938;
+  color: #fffdf9;
+}
+
+.slide.slide--hat-world .show-relation-bar__text {
+  color: #f4ebde;
+}
+
+.slide.slide--hat-world .show-relation-bar__text strong {
+  color: #ffd98e;
+}
+
+/* Suppress Manila-folder paper masking tape props inside Dark Circus Show (10p~16p) */
+.slide.slide--hat-world .has-corner-tape::before,
+.slide.slide--hat-world .visual-slot::before {
+  display: none !important;
+}
+
+/* 12p (10-story-twist.html) — Dark Theater Story Arc Frame */
+.slide.slide--hat-world .diagram-frame {
+  background-color: #1c1519;
+  border: 1px solid rgba(212, 168, 92, 0.34);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.42);
+}
+
+/* 13p (11-art-production.html) — Spotlighted Die-Cut Collage on Dark Velvet */
+.slide.slide--hat-world .art-hip-card--navy {
+  border-left-color: #dfb468;
+}
+
+.slide.slide--hat-world .art-hip-stage {
+  background: radial-gradient(ellipse 68% 62% at 52% 54%, rgba(223, 180, 104, 0.14) 0%, rgba(27, 21, 25, 0) 72%);
+  border-radius: 16px;
+}
+
+.slide.slide--hat-world .art-hip-tag__inner,
+.slide.slide--hat-world .art-hip-tag--boss .art-hip-tag__inner,
+.slide.slide--hat-world .art-hip-tag--mobs .art-hip-tag__inner {
+  background-color: #261d22;
+  border: 1.5px solid rgba(223, 180, 104, 0.58);
+  color: #f4d38b;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.46);
+}
+
+.slide.slide--hat-world .art-hip-swap__inner {
+  background-color: #d64938;
+  border: 1.5px solid #f7c39a;
+  color: #fffdf9;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.44);
+}
+
+/* 14p (12-character-gimmick.html) — KiKi Interactive Demo inside Dark Show */
+.slide.slide--hat-world .kiki-palette-panel {
+  background: radial-gradient(circle at 50% 45%, #372b30 0%, #241c21 72%, #1d161b 100%);
+  border-color: rgba(212, 168, 92, 0.36);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 240, 206, 0.12),
+    0 8px 22px rgba(0, 0, 0, 0.42);
+}
+
+.slide.slide--hat-world .kiki-palette-panel__head,
+.slide.slide--hat-world .kiki-palette-meter {
+  border-color: rgba(212, 168, 92, 0.22);
+}
+
+.slide.slide--hat-world .kiki-panel-eyebrow {
+  color: #dfb468;
+}
+
+.slide.slide--hat-world .kiki-panel-pill {
+  background-color: #d64938;
+  color: #fffdf9;
+}
+
+.slide.slide--hat-world .kiki-palette-dot {
+  border-color: rgba(223, 180, 104, 0.42);
+  background-color: rgba(20, 14, 17, 0.65);
+}
+
+.slide.slide--hat-world .kiki-palette-dot--1.is-filled,
+.slide.slide--hat-world .kiki-palette-dot--2.is-filled,
+.slide.slide--hat-world .kiki-palette-dot--3.is-filled,
+.slide.slide--hat-world .kiki-palette-dot--4.is-filled {
+  background-color: #e6291e;
+  border-color: #ff9c90;
+}
+
+.slide.slide--hat-world .kiki-palette-meter__label {
+  color: #f6efe4;
+}
+
+.slide.slide--hat-world .kiki-arena {
+  border-color: rgba(223, 180, 104, 0.54);
+  background: radial-gradient(circle at 50% 42%, #291f26 0%, #171116 66%, #110c10 100%);
+}
+
+.slide.slide--hat-world .kiki-skill-btn {
+  background: linear-gradient(180deg, #2d2329 0%, #20181d 100%);
+  border-color: rgba(212, 168, 92, 0.3);
+  color: #f6efe4;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.36);
+}
+
+.slide.slide--hat-world .kiki-skill-btn:hover {
+  border-color: #dfb468;
+  box-shadow: 0 6px 18px rgba(214, 73, 56, 0.28);
+}
+
+.slide.slide--hat-world .kiki-skill-btn__step {
+  color: #cfbda8;
+}
+
+.slide.slide--hat-world .kiki-skill-btn__hint {
+  background-color: rgba(255, 244, 224, 0.1);
+  color: #f4eadb;
+}
+
+.slide.slide--hat-world .kiki-skill-btn.is-recommended {
+  border-color: rgba(223, 180, 104, 0.72);
+  box-shadow: 0 0 0 2px rgba(223, 180, 104, 0.22), 0 6px 16px rgba(0, 0, 0, 0.4);
+}
+
+.slide.slide--hat-world .kiki-skill-btn--detonate.is-ready {
+  background: linear-gradient(180deg, #252c48 0%, #191d32 100%);
+  border-color: #7ea3ff;
+  box-shadow: 0 0 0 2px rgba(126, 163, 255, 0.28), 0 6px 16px rgba(0, 0, 0, 0.45);
+}
+
+.slide.slide--hat-world .kiki-skill-btn--detonate.is-ready .kiki-skill-btn__step {
+  color: #b7cbff;
+}
+
+.slide.slide--hat-world .kiki-skill-btn--detonate.is-ready .kiki-skill-btn__hint {
+  background-color: #2c5be6;
+  color: #fffdf9;
+}
+
+.slide.slide--hat-world .kiki-skill-btn--climax.is-ready {
+  background: linear-gradient(180deg, #421d20 0%, #2a1215 100%);
+  border-color: #f4866b;
+  box-shadow: 0 0 0 2px rgba(244, 134, 107, 0.32), 0 6px 18px rgba(214, 73, 56, 0.35);
+}
+
+.slide.slide--hat-world .kiki-skill-btn--climax.is-ready .kiki-skill-btn__step {
+  color: #ffd39e;
+}
+
+.slide.slide--hat-world .kiki-skill-btn--climax.is-ready .kiki-skill-btn__hint {
+  background-color: #d64938;
+  color: #fffdf9;
+}
+
+.slide.slide--hat-world .kiki-action-arrow {
+  color: #dfb468;
+}
+
+.slide.slide--hat-world .kiki-reset-btn {
+  background-color: #241b20;
+  border-color: rgba(212, 168, 92, 0.34);
+  color: #cbbba6;
+}
+
+.slide.slide--hat-world .kiki-reset-btn:hover {
+  background-color: #32262d;
+  border-color: #dfb468;
+  color: #f6efe4;
+}
+
+.slide.slide--hat-world .kiki-sticker-zone {
+  background: radial-gradient(ellipse 76% 68% at 50% 56%, rgba(223, 180, 104, 0.14) 0%, rgba(27, 21, 25, 0) 72%);
+  border-radius: 14px;
+}
+
+.slide.slide--hat-world .kiki-sticker-tag {
+  background-color: #231a1f;
+  border-color: rgba(223, 180, 104, 0.5);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+}
+
+.slide.slide--hat-world .kiki-sticker-tag__name {
+  color: #f6efe4;
+}
+
+.slide.slide--hat-world .kiki-rule-card {
+  background-color: #251d22;
+  border-color: rgba(212, 168, 92, 0.24);
+}
+
+.slide.slide--hat-world .kiki-rule-card--mid {
+  background-color: #2d1e22;
+  border-color: rgba(214, 73, 56, 0.44);
+}
+
+.slide.slide--hat-world .kiki-rule-card--burst {
+  background-color: #3b1b20;
+  border: 1px solid rgba(223, 180, 104, 0.44);
+}
+
+.slide.slide--hat-world .kiki-rule-card__num {
+  background-color: #31262d;
+  border-color: rgba(212, 168, 92, 0.34);
+  color: #f4d38b;
+}
+
+.slide.slide--hat-world .kiki-rule-card__num--rust {
+  background-color: rgba(214, 73, 56, 0.26);
+  border-color: rgba(235, 102, 84, 0.55);
+  color: #ffd8cf;
+}
+
+.slide.slide--hat-world .kiki-rule-card__num--burst {
+  background-color: #d64938;
+  color: #fffdf9;
+}
+
+.slide.slide--hat-world .kiki-rule-card__title {
+  color: #f6efe4;
+}
+
+.slide.slide--hat-world .kiki-rule-card__desc {
+  color: #dfd3c3;
+}
+
+.slide.slide--hat-world .kiki-rule-card__desc em {
+  color: #b8a895;
+}
+
+body[data-mode='doc'] .slide.slide--hat-world .kiki-skill-btn {
+  border-color: rgba(212, 168, 92, 0.34) !important;
+}
+
+/* 15p (12b-character-roster.html) — Spotlighted Imperfect Circus Troupe */
+.slide.slide--hat-world .roster-concept-bar {
+  background-color: #36191e;
+  border: 1px solid rgba(223, 180, 104, 0.38);
+}
+
+.slide.slide--hat-world .roster-concept-bar__tag {
+  background-color: #d64938;
+  color: #fffdf9;
+}
+
+.slide.slide--hat-world .roster-concept-bar__text {
+  color: #efe4d5;
+}
+
+.slide.slide--hat-world .roster-concept-bar__text strong {
+  color: #ffe2a4;
+}
+
+.slide.slide--hat-world .roster-card,
+.slide.slide--hat-world .roster-card--has-art {
+  background-color: #251d22;
+  border-color: rgba(212, 168, 92, 0.28);
+}
+
+.slide.slide--hat-world .roster-art-well,
+.slide.slide--hat-world .roster-art-well--emblem {
+  background: radial-gradient(circle at 50% 45%, #372a30 0%, #1e161b 100%);
+  border-color: rgba(212, 168, 92, 0.28);
+}
+
+.slide.slide--hat-world .roster-art-well__caption {
+  color: #c8b6a0;
+}
+
+.slide.slide--hat-world .roster-num {
+  background-color: #32262d;
+  border-color: rgba(212, 168, 92, 0.34);
+  color: #f4d38b;
+}
+
+.slide.slide--hat-world .roster-num--rust {
+  background-color: rgba(214, 73, 56, 0.28);
+  border-color: rgba(235, 102, 84, 0.55);
+  color: #ffd8cf;
+}
+
+.slide.slide--hat-world .roster-name {
+  color: #f6efe4;
+}
+
+.slide.slide--hat-world .roster-name__en {
+  color: #a99988;
+}
+
+.slide.slide--hat-world .roster-flaw-pill {
+  background-color: rgba(223, 180, 104, 0.14);
+  border-color: rgba(223, 180, 104, 0.34);
+  color: #f6efe4;
+}
+
+.slide.slide--hat-world .roster-flaw-pill--warm {
+  background-color: rgba(214, 73, 56, 0.18);
+  border-color: rgba(235, 102, 84, 0.42);
+}
+
+.slide.slide--hat-world .roster-flaw-pill__label {
+  color: #dfb468;
+  border-right-color: rgba(223, 180, 104, 0.3);
+}
+
+.slide.slide--hat-world .roster-flaw-pill--warm .roster-flaw-pill__label {
+  color: #ffb9aa;
+}
+
+.slide.slide--hat-world .roster-flaw-pill strong {
+  color: #fff6e8;
+}
+
+.slide.slide--hat-world .roster-desc {
+  color: #dfd3c3;
+}
+
+.slide.slide--hat-world .roster-desc strong {
+  color: #ffe3a8;
+}
+
+.slide.slide--hat-world .roster-hero-card {
+  background-color: #251d22;
+  border-color: rgba(212, 168, 92, 0.3);
+}
+
+.slide.slide--hat-world .roster-hero-art {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.slide.slide--hat-world .roster-hero-name,
+.slide.slide--hat-world .roster-lineup-name {
+  color: #f6efe4;
+}
+
+.slide.slide--hat-world .roster-hero-desc,
+.slide.slide--hat-world .roster-lineup-desc {
+  color: #dfd3c3;
+}
+
+.slide.slide--hat-world .roster-hero-desc strong {
+  color: #ffe3a8;
+}
+
+.slide.slide--hat-world .roster-gimmick-box {
+  background-color: #1b1418;
+  border-color: rgba(212, 168, 92, 0.24);
+  border-left-color: #dfb468;
+}
+
+.slide.slide--hat-world .roster-gimmick-box--warm {
+  background-color: #211519;
+  border-color: rgba(235, 102, 84, 0.28);
+  border-left-color: #e05340;
+}
+
+.slide.slide--hat-world .roster-gimmick-box__dot {
+  background-color: #dfb468;
+}
+
+.slide.slide--hat-world .roster-gimmick-box--warm .roster-gimmick-box__dot {
+  background-color: #e05340;
+}
+
+.slide.slide--hat-world .roster-gimmick-box__title {
+  color: #f4d38b;
+}
+
+.slide.slide--hat-world .roster-gimmick-box--warm .roster-gimmick-box__title {
+  color: #ffc2b3;
+}
+
+.slide.slide--hat-world .roster-gimmick-box__en {
+  color: #8f7e6e;
+}
+
+.slide.slide--hat-world .roster-gimmick-list li {
+  color: #dfd3c3;
+}
+
+.slide.slide--hat-world .roster-gimmick-list li::before {
+  background-color: #dfb468;
+}
+
+.slide.slide--hat-world .roster-gimmick-box--warm .roster-gimmick-list li::before {
+  background-color: #e05340;
+}
+
+.slide.slide--hat-world .roster-gimmick-key {
+  background-color: rgba(223, 180, 104, 0.16);
+  border: 1px solid rgba(223, 180, 104, 0.34);
+  color: #f7dfb0;
+}
+
+.slide.slide--hat-world .roster-gimmick-box--warm .roster-gimmick-key {
+  background-color: rgba(214, 73, 56, 0.24);
+  border: 1px solid rgba(235, 102, 84, 0.48);
+  color: #ffd8cf;
+}
+
+.slide.slide--hat-world .roster-gimmick-list strong {
+  color: #fff6e8;
+}
+
+.slide.slide--hat-world .roster-lineup-panel {
+  background-color: #21191e;
+  border-color: rgba(212, 168, 92, 0.28);
+}
+
+.slide.slide--hat-world .roster-lineup-eyebrow {
+  color: #dfb468;
+}
+
+.slide.slide--hat-world .roster-lineup-item {
+  background-color: #2a2026;
+  border-color: rgba(212, 168, 92, 0.22);
+}
+
+.slide.slide--hat-world .roster-lineup-chip {
+  background-color: rgba(223, 180, 104, 0.16);
+  border: 1px solid rgba(223, 180, 104, 0.34);
+  color: #f4d38b;
+}
+
+/* 16p (13-demo-alpha.html) — Hat Show Finale Alpha Build Status */
+.slide.slide--hat-world .demo-hero-panel {
+  background: linear-gradient(135deg, #37191e 0%, #23161b 65%, #1b1317 100%);
+  border: 1.5px solid rgba(223, 180, 104, 0.42);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.42);
+}
+
+.slide.slide--hat-world .demo-hero-stat__num {
+  color: #f6d58f;
+}
+
+.slide.slide--hat-world .demo-hero-stat__period {
+  background-color: rgba(223, 180, 104, 0.14);
+  border: 1px solid rgba(223, 180, 104, 0.34);
+  color: #f4d38b;
+}
+
+.slide.slide--hat-world .demo-hero-panel__quote {
+  color: #efe5d8;
+}
+
+.slide.slide--hat-world .demo-hero-panel__quote strong {
+  color: #ffd98e;
+}
+
+.slide.slide--hat-world .demo-hero-mini-progress {
+  background-color: rgba(17, 12, 15, 0.55);
+  border: 1px solid rgba(223, 180, 104, 0.3);
+}
+
+.slide.slide--hat-world .demo-hero-mini-progress__label,
+.slide.slide--hat-world .demo-hero-mini-progress__sub {
+  color: #d4c5b2;
+}
+
+.slide.slide--hat-world .demo-hero-mini-progress__pct {
+  color: #f6d58f;
+}
+
+.slide.slide--hat-world .progress-track {
+  background-color: rgba(255, 245, 224, 0.14);
+}
+
+.slide.slide--hat-world .progress-fill {
+  background: linear-gradient(90deg, #d64938 0%, #dfb468 100%);
+}
+
+.slide.slide--hat-world .visual-slot {
+  background-color: #241b20;
+  border-color: rgba(212, 168, 92, 0.4);
+}
+
+.slide.slide--hat-world .visual-slot__badge {
+  background-color: rgba(223, 180, 104, 0.18);
+  color: #f4d38b;
+  border: 1px solid rgba(223, 180, 104, 0.36);
+}
+
+.slide.slide--hat-world .visual-slot__title {
+  color: #f6efe4;
+}
+
+.slide.slide--hat-world .visual-slot__desc {
+  color: #d4c6b4;
+}
+
+.slide.slide--hat-world .visual-slot > div:last-child {
+  background-color: #1b1418 !important;
+  border-color: rgba(223, 180, 104, 0.45) !important;
+  color: #dfb468 !important;
+}
+
+/* --------------------------------------------------------------------------
+   5. Edit Mode & Print / PDF Safety for Hat World
+   -------------------------------------------------------------------------- */
+body[data-mode='edit'] .slide.slide--hat-world [contenteditable='true'],
+body[data-mode='edit'] .slide.slide--hat-world [contenteditable='true'] * {
+  caret-color: #f6efe4 !important;
+}
+
+body[data-mode='edit'] .slide.slide--hat-world [contenteditable='true'] {
+  outline-color: rgba(223, 180, 104, 0.38);
+}
+
+body[data-mode='edit'] .slide.slide--hat-world [contenteditable='true']:hover {
+  outline-color: rgba(223, 180, 104, 0.72);
+  background-color: rgba(223, 180, 104, 0.14);
+}
+
+body[data-mode='edit'] .slide.slide--hat-world [contenteditable='true']:focus {
+  outline: 2px solid #dfb468 !important;
+  background-color: rgba(56, 42, 48, 0.92);
+}
+
+@media print {
+  .hat-transition-overlay,
+  .hero-continue-trigger,
+  .hero-continue-video {
+    display: none !important;
+    visibility: hidden !important;
+  }
+
+  .slide.slide--hat-world,
+  .slide.slide--hat-world * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
