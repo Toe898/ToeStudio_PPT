@@ -4,6 +4,54 @@ function getBasename(filePath) {
   return i >= 0 ? s.slice(i + 1) : s;
 }
 
+// The 09p play screen dissolves into the menu (the clip's first frame) before anything moves.
+// Pairs with .is-cinema-enter .hat-cinema-frame in hat-world.css.
+const CROSSFADE_MS = 260;
+// Expand time pairs with .hat-cinema-frame.is-fullscreen in hat-world.css.
+const EXPAND_MS = 560;
+// The clip holds the static menu for its first 0.3s, then the ticket flies out.
+// Starting it here lets the frame settle at full size just as the ticket moves.
+const PLAY_DELAY_MS = 260;
+
+// 09p play screen: one file name in data-play-src, image or video.
+function mountPlayMedia(screen) {
+  const src = screen?.dataset.playSrc;
+  if (!src) return;
+  if (!/\.(mp4|webm)$/i.test(src)) {
+    const img = document.createElement('img');
+    img.className = 'ov-play__media';
+    img.alt = '실제 플레이 화면';
+    img.src = src;
+    screen.prepend(img);
+    return;
+  }
+  const video = document.createElement('video');
+  video.className = 'ov-play__media';
+  Object.assign(video, { muted: true, loop: true, autoplay: true, playsInline: true, src });
+  // Videos print blank, so PDF shows a frame about 1s in. It must be an <img>:
+  // a <canvas> here makes the PDF drop the paper backgrounds around it.
+  const still = document.createElement('img');
+  still.className = 'ov-play__media ov-play__media--print';
+  still.alt = '실제 플레이 화면';
+  const captureStill = () => {
+    if (video.currentTime < Math.min(1, video.duration / 2)) return;
+    video.removeEventListener('timeupdate', captureStill);
+    const canvas = document.createElement('canvas');
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+    canvas.getContext('2d').drawImage(video, 0, 0);
+    try {
+      still.src = canvas.toDataURL('image/png');
+    } catch {
+      // file:// pages may not export video pixels; the canvas itself still prints
+      canvas.className = still.className;
+      still.replaceWith(canvas);
+    }
+  };
+  video.addEventListener('timeupdate', captureStill);
+  screen.prepend(video, still);
+}
+
 export function initHatTransition({ state, navigator, slides, stage }) {
   const stageEl = stage || document.body;
 
@@ -15,7 +63,7 @@ export function initHatTransition({ state, navigator, slides, stage }) {
   overlay.innerHTML = `
     <div class="hat-cinema-backdrop"></div>
     <div class="hat-cinema-frame" data-hat-role="cinema-frame">
-      <img class="hat-cinema-poster" src="./assets/project-beat-main-menu.png" alt="" />
+      <img class="hat-cinema-poster" src="./assets/project-beat-continue-first-frame.png" alt="" />
     </div>
     <div class="hat-plunge-blackout"></div>
     <div class="hat-exit-curtain hat-exit-curtain--top"></div>
@@ -24,7 +72,6 @@ export function initHatTransition({ state, navigator, slides, stage }) {
   stageEl.appendChild(overlay);
 
   const cinemaFrame = overlay.querySelector('[data-hat-role="cinema-frame"]');
-  const cinemaPoster = overlay.querySelector('.hat-cinema-poster');
 
   let activeTransition = null;
   const timers = new Set();
@@ -74,11 +121,8 @@ export function initHatTransition({ state, navigator, slides, stage }) {
   }
 
   function resetCinemaFrameStyle() {
-    cinemaFrame.classList.remove('is-fullscreen', 'is-plunging', 'is-fallback-plunge');
-    cinemaFrame.style.left = '';
-    cinemaFrame.style.top = '';
-    cinemaFrame.style.width = '';
-    cinemaFrame.style.height = '';
+    cinemaFrame.classList.remove('is-fullscreen', 'is-fallback-plunge');
+    cinemaFrame.style.transform = '';
     cinemaFrame.style.borderRadius = '';
   }
 
@@ -206,11 +250,6 @@ export function initHatTransition({ state, navigator, slides, stage }) {
   function startHatEnterTransition({ fromSlide, toSlide, commit }) {
     const viewportEl = fromSlide?.querySelector('[data-hat-portal-viewport]');
     const video = fromSlide?.querySelector('[data-continue-video]');
-    const posterImg = fromSlide?.querySelector('.hero-photo-mount__img');
-
-    if (posterImg && posterImg.getAttribute('src')) {
-      cinemaPoster.src = posterImg.getAttribute('src');
-    }
 
     const startRect = computeLocalViewportRect(viewportEl);
     let fallbackStarted = false;
@@ -245,13 +284,12 @@ export function initHatTransition({ state, navigator, slides, stage }) {
       },
     };
 
-    // Step 1: Position cinema frame pixel-for-pixel over 09p's "static screenshot" (keeping poster underneath to prevent frame-0 flicker)
+    // Step 1: Position the cinema frame (menu still) pixel-for-pixel over the 09p play screen and dissolve it in
     resetCinemaFrameStyle();
-    cinemaFrame.style.left = `${startRect.left}px`;
-    cinemaFrame.style.top = `${startRect.top}px`;
-    cinemaFrame.style.width = `${startRect.width}px`;
-    cinemaFrame.style.height = `${startRect.height}px`;
-    cinemaFrame.style.borderRadius = '4px';
+    const startScale = startRect.width / 1280;
+    cinemaFrame.style.transform =
+      `translate(${startRect.left}px, ${startRect.top}px) scale(${startScale}, ${startRect.height / 720})`;
+    cinemaFrame.style.borderRadius = `${4 / startScale}px`;
 
     if (video) {
       video.classList.add('hat-cinema-video');
@@ -259,19 +297,25 @@ export function initHatTransition({ state, navigator, slides, stage }) {
     }
 
     overlay.dataset.phase = 'expand';
-    overlay.classList.add('is-active', 'is-cinema-enter');
+    overlay.classList.add('is-active');
+    // Commit the transparent backdrop first; otherwise display:none -> block skips its fade
+    void overlay.offsetWidth;
+    overlay.classList.add('is-cinema-enter');
 
-    // Flush layout at exact startRect, then smoothly expand to full 1280x720 over 0.50s
-    void cinemaFrame.offsetWidth;
-    cinemaFrame.classList.add('is-fullscreen');
+    // Step 2: once the menu fully covers the play screen, expand to full 1280x720 over EXPAND_MS
+    schedule(() => cinemaFrame.classList.add('is-fullscreen'), CROSSFADE_MS);
 
     if (!video || (!video.getAttribute('src') && !video.dataset.src)) {
-      schedule(() => triggerFallbackPlunge(), 500);
+      schedule(() => triggerFallbackPlunge(), CROSSFADE_MS + EXPAND_MS);
       return;
     }
 
     let playStarted = false;
     let rafWatchId = null;
+    let frameCallbackId = null;
+
+    // Show the video only once it has really drawn a frame; until then the identical still stays up
+    const revealVideo = () => video.classList.add('is-playing');
 
     const watchVideoTail = () => {
       if (!activeTransition || activeTransition.swapping) return;
@@ -285,6 +329,7 @@ export function initHatTransition({ state, navigator, slides, stage }) {
     };
 
     const onTimeUpdate = () => {
+      if (video.currentTime > 0.1) revealVideo();
       const dur = video.duration;
       if (video.ended || (dur && Number.isFinite(dur) && dur > 0.6 && video.currentTime >= Math.min(4.43, dur - 0.14))) {
         runAtomicZeroFlashSwap({ fast: false });
@@ -296,12 +341,11 @@ export function initHatTransition({ state, navigator, slides, stage }) {
     };
 
     const onError = () => {
-      schedule(() => triggerFallbackPlunge(), 420);
+      schedule(() => triggerFallbackPlunge(), CROSSFADE_MS + EXPAND_MS);
     };
 
     const onPlaying = () => {
       playStarted = true;
-      video.classList.add('is-playing');
       if (!rafWatchId) {
         rafWatchId = window.requestAnimationFrame(watchVideoTail);
       }
@@ -317,6 +361,10 @@ export function initHatTransition({ state, navigator, slides, stage }) {
         window.cancelAnimationFrame(rafWatchId);
         rafWatchId = null;
       }
+      if (frameCallbackId !== null) {
+        video.cancelVideoFrameCallback(frameCallbackId);
+        frameCallbackId = null;
+      }
       video.removeEventListener('timeupdate', onTimeUpdate);
       video.removeEventListener('ended', onEnded);
       video.removeEventListener('error', onError);
@@ -329,18 +377,26 @@ export function initHatTransition({ state, navigator, slides, stage }) {
       // ignore if metadata loading
     }
 
-    const playPromise = video.play();
-    if (playPromise && typeof playPromise.catch === 'function') {
-      playPromise.catch(() => {
-        schedule(() => triggerFallbackPlunge(), 500);
-      });
-    }
+    schedule(() => {
+      if (typeof video.requestVideoFrameCallback === 'function') {
+        frameCallbackId = video.requestVideoFrameCallback(() => {
+          frameCallbackId = null;
+          revealVideo();
+        });
+      }
+      const playPromise = video.play();
+      if (playPromise && typeof playPromise.catch === 'function') {
+        playPromise.catch(() => {
+          schedule(() => triggerFallbackPlunge(), EXPAND_MS - PLAY_DELAY_MS);
+        });
+      }
+    }, CROSSFADE_MS + PLAY_DELAY_MS);
 
     schedule(() => {
       if (!playStarted && activeTransition && !activeTransition.swapping) {
         triggerFallbackPlunge();
       }
-    }, 650);
+    }, CROSSFADE_MS + PLAY_DELAY_MS + 650);
   }
 
   function startHatExitTransition({ toSlide, commit }) {
@@ -405,6 +461,7 @@ export function initHatTransition({ state, navigator, slides, stage }) {
   });
 
   const overviewSlide = slides.find((s) => getBasename(s.dataset.slideFile) === '07-project-overview.html');
+  mountPlayMedia(overviewSlide?.querySelector('[data-play-src]'));
   const overviewVideo = overviewSlide?.querySelector('[data-continue-video]');
   if (overviewVideo) {
     overviewVideo.addEventListener('error', () => {

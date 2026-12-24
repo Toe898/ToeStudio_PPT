@@ -1,0 +1,465 @@
+/* ==========================================================================
+   Chapter Divider Dossier (section-01~04 전용)
+   레이어: 뒤 띠 서류 > 크라프트 폴더 > 봉투 > 트레이싱지 > 태그·스티커·스탬프
+   좌표계: .dz = 슬라이드 1280x720 절대 좌표. 챕터별 배치는 파일 하단 .dz-ch1~4
+   ========================================================================== */
+.slide--dossier {
+  --dz-ink: #2b2118;
+  --dz-rust: #ba4526;
+  --dz-ivory: #f6f2ea;
+  --dz-kraft: #d7ae78;
+  --dz-lift: 0 1px 1px rgba(20, 16, 11, 0.24), 0 5px 11px rgba(20, 16, 11, 0.2);
+}
+
+/* 폴더와 이어지는 활성 탭 (탭 구성·위치는 본문과 동일) */
+.slide--dossier .folder-tabs--divider .archive-folder-tab.is-active {
+  background: #dcb684;
+  border-color: rgba(122, 83, 40, 0.28);
+}
+
+.dz {
+  position: absolute;
+  left: -20px;
+  top: -28px;
+  width: 1280px;
+  height: 720px;
+  z-index: 1;
+  color: var(--dz-ink);
+}
+
+.dz p,
+.dz ul,
+.dz ol,
+.dz h1,
+.dz figure {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dz-layer,
+.dz-grain,
+.dz-folder,
+.dz-cord {
+  position: absolute;
+  inset: 0;
+  width: 1280px;
+  height: 720px;
+}
+
+.dz-cord,
+.dz-grain {
+  pointer-events: none;
+}
+
+.dz-grain {
+  background: url('../../assets/paper-grain.png') 0 0 / 256px 256px;
+  opacity: 0.42;
+}
+
+/* --- 1. Back document + folder ------------------------------------------ */
+.dz-back {
+  position: absolute;
+  background: #a9b0a2;
+  box-shadow: var(--dz-lift);
+}
+
+.dz-back__band {
+  height: 27px;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  background: var(--dz-rust);
+  color: var(--dz-ink);
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.dz-steps {
+  display: inline-flex;
+  gap: 11px;
+  margin-right: auto;
+}
+
+.dz-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10.5px;
+}
+
+.dz-step i {
+  width: 7px;
+  height: 7px;
+  border: 1.2px solid var(--dz-ink);
+  border-radius: 50%;
+}
+
+.dz-step.is-done i {
+  background: var(--dz-ink);
+}
+
+.dz-step.is-current {
+  color: #fff6e9;
+}
+
+.dz-step.is-current i {
+  background: #fff6e9;
+  border-color: #fff6e9;
+}
+
+.dz-folder__paper {
+  opacity: 0.24;
+}
+
+.dz-folder-id {
+  position: absolute;
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1.32;
+}
+
+.dz-folder-id strong {
+  display: block;
+  margin-bottom: 9px;
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+}
+
+/* --- 2. Glassine envelope ---------------------------------- */
+.dz-envelope {
+  position: absolute;
+  width: 200px;
+  height: 268px;
+  padding: var(--env-y, 18px) 0 0 var(--env-x, 18px);
+  background: rgba(221, 160, 76, 0.87);
+  box-shadow: var(--dz-lift);
+  font-size: 9.5px;
+  font-weight: 800;
+}
+
+/* 봉투 접힘선 (PDF 뷰어 호환을 위해 반투명 그라데이션 대신 단색 선) */
+.dz-envelope::after {
+  content: '';
+  position: absolute;
+  left: 63%;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: rgba(122, 83, 40, 0.3);
+}
+
+.dz-envelope__act {
+  line-height: 1.8;
+}
+
+.dz-envelope li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  line-height: 1.55;
+  white-space: nowrap;
+}
+
+.dz-envelope li::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border: 1px solid var(--dz-ink);
+  border-radius: 50%;
+}
+
+/* --- 3. Tracing paper + title -------------------------------------------- */
+.dz-sheet {
+  position: absolute;
+  width: 690px;
+  height: 566px;
+  background: rgba(238, 232, 219, 0.86);
+  border: 1px solid rgba(255, 253, 246, 0.55);
+  box-shadow: var(--dz-lift);
+}
+
+/* 표제: 번호 > 제목 > 부제 > 쪽 범위를 한 왼쪽 선에 맞춰 세로 가운데에 둔다 */
+.dz-head {
+  position: absolute;
+  inset: 0 0 0 76px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.dz-head__top {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.dz-num {
+  font-size: 52px;
+  font-weight: 800;
+  line-height: 0.8;
+  letter-spacing: -0.04em;
+}
+
+.dz-oval {
+  padding: 4px 14px 5px;
+  border: 1.8px solid var(--dz-ink);
+  border-radius: 50%;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  white-space: nowrap;
+  transform: rotate(-3deg);
+}
+
+.dz .dz-title {
+  margin: 28px 0 0 -4px;
+  font-size: 84px;
+  font-weight: 800;
+  line-height: 1.14;
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+}
+
+.dz-title span {
+  display: block;
+}
+
+.dz .dz-sub {
+  margin-top: 26px;
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+}
+
+.dz .dz-range {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-top: 28px;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.dz-range span {
+  font-size: 11px;
+  letter-spacing: 0.02em;
+}
+
+.dz-aster {
+  position: absolute;
+  width: 38px;
+  height: 38px;
+}
+
+.dz-tape {
+  position: absolute;
+  width: 168px;
+  height: 40px;
+  background: rgba(188, 72, 41, 0.83);
+  clip-path: polygon(0 0, 100% 0, 99.2% 12%, 100% 25%, 99.2% 37%, 100% 50%, 99.2% 62%, 100% 75%, 99.2% 87%, 100% 100%, 0 100%, 0.8% 87%, 0 75%, 0.8% 62%, 0 50%, 0.8% 37%, 0 25%, 0.8% 12%);
+}
+
+.dz-clip {
+  position: absolute;
+  width: 34px;
+  height: 107px;
+}
+
+/* --- 4. Tag, stickers, stamps -------------------------------------------- */
+.dz-tag {
+  position: absolute;
+  width: 232px;
+  height: 292px;
+  padding: 44px 18px 0 50px;
+  background: linear-gradient(165deg, #f0e9dc, #e6dccb);
+  border-radius: 3px;
+  box-shadow: var(--dz-lift);
+}
+
+.dz-tag::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 12px;
+  width: 17px;
+  height: 17px;
+  margin-left: -8.5px;
+  border-radius: 50%;
+  background: #b98f5b;
+  box-shadow: inset 1px 2px 2px rgba(28, 20, 14, 0.5);
+}
+
+.dz-tag__side {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 34px;
+  padding-top: 20px;
+  border-right: 1px solid rgba(43, 33, 24, 0.4);
+  writing-mode: vertical-rl;
+  line-height: 34px;
+  font-size: 9.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.dz-tag__head {
+  font-size: 23px;
+  font-weight: 900;
+  line-height: 0.98;
+  letter-spacing: -0.05em;
+}
+
+.dz-tag__star {
+  position: absolute;
+  right: 16px;
+  top: 46px;
+  width: 42px;
+  height: 42px;
+}
+
+.dz-tag ol {
+  margin-top: 18px;
+}
+
+.dz-tag li {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 7px 0;
+  border-top: 1px solid rgba(43, 33, 24, 0.28);
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.dz-tag li span {
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0;
+  color: var(--dz-rust);
+}
+
+.dz-stamp {
+  position: absolute;
+  width: 148px;
+  height: 148px;
+}
+
+.dz-stamp text {
+  fill: var(--dz-ink);
+  font-weight: 800;
+}
+
+.dz-stamp__ring {
+  font-size: 13.5px;
+}
+
+.dz-stamp__no,
+.dz-stamp__word {
+  text-anchor: middle;
+  font-size: 11px;
+}
+
+.dz-stamp .dz-stamp__no {
+  font-size: 19px;
+  font-weight: 900;
+}
+
+.dz-sticker {
+  position: absolute;
+}
+
+.dz .dz-colophon {
+  position: absolute;
+  right: 34px;
+  bottom: 14px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--dz-ivory);
+  white-space: nowrap;
+}
+
+.dz-colophon .slide-page-number {
+  font: inherit;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ==========================================================================
+   Per-chapter composition
+   ========================================================================== */
+/* CH1: 가운데 제목지 / 오른쪽 태그 / 하단 로고 스티커 */
+.dz-ch1 .dz-folder-id { left: 40px; top: 52px; }
+.dz-ch1 .dz-back__band { padding-right: 66px; }
+.dz-ch1 .dz-envelope { --env-x: 57px; --env-y: 104px; left: 900px; top: 346px; transform: rotate(5deg); }
+.dz-ch1 .dz-sheet { left: 176px; top: 50px; width: 768px; }
+.dz-ch1 .dz-tape { left: 860px; top: 72px; transform: rotate(13deg); }
+.dz-ch1 .dz-clip { left: 780px; top: 24px; transform: rotate(-3deg); }
+.dz-ch1 .dz-aster { right: 72px; top: 124px; transform: rotate(8deg); }
+.dz-ch1 .dz-tag { left: 996px; top: 166px; transform: rotate(4deg); }
+.dz-ch1 .dz-sticker { left: 674px; top: 430px; width: 232px; transform: rotate(-3deg); }
+.dz-ch1 .dz-stamp--a { left: 976px; top: 518px; transform: rotate(-12deg); }
+.dz-ch1 .dz-stamp--b { left: 1096px; top: 530px; transform: rotate(160deg); }
+
+/* CH2: 왼쪽 태그+스탬프 / 오른쪽 가장자리의 키키 */
+.dz-ch2 .dz-folder-id { left: 1108px; top: 78px; }
+.dz-ch2 .dz-envelope { --env-x: 22px; --env-y: 112px; left: 176px; top: 356px; transform: rotate(-6deg); }
+.dz-ch2 .dz-sheet { left: 292px; top: 50px; width: 796px; transform: rotate(-0.6deg); }
+.dz-ch2 .dz-tape { left: 262px; top: 62px; transform: rotate(-11deg); }
+.dz-ch2 .dz-clip { left: 868px; top: 20px; transform: rotate(4deg); }
+.dz-ch2 .dz-aster { right: 72px; top: 120px; transform: rotate(-9deg); }
+.dz-ch2 .dz-tag { left: 42px; top: 126px; height: 318px; transform: rotate(-4deg); }
+.dz-ch2 .dz-sticker { left: 900px; top: 262px; height: 408px; transform: rotate(5deg); }
+.dz-ch2 .dz-stamp--a { left: 36px; top: 536px; transform: rotate(10deg); }
+.dz-ch2 .dz-stamp--b { left: 154px; top: 556px; transform: rotate(-150deg); }
+
+/* CH3: 왼쪽 넓은 제목지 / 긴 끈의 태그 */
+.dz-ch3 .dz-folder-id { left: 1010px; top: 80px; }
+.dz-ch3 .dz-back__band { padding-right: 90px; }
+.dz-ch3 .dz-envelope { --env-x: 34px; --env-y: 26px; left: 866px; top: 210px; transform: rotate(-7deg); }
+.dz-ch3 .dz-sheet { left: 82px; top: 54px; width: 796px; transform: rotate(0.5deg); }
+.dz-ch3 .dz-tape { left: 48px; top: 62px; transform: rotate(-17deg); }
+.dz-ch3 .dz-clip { left: 660px; top: 30px; transform: rotate(-5deg); }
+.dz-ch3 .dz-aster { right: 72px; top: 120px; transform: rotate(14deg); }
+.dz-ch3 .dz-tag { left: 1016px; top: 274px; height: 250px; transform: rotate(-3.5deg); }
+.dz-ch3 .dz-sticker { left: 650px; top: 366px; height: 316px; transform: rotate(-5deg); }
+.dz-ch3 .dz-stamp--a { left: 1090px; top: 520px; transform: rotate(-9deg); }
+.dz-ch3 .dz-stamp--b { left: 972px; top: 500px; transform: rotate(170deg); }
+
+/* CH4: 왼쪽 태그 / 오른쪽으로 삐져나온 제목지 / 대포 */
+.dz-ch4 .dz-folder-id { left: 186px; top: 52px; }
+.dz-ch4 .dz-envelope { --env-x: 34px; --env-y: 112px; left: 128px; top: 330px; transform: rotate(8deg); }
+.dz-ch4 .dz-sheet { left: 336px; top: 52px; width: 826px; transform: rotate(-0.5deg); }
+.dz-ch4 .dz-tape { left: 1040px; top: 72px; transform: rotate(14deg); }
+.dz-ch4 .dz-clip { left: 960px; top: 26px; transform: rotate(3deg); }
+.dz-ch4 .dz-aster { right: 118px; top: 124px; transform: rotate(-6deg); }
+.dz-ch4 .dz-tag { left: 38px; top: 140px; transform: rotate(3.5deg); }
+.dz-ch4 .dz-sticker { left: 830px; top: 392px; height: 296px; transform: rotate(4deg); }
+.dz-ch4 .dz-stamp--a { left: 34px; top: 520px; transform: rotate(8deg); }
+.dz-ch4 .dz-stamp--b { left: 150px; top: 544px; transform: rotate(-165deg); }
+
+/* print.css의 전역 box-shadow 제거를 간지 종이에만 되돌린다 */
+@media print {
+  .slide--dossier .dz-back,
+  .slide--dossier .dz-envelope,
+  .slide--dossier .dz-sheet,
+  .slide--dossier .dz-tag {
+    box-shadow: var(--dz-lift) !important;
+  }
+}

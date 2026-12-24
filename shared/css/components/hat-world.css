@@ -68,29 +68,31 @@ body[data-mode='edit'] .hero-continue-video {
   background-color: #000000;
   opacity: 0;
   z-index: 1;
-  transition: opacity 420ms ease;
+  transition: opacity 460ms cubic-bezier(0.4, 0, 0.2, 1) 200ms;
 }
 
 .hat-transition-overlay.is-cinema-enter .hat-cinema-backdrop {
   opacity: 1;
 }
 
+/* Always laid out at full stage size; JS shrinks it onto the 09p play screen with a transform,
+   so the expand never rounds to whole pixels (no jitter). Duration pairs with EXPAND_MS. */
 .hat-cinema-frame {
   position: absolute;
+  left: 0;
+  top: 0;
+  width: 1280px;
+  height: 720px;
   z-index: 2;
   overflow: hidden;
   background-color: #000000;
-  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.56);
   opacity: 0;
-  transform: scale(1);
-  transform-origin: 50% 56%;
-  transition:
-    left 500ms cubic-bezier(0.22, 1, 0.36, 1),
-    top 500ms cubic-bezier(0.22, 1, 0.36, 1),
-    width 500ms cubic-bezier(0.22, 1, 0.36, 1),
-    height 500ms cubic-bezier(0.22, 1, 0.36, 1),
-    border-radius 420ms ease,
-    transform 440ms cubic-bezier(0.45, 0.05, 0.85, 0.25);
+  transform-origin: 0 0;
+}
+
+/* The menu still first dissolves in over the 09p play screen. Pairs with CROSSFADE_MS. */
+.hat-transition-overlay.is-cinema-enter .hat-cinema-frame:not(.is-fullscreen) {
+  transition: opacity 260ms ease-in-out;
 }
 
 .hat-transition-overlay.is-cinema-enter .hat-cinema-frame {
@@ -98,22 +100,17 @@ body[data-mode='edit'] .hero-continue-video {
 }
 
 .hat-cinema-frame.is-fullscreen {
-  left: 0 !important;
-  top: 0 !important;
-  width: 1280px !important;
-  height: 720px !important;
+  transform: none !important;
   border-radius: 0 !important;
-  box-shadow: none;
-}
-
-.hat-cinema-frame.is-plunging {
-  transform-origin: 50% 56%;
-  transform: scale(2.15);
+  transition:
+    transform 560ms cubic-bezier(0.5, 0, 0.14, 1),
+    border-radius 560ms cubic-bezier(0.5, 0, 0.14, 1);
 }
 
 .hat-cinema-frame.is-fallback-plunge {
   transform-origin: 67% 66%;
-  transform: scale(2.25);
+  transform: scale(2.25) !important;
+  transition: transform 440ms cubic-bezier(0.45, 0.05, 0.85, 0.25);
 }
 
 .hat-cinema-poster {
@@ -135,9 +132,9 @@ body[data-mode='edit'] .hero-continue-video {
   display: block;
   opacity: 0;
   z-index: 2;
-  transition: opacity 90ms ease;
 }
 
+/* The still underneath is this video's own first frame, so the swap is a hard cut nobody can see */
 .hat-cinema-video.is-playing {
   opacity: 1;
 }
@@ -442,103 +439,6 @@ body[data-mode='edit'] .hero-continue-video {
   border-color: #f4a495;
 }
 
-/* 11p (09-show-structure.html) — 3-Layer Floating Corridor inside Dark Stage */
-.slide.slide--hat-world .show-exp-guides line {
-  stroke: #dfb468;
-  stroke-opacity: 0.65;
-}
-
-.slide.slide--hat-world .show-exp-guides circle {
-  fill: #1a1317;
-  stroke: #dfb468;
-}
-
-/* Keep L3 Audience Window as crisp luminous glass peering INTO the dark hat show */
-.slide.slide--hat-world .show-v4-card--l3 {
-  background-color: rgba(246, 239, 228, 0.94);
-  border-color: rgba(223, 180, 104, 0.72);
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.46);
-}
-
-.slide.slide--hat-world .show-v4-card--l1 {
-  border-color: rgba(223, 180, 104, 0.48);
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.56);
-}
-
-.slide.slide--hat-world .show-exp-relbar {
-  background-color: #261d22;
-  border-color: rgba(212, 168, 92, 0.34);
-}
-
-.slide.slide--hat-world .show-exp-relbar__side {
-  color: #efe5d6;
-}
-
-.slide.slide--hat-world .show-exp-relbar__hub {
-  background-color: #d64938;
-  color: #fffdf9;
-}
-
-.slide.slide--hat-world .show-exp-card {
-  background-color: #251d22;
-  border-color: rgba(212, 168, 92, 0.24);
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32);
-}
-
-.slide.slide--hat-world .show-exp-card--l2 {
-  background-color: #2f1b20;
-  border-color: rgba(214, 73, 56, 0.48);
-}
-
-.slide.slide--hat-world .show-exp-card--l1::before {
-  background-color: #dfb468;
-}
-
-.slide.slide--hat-world .show-layer-badge--espresso {
-  background-color: #dfb468;
-  color: #1a1317;
-}
-
-.slide.slide--hat-world .show-layer-card__title {
-  color: #f6efe4;
-}
-
-.slide.slide--hat-world .show-layer-card__sub {
-  color: #c9b8a3;
-}
-
-.slide.slide--hat-world .show-layer-pill {
-  background-color: rgba(214, 73, 56, 0.28);
-  border: 1px solid rgba(235, 102, 84, 0.55);
-  color: #ffd8cf;
-}
-
-.slide.slide--hat-world .show-exp-card__desc {
-  color: #dfd3c3;
-}
-
-.slide.slide--hat-world .show-exp-card__desc strong {
-  color: #ffe3a8;
-}
-
-.slide.slide--hat-world .show-exp-diffbar {
-  background-color: #36191e;
-  border: 1px solid rgba(223, 180, 104, 0.36);
-}
-
-.slide.slide--hat-world .show-relation-bar__tag {
-  background-color: #d64938;
-  color: #fffdf9;
-}
-
-.slide.slide--hat-world .show-relation-bar__text {
-  color: #f4ebde;
-}
-
-.slide.slide--hat-world .show-relation-bar__text strong {
-  color: #ffd98e;
-}
-
 /* Suppress Manila-folder paper masking tape props inside Dark Circus Show (10p~16p) */
 .slide.slide--hat-world .has-corner-tape::before,
 .slide.slide--hat-world .visual-slot::before {
@@ -552,7 +452,7 @@ body[data-mode='edit'] .hero-continue-video {
   box-shadow: 0 8px 22px rgba(0, 0, 0, 0.42);
 }
 
-/* 13p (11-art-production.html) — Spotlighted Die-Cut Collage on Dark Velvet */
+/* 15p (11-art-production.html) — Spotlighted Die-Cut Collage on Dark Velvet */
 .slide.slide--hat-world .art-hip-card--navy {
   border-left-color: #dfb468;
 }
@@ -578,7 +478,7 @@ body[data-mode='edit'] .hero-continue-video {
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.44);
 }
 
-/* 14p (12-character-gimmick.html) — KiKi Interactive Demo inside Dark Show */
+/* 13p (12-character-gimmick.html) — KiKi Interactive Demo inside Dark Show */
 .slide.slide--hat-world .kiki-palette-panel {
   background: radial-gradient(circle at 50% 45%, #372b30 0%, #241c21 72%, #1d161b 100%);
   border-color: rgba(212, 168, 92, 0.36);
@@ -758,7 +658,7 @@ body[data-mode='doc'] .slide.slide--hat-world .kiki-skill-btn {
   border-color: rgba(212, 168, 92, 0.34) !important;
 }
 
-/* 15p (12b-character-roster.html) — Spotlighted Imperfect Circus Troupe */
+/* 14p (12b-character-roster.html) — Spotlighted Imperfect Circus Troupe */
 .slide.slide--hat-world .roster-concept-bar {
   background-color: #36191e;
   border: 1px solid rgba(223, 180, 104, 0.38);

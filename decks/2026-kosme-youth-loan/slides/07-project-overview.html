@@ -1,4 +1,4 @@
-<section class="slide" aria-label="Project Beat 한눈에 보기">
+<section class="slide" aria-label="Project Beat 게임 소개">
   <div class="slide-inner">
     <header class="slide-header">
       <div class="slide-header__top">
@@ -8,71 +8,53 @@
       <h2 class="slide-title">단장의 쇼에 초대된 당신, 리듬으로 싸워 무대를 뒤집는 리듬 액션 RPG</h2>
     </header>
 
-    <div class="slide-body">
-      <div class="split-45-55" style="align-items: center; gap: 22px">
-        <div class="stack-sm">
-          <article class="card card--accent" data-reveal="1" style="padding: 16px 18px; gap: 8px">
-            <span class="badge badge--accent" style="align-self: flex-start">CORE SPEC</span>
-            <table class="kv-table" aria-label="Project Beat 기본 스펙">
-              <tbody>
-                <tr>
-                  <th>타이틀</th>
-                  <td><strong>Project Beat</strong> (가제)</td>
-                </tr>
-                <tr>
-                  <th>장르</th>
-                  <td><strong>리듬 액션 RPG</strong> (턴제 전략 × 리듬 패링)</td>
-                </tr>
-                <tr>
-                  <th>플랫폼</th>
-                  <td>PC(Steam 글로벌 + STOVE 국내) · <strong>얼리액세스 2027년 12월</strong> → <strong>정식 출시 2028년 12월</strong>(멀티플레이 추가) → 콘솔 확장</td>
-                </tr>
-                <tr>
-                  <th>개발 엔진</th>
-                  <td><strong>Unity URP</strong> (2.5D 무대 연출)</td>
-                </tr>
-              </tbody>
-            </table>
-          </article>
-
-          <article class="card card--subtle" data-reveal="2" style="padding: 15px 18px; gap: 8px">
-            <h3 class="card__title" style="font-size: 15px">핵심 플레이 정체성</h3>
-            <ul class="bullet-list">
-              <li><strong>서커스·무대 세계관:</strong> '단장의 쇼'라는 독창적 메타 구조</li>
-              <li><strong>전투 자체가 리듬:</strong> 전략적 공격턴과 짜릿한 노트 패링 방어턴</li>
-              <li><strong>소규모 완주 설계:</strong> 종이 판넬 무대 세트로 개성과 생산성 동시 달성</li>
-            </ul>
-          </article>
-        </div>
-
-        <figure class="hero-photo-mount hero-photo-mount--portal" data-reveal="3" aria-label="Project Beat 실제 인게임 메인 타이틀 화면">
-          <span class="hero-photo-mount__tape" aria-hidden="true"></span>
-          <div class="hero-photo-mount__viewport hero-portal-viewport" data-hat-portal-viewport="true">
-            <img
-              class="hero-photo-mount__img"
-              src="./assets/project-beat-main-menu.png"
-              alt="Project Beat 실제 인게임 메인 타이틀 화면 — UNSTOPPABLE SHOW"
-            />
-            <video
-              class="hero-continue-video no-print"
-              data-continue-video="true"
-              src="./assets/project-beat-continue.mp4"
-              poster="./assets/project-beat-main-menu.png"
-              muted
-              playsinline
-              preload="auto"
-              aria-hidden="true"
-            ></video>
-          </div>
-          <figcaption class="hero-photo-mount__caption">
-            <span class="hero-photo-mount__cap-left">
-              <span class="calm-accent-dot" aria-hidden="true"></span>
-              실제 인게임 메인 타이틀 화면
-            </span>
-            <span class="hero-photo-mount__cap-tag">Unity URP · 16:9</span>
-          </figcaption>
-        </figure>
+    <div class="slide-body ov-body">
+      <!-- 게임명 티켓: 종이와 로고 글자는 그림 한 장, 작은 글자 세 개는 텍스트 -->
+      <div class="ov-ticket" data-reveal="1">
+        <p class="ov-ticket__label">Project Beat</p>
+        <h3 class="ov-ticket__name"><img src="./assets/project-beat-title-ticket.png" alt="UNSTOPPABLE SHOW" /></h3>
+        <p class="ov-ticket__meta"><span>(가제)</span>리듬 액션 RPG</p>
       </div>
+
+      <div class="ov-side">
+        <dl class="ov-facts" data-reveal="2" aria-label="게임의 특징 3가지">
+          <div>
+            <dt><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 5h16v3a2 2 0 0 0 0 4v3H2v-3a2 2 0 0 0 0-4z" /><path d="M12.5 5.5v9" stroke-dasharray="1.6 1.6" /></svg>세계관</dt>
+            <dd>눈을 떠보니, 단장의 쇼 한가운데</dd>
+          </div>
+          <div>
+            <dt><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 15V4.5l10-2V13" /><ellipse cx="4.6" cy="15" rx="2.4" ry="2" /><ellipse cx="14.6" cy="13" rx="2.4" ry="2" /></svg>전투</dt>
+            <dd>전투가 끝날 때쯤, 내 키보드 소리는 악기가 된다</dd>
+          </div>
+          <div>
+            <dt><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 3.5h16M3 3.5V17h2.5c0-3-.3-4.2-.8-5.5C8 10 9.8 7.5 10 3.5c.2 4 2 6.5 5.3 8-.5 1.3-.8 2.5-.8 5.5H17V3.5" /></svg>아트</dt>
+            <dd>배경도 캐릭터도, 한 편의 공연처럼</dd>
+          </div>
+        </dl>
+      </div>
+
+      <!-- 플레이 화면 교체: 아래 data-play-src의 파일 이름 하나만 바꾸면 됩니다 (png·jpg·webp 또는 mp4·webm, 16:9) -->
+      <figure class="ov-play" data-reveal="3" aria-label="실제 플레이 화면">
+        <div
+          class="ov-play__screen hero-portal-viewport"
+          data-hat-portal-viewport="true"
+          data-play-src="./assets/project-beat-hero.png"
+        >
+          <video
+            class="hero-continue-video no-print"
+            data-continue-video="true"
+            src="./assets/project-beat-continue.mp4"
+            poster="./assets/project-beat-continue-first-frame.png"
+            muted
+            playsinline
+            preload="auto"
+            aria-hidden="true"
+          ></video>
+        </div>
+      </figure>
+
+      <!-- 작업 메모: 발표 모드와 PDF에는 나오지 않습니다. 플레이 영상 캡처로 교체한 뒤 지웁니다 -->
+      <p class="ov-memo no-print">메모 · 플레이 영상 캡처로 교체 예정</p>
     </div>
 
     <footer class="slide-footer">
